@@ -20,6 +20,9 @@ function DaftarContent() {
   const [session, setSession] = useState<Perhimpunan | null>(null);
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState('');
+  const themeText = session?.tema?.trim();
+  const normalizeTitle = (value: string) => value.replace(/\s+/g, ' ').toLocaleLowerCase('ms');
+  const showTheme = Boolean(themeText && normalizeTitle(themeText) !== normalizeTitle(session?.tajuk ?? ''));
 
   useEffect(() => {
     let cancelled = false;
@@ -61,7 +64,7 @@ function DaftarContent() {
     <div className="mb-6"><ConcertRibbon /></div>
     <h1 className="mb-3 text-3xl font-bold tracking-tight text-[#101e35]">{session?.tajuk || 'Pengesahan Kehadiran'}</h1>
     {session && <div className="mb-7 space-y-2 text-sm text-slate-600">
-      <EventTheme tema={session.tema} />
+      {showTheme && <EventTheme tema={session.tema} />}
       <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4 shrink-0" />{formatDate(session.tarikh)} · {formatTime(session.masa_mula)}</p>
       <p className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0" />{session.lokasi}</p>
     </div>}

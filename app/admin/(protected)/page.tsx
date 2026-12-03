@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Calendar, Clock, LogOut, MapPin, PlusCircle, RefreshCw, Users, ArrowUpRight } from 'lucide-react';
+import { Calendar, Clock, MapPin, PlusCircle, RefreshCw, Users, ArrowUpRight } from 'lucide-react';
 import { getBrowserSupabase } from '@/lib/supabaseClient';
 import type { Perhimpunan, KehadiranPeserta, PendaftaranPeserta, PassportData } from '@/types/database';
 import { AdminModuleNav } from '@/components/admin-module-nav';
@@ -74,9 +74,9 @@ export default function AdminPage() {
     <div className="mx-auto max-w-7xl space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div><p className="mb-1.5 text-sm font-medium text-slate-500">Urus Setia Anugerah ARPA Kebangsaan 2026</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Dashboard Admin</h1><p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-500">Pantau jemputan, pengesahan kehadiran dan perjalanan sesi majlis.</p></div>
-        <div className="flex flex-wrap items-center gap-2"><Link href="/admin/sesi-baru" className="primary-action"><PlusCircle className="size-4" />Daftar sesi</Link><button type="button" disabled={saving} onClick={logout} className="secondary-action disabled:opacity-50"><LogOut className="size-4" /><span className="sr-only sm:not-sr-only">Log keluar</span></button></div>
+        <div className="flex flex-wrap items-center gap-2"><Link href="/admin/sesi-baru" className="primary-action"><PlusCircle className="size-4" />Daftar sesi</Link></div>
       </header>
-      <AdminModuleNav />
+      <AdminModuleNav onLogout={logout} loggingOut={saving} />
       {(error || sessionError || snapshotError) && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error || sessionError || snapshotError}</p>}
       <section aria-label="Sesi perhimpunan" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-5">
