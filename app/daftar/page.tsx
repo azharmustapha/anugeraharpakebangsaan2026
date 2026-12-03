@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Loader2, CalendarDays, MapPin } from 'lucide-react';
 import { getBrowserSupabase } from '@/lib/supabaseClient';
+import { getSupabaseConfig } from '@/lib/supabase/config';
 import type { Perhimpunan } from '@/types/database';
 import { findRegistrationSession } from '@/lib/assembly';
 import { isPassportToken, forgetMissingPassport } from '@/lib/attendance';
@@ -27,6 +28,7 @@ function DaftarContent() {
         setFetching(true);
         setSession(null);
         setError('');
+        if (!getSupabaseConfig()) return;
         const data = await findRegistrationSession(getBrowserSupabase(), code);
         if (cancelled) return;
         if (!data) setError('Sesi perhimpunan tidak dijumpai atau telah ditutup.');
@@ -46,7 +48,7 @@ function DaftarContent() {
           } catch { /* Registration remains available when storage is disabled. */ }
         }
       } catch {
-        if (!cancelled) setError('Gagal menyambung ke pangkalan data.');
+        if (!cancelled) setError('Pengesahan belum tersedia. Sila cuba lagi atau hubungi urus setia.');
       } finally {
         if (!cancelled) setFetching(false);
       }

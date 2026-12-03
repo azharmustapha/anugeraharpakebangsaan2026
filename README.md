@@ -6,7 +6,7 @@ Aplikasi kehadiran dan urus setia **Anugerah ARPA Kebangsaan 2026**, majlis anug
 
 Prapendaftaran individu dan import Excel, pengesahan kehadiran melalui nombor KP, kad digital dengan QR dan eksport PNG/PDF, atur cara, paparan dewan, pengurusan sesi, pengimbas QR, cabutan bertuah, pengecualian peserta dan jejak audit pentadbir.
 
-Aliran kerja, kontrak database dan peraturan cabutan projek sumber dikekalkan. Penyesuaian ini melibatkan identiti acara dan persembahan visual navy dan emas.
+Aliran kerja, kontrak database dan peraturan cabutan projek sumber dikekalkan. Identiti visual menggunakan navy, emas dan latar batik. Kod pakaian: **Batik**.
 
 ## Setup
 
@@ -20,9 +20,9 @@ npm run dev
 
 Tetapkan pasangan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` sebelum binaan. `NEXT_PUBLIC_SUPABASE_ANON_KEY` disokong sebagai alternatif. Jangan gunakan service-role key dalam aplikasi awam.
 
-**Sambungan diwarisi:** `lib/supabase/config.ts` masih mempunyai fallback kepada Supabase projek aspirasiJPA. Fail environment tempatan yang disalin juga mungkin menunjuk projek terdahulu. Bekalkan URL/kunci projek baharu sebelum penggunaan sebenar; penjenamaan semula tidak memindahkan atau mengubah data live.
+**Projek baharu:** tiada lagi fallback atau kunci projek terdahulu. Tanpa konfigurasi, laman awam masih boleh dilihat tetapi pengesahan belum dibuka. Ikuti [panduan Supabase baharu](docs/new-supabase-project.md) untuk pemasangan skema, semakan RLS, akaun admin dan sambungan.
 
-Database baharu menggunakan `supabase/schema.sql`. Semak sesi demo dan tetapkan tajuk, tema, tarikh, masa serta lokasi sebenar melalui panel urus setia. Database sedia ada mengikuti [panduan naik taraf](docs/database-upgrade.md). Admin memerlukan akaun Supabase Auth yang disahkan dan UUID dalam `admin_users`.
+Database baharu menggunakan `supabase/schema.sql` tanpa sesi demo automatik. Tetapkan tajuk, tema, tarikh, masa serta lokasi sebenar melalui panel urus setia. Database sedia ada mengikuti [panduan naik taraf](docs/database-upgrade.md). Admin memerlukan akaun Supabase Auth yang disahkan dan UUID dalam `admin_users`.
 
 ## Halaman
 

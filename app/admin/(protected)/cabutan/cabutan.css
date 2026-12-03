@@ -151,7 +151,7 @@ body:has(.cabutan-page) > .site-content { max-width: none; }
 .cabutan-confetti i:nth-child(3n + 1) { background: #fff; }
 @keyframes cabutan-spin { to { transform: rotate(360deg); } }
 @keyframes cabutan-confetti-fall { 10% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(700px) rotate(320deg); } }
-.cabutan-page:fullscreen { height: 100dvh; overflow: auto; background: linear-gradient(#101e3577, #101e3599), url('/arpa-texture.svg') center / cover fixed; color: #fff; }
+.cabutan-page:fullscreen { height: 100dvh; overflow: auto; background: linear-gradient(#101e3577, #101e3599), url('/arpa-batik.webp') center / cover fixed; color: #fff; }
 .cabutan-page:fullscreen .cabutan-toolbar { border-color: #ddd3b960; }
 .cabutan-page:fullscreen :is(.cabutan-back, .cabutan-brand > span, .cabutan-eyebrow, .cabutan-header > div > p:last-child, .cabutan-stats dt, .cabutan-stats dd > span, .cabutan-footer) { color: #e4edf5; }
 .cabutan-page:fullscreen :is(.cabutan-progress, .cabutan-stage, .cabutan-history) { color: var(--draw-ink); }

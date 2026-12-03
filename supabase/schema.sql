@@ -1,5 +1,5 @@
 -- ==============================================================================
--- Skema Pangkalan Data: Kelab JPA White & Denim (PostgreSQL / Supabase)
+-- Skema Pangkalan Data: Anugerah ARPA Kebangsaan 2026 (PostgreSQL / Supabase)
 -- Fail: supabase/schema.sql
 -- ==============================================================================
 
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS perhimpunan (
     tarikh DATE NOT NULL,
     masa_mula TEXT NOT NULL,
     lokasi TEXT NOT NULL,
-    penganjur TEXT NOT NULL DEFAULT 'Kelab JPA',
+    penganjur TEXT NOT NULL DEFAULT 'Urus Setia Anugerah ARPA',
     kod_sesi TEXT UNIQUE NOT NULL,
     status_aktif BOOLEAN DEFAULT true,
     dicipta_pada TIMESTAMPTZ DEFAULT now()
@@ -259,20 +259,21 @@ GRANT EXECUTE ON FUNCTION public.register_attendance(text,text,text), public.get
 NOTIFY pgrst, 'reload schema';
 COMMIT;
 
--- Active demonstration only: replace example details before operating a real event.
+-- Optional test-only demonstration: disabled on fresh installations.
+-- Enable explicitly with SET app.seed_demo = true in a disposable database only.
 -- Seed only an empty clean-install database. Never reactivate closed sessions.
 DO $seed$
 BEGIN
-IF NOT EXISTS (SELECT 1 FROM public.perhimpunan) THEN
+IF current_setting('app.seed_demo', true) = 'true' AND NOT EXISTS (SELECT 1 FROM public.perhimpunan) THEN
 INSERT INTO perhimpunan (id, tajuk, tema, tarikh, masa_mula, lokasi, kod_sesi, status_aktif)
 VALUES (
     'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d',
-    'Contoh Majlis Kelab JPA (White & Denim)',
-    'White & Denim',
+    'Contoh Anugerah ARPA Kebangsaan 2026',
+    'Anugerah ARPA Kebangsaan 2026',
     '2026-10-27',
     '08:30:00',
     'Contoh Dewan Majlis',
-    'KJPA-DEMO',
+    'ARPA-DEMO',
     true
 )
 ON CONFLICT (kod_sesi) DO NOTHING;
@@ -311,7 +312,7 @@ VALUES
     '09:00',
     '09:45',
     'Ucapan Penganjur',
-    'Contoh ucapan wakil Kelab JPA',
+    'Contoh ucapan wakil Urus Setia Anugerah ARPA',
     4,
     false
 ),
@@ -542,14 +543,14 @@ GRANT EXECUTE ON FUNCTION public.save_cabutan_winner(uuid,uuid,uuid) TO authenti
 NOTIFY pgrst, 'reload schema';
 COMMIT;
 
--- White & Denim: private preregistration, atomic attendance and server-selected draws.
+-- Anugerah ARPA Kebangsaan 2026: private preregistration, atomic attendance and server-selected draws.
 -- Apply with the matching app release. Historical tokens, numbers and winners survive.
 BEGIN;
 LOCK TABLE public.perhimpunan, public.kehadiran_peserta IN SHARE ROW EXCLUSIVE MODE;
 
 ALTER TABLE public.perhimpunan ADD COLUMN IF NOT EXISTS penganjur text;
 UPDATE public.perhimpunan SET penganjur = 'BRSA (sejarah)' WHERE penganjur IS NULL;
-ALTER TABLE public.perhimpunan ALTER COLUMN penganjur SET DEFAULT 'Kelab JPA';
+ALTER TABLE public.perhimpunan ALTER COLUMN penganjur SET DEFAULT 'Urus Setia Anugerah ARPA';
 ALTER TABLE public.perhimpunan ALTER COLUMN penganjur SET NOT NULL;
 
 CREATE TABLE IF NOT EXISTS public.pendaftaran_peserta (
@@ -753,8 +754,8 @@ BEGIN
     OR start_time IS NULL OR start_time !~ '^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' THEN
     RAISE EXCEPTION 'Maklumat sesi tidak sah.' USING ERRCODE='22023';
   END IF;
-  UPDATE public.perhimpunan SET tajuk=btrim(event_title),tema=coalesce(nullif(btrim(event_theme),''),'White & Denim'),
-    tarikh=event_date,masa_mula=start_time::time,lokasi=btrim(venue),penganjur='Kelab JPA' WHERE id=event_id;
+  UPDATE public.perhimpunan SET tajuk=btrim(event_title),tema=coalesce(nullif(btrim(event_theme),''),'Anugerah ARPA Kebangsaan 2026'),
+    tarikh=event_date,masa_mula=start_time::time,lokasi=btrim(venue),penganjur='Urus Setia Anugerah ARPA' WHERE id=event_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'Sesi tidak ditemui.' USING ERRCODE='P0002'; END IF;
 END $$;
 
@@ -773,8 +774,8 @@ BEGIN
   PERFORM pg_advisory_xact_lock(20261007,1);
   UPDATE public.perhimpunan SET status_aktif=false WHERE status_aktif;
   INSERT INTO public.perhimpunan(tajuk,tema,tarikh,masa_mula,lokasi,kod_sesi,status_aktif,penganjur)
-    VALUES (btrim(event_title),coalesce(nullif(btrim(event_theme),''),'White & Denim'),event_date,start_time::time,
-      btrim(venue),upper(btrim(session_code)),true,'Kelab JPA') RETURNING * INTO created_event;
+    VALUES (btrim(event_title),coalesce(nullif(btrim(event_theme),''),'Anugerah ARPA Kebangsaan 2026'),event_date,start_time::time,
+      btrim(venue),upper(btrim(session_code)),true,'Urus Setia Anugerah ARPA') RETURNING * INTO created_event;
   RETURN to_jsonb(created_event);
 END $$;
 

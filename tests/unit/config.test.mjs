@@ -31,7 +31,7 @@ test('invalid and example configuration is unavailable', () => {
   }
 });
 
-test('missing or blank environment uses the existing project with a public publishable key', () => {
+test('missing or blank environment never connects to a previous project', () => {
   const previous = { ...process.env };
   const names = ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'NEXT_PUBLIC_SUPABASE_ANON_KEY'];
   try {
@@ -40,10 +40,7 @@ test('missing or blank environment uses the existing project with a public publi
         if (value === undefined) delete process.env[name];
         else process.env[name] = value;
       }
-      const config = getSupabaseConfig();
-      assert.ok(config, 'default project must be available without environment settings');
-      assert.equal(config.url, 'https://fuzmqmndgbbjhbdtrpfv.supabase.co');
-      assert.match(config.key, /^sb_publishable_\S+$/);
+      assert.equal(getSupabaseConfig(), null, 'a new project must be explicitly configured');
     }
   } finally {
     for (const name of names) {

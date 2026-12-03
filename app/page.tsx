@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, ListOrdered, Loader2, MapPin, Award, ShieldCheck, TicketCheck, Users } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, ListOrdered, Loader2, MapPin, ShieldCheck, Shirt, TicketCheck, Users } from 'lucide-react';
 import { useActiveAssembly } from '@/hooks/use-active-assembly';
 import { isPassportToken } from '@/lib/attendance';
 import { RegistrationForm } from '@/components/registration-form';
@@ -29,36 +29,45 @@ export default function HomePage() {
   }, () => null);
 
   return (
-    <main className={styles.home}>
-      <header className={styles.pageHeader}>
-        <div><p className={styles.organizer}>Majlis penganugerahan rasmi</p><h1 id="home-title">Anugerah ARPA Kebangsaan 2026</h1></div>
-        <div className={styles.headerActions}><span className={styles.status} data-active={Boolean(session) && !error} role="status"><span aria-hidden="true" />{loading ? 'Memuatkan sesi' : error ? 'Sambungan terganggu' : session ? 'Pengesahan dibuka' : 'Menunggu sesi aktif'}</span>{session && <a href="#pengesahan" className={styles.mobileShortcut}>{token ? 'Buka kad' : 'Sahkan hadir'}<ArrowDown aria-hidden="true" /></a>}</div>
-      </header>
-      <div className={styles.layout}>
-        <section className={styles.event} aria-labelledby="home-title">
-          <div className={styles.cover}>
-            <Image src="/arpa-banner.svg" alt="Anugerah ARPA Kebangsaan 2026" width={2400} height={889} unoptimized preload className={styles.coverImage} />
+    <main className={`${styles.home} ceremony-home`}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <Image src="/arpa-batik.webp" alt="" fill preload sizes="100vw" className={styles.backdrop} />
+        <div className={styles.heroInner}>
+          <div className={styles.introduction}>
+            <p className={styles.invitation}>Majlis penganugerahan rasmi</p>
+            <h1 id="home-title">Anugerah ARPA<br />Kebangsaan 2026</h1>
+            <div className={styles.goldRule} aria-hidden="true"><span />✦<span /></div>
+            <p className={styles.lead}>Mengiktiraf pencapaian.<br />Meraikan kecemerlangan.</p>
+            <p className={styles.welcome}>Selamat datang ke malam penghargaan Anugerah ARPA Kebangsaan 2026. Kehadiran dan kebersamaan para jemputan menyerikan majlis.</p>
+            <a href="#pengesahan" className={styles.heroAction}>{token ? 'Buka kad kehadiran' : 'Pengesahan kehadiran'}<ArrowDown aria-hidden="true" /></a>
+            <div className={styles.dressCode}><Shirt aria-hidden="true" /><span>Kod pakaian<strong>Batik</strong></span><span className={styles.dressNote}>Identiti warisan.<br />Keanggunan malam anugerah.</span></div>
           </div>
-          <div className={styles.musicStrip}><span><Award aria-hidden="true" />Malam penghargaan dan kecemerlangan</span><span>Anugerah ARPA Kebangsaan 2026</span></div>
-          <div className={styles.eventBody}>
-            <dl className={styles.details}>
-              <div><CalendarDays aria-hidden="true" /><div><dt>Tarikh majlis</dt><dd>{formatDate(session?.tarikh)}</dd></div></div>
-              <div><Clock3 aria-hidden="true" /><div><dt>Masa mula</dt><dd>{formatTime(session?.masa_mula)}</dd></div></div>
-              <div className={styles.venue}><MapPin aria-hidden="true" /><div><dt>Lokasi</dt><dd>{session?.lokasi || 'Akan dimaklumkan apabila sesi dibuka.'}</dd></div></div>
-            </dl>
-            <div className={styles.dressCode}><div className={styles.swatches} aria-hidden="true"><i /><i /></div><div><span>Kod pakaian</span><strong>Rujuk jemputan rasmi</strong></div><span className={styles.sessionCode}>{session?.kod_sesi || 'Anugerah ARPA Kebangsaan 2026'}</span></div>
+
+          <div className={styles.actions} id="pengesahan">
+            {token ? <section className={styles.savedCard}><CheckCircle2 className={styles.successIcon} aria-hidden="true" /><p>Kehadiran disahkan</p><h2>Kad anda sudah tersedia.</h2><p>Buka kad digital untuk melihat nombor peserta dan kod QR anda.</p><Link href={`/kad/${encodeURIComponent(token)}`} className="primary-action w-full"><TicketCheck className="size-4" aria-hidden="true" />Buka kad saya<ArrowUpRight className="size-4" aria-hidden="true" /></Link></section>
+              : loading ? <section className={styles.loading} role="status"><Loader2 className="size-7 animate-spin" aria-hidden="true" /><p>Memuatkan maklumat majlis…</p></section>
+                : <RegistrationForm key={session?.kod_sesi || 'closed'} session={session} sessionError={error || ''} appearance="home" />}
+            <p className={styles.privacy}><ShieldCheck aria-hidden="true" />Nombor KP anda tidak dipaparkan pada kad digital.</p>
           </div>
-          <div className={styles.eventFooter}><div className={styles.attendance}><Users aria-hidden="true" /><strong>{loading || error ? '—' : count}</strong><span>peserta telah hadir</span></div><span className={styles.refresh}>Kemas kini setiap 10 saat</span></div>
-        </section>
-        <div className={styles.actions} id="pengesahan">
-          {token ? <section className={styles.savedCard}><span className={styles.successIcon}><CheckCircle2 aria-hidden="true" /></span><p className={styles.savedLabel}>Kehadiran disahkan</p><h2>Tiket anda sudah sedia.</h2><p>Buka tiket digital untuk melihat nombor peserta dan kod QR anda. Simpan sebagai kenangan majlis.</p><Link href={`/kad/${encodeURIComponent(token)}`} className="primary-action w-full"><TicketCheck className="size-4" aria-hidden="true" />Buka tiket saya<ArrowUpRight className="size-4" aria-hidden="true" /></Link></section>
-          : loading ? <section className={styles.loading} role="status"><Loader2 className="size-7 animate-spin" aria-hidden="true" /><p>Memuatkan maklumat majlis…</p></section>
-          : <RegistrationForm key={session?.kod_sesi || 'closed'} session={session} sessionError={error || ''} appearance="home" />}
-          <Link href="/atur-cara" className={styles.agenda}><span className={styles.agendaIcon}><ListOrdered aria-hidden="true" /></span><span><strong>Atur cara majlis</strong><span>Ikuti perjalanan majlis dan persembahan.</span></span><ArrowUpRight aria-hidden="true" /></Link>
-          <div className={styles.privacy}><ShieldCheck aria-hidden="true" /><p>Untuk peserta yang telah dipradaftar. Nombor KP tidak dipaparkan pada tiket anda.</p></div>
         </div>
-      </div>
-      <div className={styles.steps} aria-label="Cara pengesahan kehadiran"><p><span>1</span>Masukkan nombor KP</p><i aria-hidden="true" /><p><span>2</span>Sahkan kehadiran</p><i aria-hidden="true" /><p><span>3</span>Simpan tiket digital</p></div>
+        <div className={styles.heroFoot}><span>Anugerah ARPA Kebangsaan 2026</span><span className={styles.status} data-active={Boolean(session) && !error} role="status"><i aria-hidden="true" />{loading ? 'Memuatkan sesi' : error ? 'Sambungan terganggu' : session ? 'Pengesahan kehadiran dibuka' : 'Pengesahan akan dibuka oleh urus setia'}</span></div>
+      </section>
+
+      <section className={styles.eventSection} aria-labelledby="event-details-title">
+        <div className={styles.sectionHeading}><div><p>Untuk makluman para jemputan</p><h2 id="event-details-title">Butiran majlis</h2></div><Link href="/atur-cara">Lihat atur cara<ListOrdered aria-hidden="true" /></Link></div>
+        <dl className={styles.details}>
+          <div><CalendarDays aria-hidden="true" /><dt>Tarikh</dt><dd>{session ? formatDate(session.tarikh) : 'Akan dimaklumkan'}</dd></div>
+          <div><Clock3 aria-hidden="true" /><dt>Masa</dt><dd>{session ? formatTime(session.masa_mula) : 'Akan dimaklumkan'}</dd></div>
+          <div><MapPin aria-hidden="true" /><dt>Tempat</dt><dd>{session?.lokasi || 'Akan dimaklumkan'}</dd></div>
+          <div><Shirt aria-hidden="true" /><dt>Kod pakaian</dt><dd>Batik</dd></div>
+        </dl>
+        <div className={styles.detailsFooter}><p><Users aria-hidden="true" /><strong>{session && !error && !loading ? count : '—'}</strong> peserta telah hadir</p><span>{session?.kod_sesi || 'Maklumat rasmi akan dikemas kini oleh urus setia.'}</span></div>
+      </section>
+
+      <section className={styles.guestGuide} aria-labelledby="guest-guide-title">
+        <div><p>Persediaan kehadiran</p><h2 id="guest-guide-title">Tiga langkah mudah.</h2><span>Pengesahan tersedia untuk jemputan yang telah dipradaftar.</span></div>
+        <ol><li><span>01</span><div><h3>Masukkan nombor KP</h3><p>Gunakan nombor kad pengenalan yang telah dipradaftar.</p></div></li><li><span>02</span><div><h3>Sahkan kehadiran</h3><p>Semak dan lengkapkan pengesahan kehadiran anda.</p></div></li><li><span>03</span><div><h3>Simpan kad digital</h3><p>Kad dan kod QR anda tersedia selepas pengesahan.</p></div></li></ol>
+      </section>
     </main>
   );
 }

@@ -9,6 +9,7 @@ const timeMigration = await readFile(new URL('../../supabase/migrations/20261013
 
 async function database(timeColumn = false, legacy = false) {
   const db = new PGlite();
+  await db.exec("SET app.seed_demo = 'true'");
   await db.exec(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth;
     CREATE TABLE auth.users(id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS

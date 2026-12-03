@@ -20,6 +20,7 @@ async function role(db, name, subject, work) {
 
 async function setup(clean) {
   const db = new PGlite();
+  await db.exec("SET app.seed_demo = 'true'");
   await db.exec(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE SCHEMA auth;
     CREATE TABLE auth.users(id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
@@ -51,13 +52,13 @@ const checkin = (db, ic = '001122334455') => role(db, 'anon', null, async () =>
 const draw = (db, event, id) => role(db, 'authenticated', admin, async () =>
   (await db.query('SELECT public.draw_cabutan_winner($1,$2) AS result', [id, event])).rows[0].result);
 
-test('clean schema seeds an explicitly labeled Kelab JPA White & Denim example without historical branding', async () => {
+test('opt-in demo seeds an explicitly labeled ARPA example without historical branding', async () => {
   const { db, event } = await setup(true);
   try {
     const seeded = (await db.query('SELECT * FROM public.perhimpunan WHERE id=$1', [event])).rows[0];
-    assert.equal(seeded.kod_sesi, 'KJPA-DEMO');
-    assert.equal(seeded.penganjur, 'Kelab JPA');
-    assert.equal(seeded.tema, 'White & Denim');
+    assert.equal(seeded.kod_sesi, 'ARPA-DEMO');
+    assert.equal(seeded.penganjur, 'Urus Setia Anugerah ARPA');
+    assert.equal(seeded.tema, 'Anugerah ARPA Kebangsaan 2026');
     assert.match(seeded.tajuk, /contoh/i);
     const agenda = (await db.query('SELECT * FROM public.atur_cara WHERE perhimpunan_id=$1', [event])).rows;
     assert.equal(agenda.length, 6);
@@ -208,11 +209,11 @@ for (const clean of [false, true]) {
       assert.equal(after.kod_sesi, before.kod_sesi);
       assert.equal(after.status_aktif, before.status_aktif);
       assert.equal(after.tajuk, 'Updated');
-      assert.equal(after.penganjur, 'Kelab JPA');
+      assert.equal(after.penganjur, clean ? 'Urus Setia Anugerah ARPA' : 'Kelab JPA');
       await role(db, 'authenticated', member, () => assert.rejects(db.query("SELECT public.update_event_details($1,'Forged',null,current_date,'08:00','Hall')", [event]), { code: '42501' }));
       const created = await role(db, 'authenticated', admin, async () => (await db.query("SELECT public.create_event('New',null,current_date,'08:00','Hall','NEW') AS event")).rows[0].event);
-      assert.equal(created.penganjur, 'Kelab JPA');
-      assert.equal(created.tema, 'White & Denim');
+      assert.equal(created.penganjur, clean ? 'Urus Setia Anugerah ARPA' : 'Kelab JPA');
+      assert.equal(created.tema, clean ? 'Anugerah ARPA Kebangsaan 2026' : 'White & Denim');
     } finally { await db.close(); }
   });
 

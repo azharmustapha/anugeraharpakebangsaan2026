@@ -11,6 +11,7 @@ const migrationPath = new URL('../../supabase/migrations/202610070001_security_a
 
 async function database(clean = false) {
   const db = new PGlite();
+  await db.exec("SET app.seed_demo = 'true'");
   await db.exec(`CREATE ROLE anon; CREATE ROLE authenticated;
     CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY, email text);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS

@@ -15,6 +15,7 @@ async function asRole(db, name, subject, work) {
 
 for (const clean of [true, false]) test(`audit trail protects history on ${clean ? 'clean install' : 'upgrade'}`, async () => {
   const db = new PGlite();
+  await db.exec("SET app.seed_demo = 'true'");
   try {
     await db.exec(`CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;
       CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY, email text);

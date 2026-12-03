@@ -1,15 +1,8 @@
-// Public client credentials for the existing aspirasiJPA project.
-// Environment overrides must supply their own complete URL/key pair.
-const defaultSupabaseConfig = {
-  url: 'https://fuzmqmndgbbjhbdtrpfv.supabase.co',
-  key: 'your-publishable-key-here',
-};
-
+// Each installation must explicitly configure its own project URL and public key.
 export function getSupabaseConfig(): { url: string; key: string } | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim()
     || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url && !key) return { ...defaultSupabaseConfig };
   if (!url || !key || url.includes('your-project.supabase.co')
     || key === 'your-anon-key-here' || key === 'your-publishable-key-here') return null;
   try {

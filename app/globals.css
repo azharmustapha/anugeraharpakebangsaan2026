@@ -181,3 +181,41 @@ body:has(.cabutan-projector) .admin-theme-strip { display: none; }
 .ceremony-emblem > span { font-family: Georgia, serif; font-size: 1.4rem; letter-spacing: .06em; }
 .concert-ribbon { flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+
+/* Batik ceremony: shared chrome and supporting event surfaces. */
+:root { --background: #faf8f1; --arpa-navy: #081526; --arpa-gold: #b89a56; --arpa-ivory: #faf8f1; }
+body:has(.ceremony-home) > .site-content { max-width: none; }
+.site-background { background: #faf8f1; }
+.site-navbar { background: #081526; color: #faf8f1; border-top: 2px solid #b89a56; border-bottom: 1px solid #b89a5633; }
+.site-navbar nav a { color: #dedfdd; }
+.site-navbar nav a:hover { background: #e5d5ae0d; }
+.site-navbar nav a[aria-current="page"] { color: #e5d5ae; background: #e5d5ae0d; text-decoration-color: #b89a56; }
+.site-navbar .navbar-wordmark > span { color: #faf8f1; font-size: 1.25rem; }
+.site-navbar .navbar-wordmark small { color: #c5af7d; font-size: .625rem; letter-spacing: .08em; }
+.site-navbar .arpa-brand-mark { width: 3rem; height: 3rem; background: transparent; color: #d2b36c; border-color: #b89a5680; }
+.site-navbar button { color: #e5d5ae; border-color: #b89a5680; }
+.site-navbar button:hover { background: #e5d5ae0d; }
+.site-navbar :focus-visible { outline-color: #e5d5ae; }
+.site-background:not(:has(.ceremony-home)) { background-image: linear-gradient(#faf8f1f0,#faf8f1f5), url('/arpa-batik.webp'); background-position: top right; background-size: cover; background-attachment: fixed; }
+.checkin-heading, .registration-panel[data-appearance="default"] > .checkin-heading, .agenda-concert-header { background: linear-gradient(90deg,#08152622,#08152655), url('/arpa-batik.webp') right center / cover, #081526; }
+.concert-ribbon { border: 1px solid #b89a5666; border-radius: .5rem; padding: 1.25rem; background: linear-gradient(90deg,#08152622,#08152655), url('/arpa-batik.webp') right center / cover, #081526; color: #e5d5ae; }
+.concert-ribbon > span:last-child { color: #d3d8df; }
+.concert-ribbon .ceremony-rule { color: #b89a56; }
+.site-footer { background: #0b1b2e; border-top: 1px solid #b89a5666; color: #c6cdd6; }
+.site-footer .arpa-brand-mark { background: transparent; color: #d2b36c; border-color: #b89a5680; }
+.footer-brand-name { color: #faf8f1; }
+.footer-brand-subtitle, .footer-description, .footer-links a, .footer-bottom-content > p { color: #bfc8d4; }
+.footer-navigation h2 { color: #e5d5ae; }
+.footer-links a:hover { color: #e5d5ae; }
+.footer-bottom { border-top-color: #b89a5633; }
+.footer-bottom-content > p:first-child { color: #e5d5ae; }
+.attendance-card { border-color: #cfbd8e; border-radius: .75rem; }
+.attendance-card-brand { border-bottom-color: #b89a56; }
+.attendance-card-brand .arpa-brand-mark { width: 3rem; height: 3rem; }
+.attendance-card-stub { background: #f4f0e5; }
+.registration-input { font-size: 1rem; }
+@media (max-width: 767px) {
+  .site-navbar .navbar-wordmark > span { font-size: 1.125rem; }
+  .site-navbar .navbar-wordmark small { font-size: .5625rem; }
+  .site-navbar .brand-mark { width: 2.75rem; height: 2.75rem; }
+}

@@ -2,7 +2,7 @@ body:has(.cabutan-projector) { background: #18263b; }
 body:has(.cabutan-projector) > .site-navbar,
 body:has(.cabutan-projector) > .site-footer { display: none; }
 body:has(.cabutan-projector) > .site-content { max-width: none; }
-.cabutan-projector { min-height: 100svh; padding: 12px clamp(12px, 2vw, 36px); background: linear-gradient(#101e3566, #101e3599), url('/arpa-texture.svg') center / cover fixed; color: #fff; font-family: var(--font-inter), 'Segoe UI', Arial, sans-serif; }
+.cabutan-projector { min-height: 100svh; padding: 12px clamp(12px, 2vw, 36px); background: linear-gradient(#08152666, #08152699), url('/arpa-batik.webp') center / cover fixed; color: #fff; font-family: var(--font-inter), 'Segoe UI', Arial, sans-serif; }
 .cabutan-projector *, .cabutan-projector *::before, .cabutan-projector *::after { box-sizing: border-box; }
 .cabutan-projector h1, .cabutan-projector h2, .cabutan-projector h3, .cabutan-projector p { margin: 0; }
 .cabutan-projector:fullscreen { height: 100dvh; overflow: auto; }

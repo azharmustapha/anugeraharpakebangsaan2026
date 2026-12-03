@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { getBrowserSupabase } from '@/lib/supabaseClient';
+import { getSupabaseConfig } from '@/lib/supabase/config';
 import { getCurrentAgendaId, groupAgenda, getAgendaDescription } from '@/lib/agenda';
 import { formatDate, formatTime } from '@/lib/date';
 import { EventTheme } from '@/components/event-theme';
@@ -44,6 +45,10 @@ export default function AturCaraPage() {
         async function muatAturCara() {
             try {
                 setLoading(true);
+                if (!getSupabaseConfig()) {
+                    setErrorMsg('Atur cara rasmi akan dimaklumkan oleh urus setia.');
+                    return;
+                }
                 const { data: sesiAktif, error: errSesi } = await getBrowserSupabase()
                     .from('perhimpunan')
                     .select('*')
@@ -52,7 +57,7 @@ export default function AturCaraPage() {
 
                 if (errSesi) { setErrorMsg('Maklumat sesi tidak dapat dimuatkan. Sila cuba lagi.'); return; }
                 if (!sesiAktif) {
-                    setErrorMsg('Tiada maklumat perhimpunan aktif ditemui.');
+                    setErrorMsg('Atur cara rasmi akan dimaklumkan oleh urus setia.');
                     return;
                 }
 
@@ -70,7 +75,7 @@ export default function AturCaraPage() {
                     setSenaraiAgenda(agenda as AturCara[]);
                 }
             } catch {
-                setErrorMsg('Ralat semasa berhubung dengan pangkalan data.');
+                setErrorMsg('Atur cara belum dapat dimuatkan. Sila cuba lagi sebentar.');
             } finally {
                 setLoading(false);
             }

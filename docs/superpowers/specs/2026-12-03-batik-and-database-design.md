@@ -1,0 +1,7 @@
+# Ceremonial batik and new database readiness
+
+User approved ceremonial navy and batik. Replace the small banner/card homepage with a full-width atmospheric awards introduction, live serif title, gold batik botanical texture, clear Batik dress code, event details and a calm ivory attendance panel. Continue the identity through cards, agenda, login and hall/projector screens. Use deep navy #081526, raised navy #12243a, champagne #e5d5ae, antique gold #b89a56, ivory #faf8f1 and muted ink #657082. Preserve every workflow and draw rule.
+
+Approaches: another palette edit would retain the dashboard impression; a ceremonial introduction with an integrated attendance area gives the event a distinct arrival experience without changing navigation or behavior. User selected the latter. Keep readable live text over the background, responsive stacking, visible focus and reduced-motion support.
+
+Prepare for a new user-created Supabase project. Remove embedded old credentials and sanitize copied local environment connection values without printing them. Missing settings must show the public event design with an honest unavailable confirmation state, and admin functionality must remain closed. Setup instructions belong in admin/developer documentation, not the guest experience. Preserve RLS, admin allowlist and all RPC contracts. Fresh installation must have no automatically active example event; test-only sample data is opt-in. Rebrand defaults in the fresh schema without rewriting historical migrations. Do not create a hosted project or touch the old database.

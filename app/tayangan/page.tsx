@@ -102,7 +102,7 @@ export default function TayanganDewanPage() {
 
             <main>
                 <div className={styles.poster}>
-                    <Image src="/arpa-banner.svg" alt="Anugerah ARPA Kebangsaan 2026" width={4094} height={1516} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1216px) calc(100vw - 4rem), 1152px" preload className={styles.banner} />
+                    <Image src="/arpa-invitation.svg" alt="Anugerah ARPA Kebangsaan 2026" width={4094} height={1516} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1216px) calc(100vw - 4rem), 1152px" preload className={styles.banner} />
                 </div>
                 <div className={styles.stage}>
                     <section className={styles.invitation} aria-labelledby="event-title" aria-busy={loading}>
