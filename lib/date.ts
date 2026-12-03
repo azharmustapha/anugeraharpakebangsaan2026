@@ -1,4 +1,4 @@
-const dateFormatter = new Intl.DateTimeFormat('en-MY', {
+const dateFormatter = new Intl.DateTimeFormat('ms-MY', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur',
 });
 
@@ -25,25 +25,26 @@ function parseClockTime(value: string): { hour: number; minute: number; second: 
   return { hour, minute, second };
 }
 
-const timeFormatter = new Intl.DateTimeFormat('en-US', {
-  hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Asia/Kuala_Lumpur',
+const timeFormatter = new Intl.DateTimeFormat('ms-MY', {
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Kuala_Lumpur',
 });
+
+function displayClock({ hour, minute, second }: { hour: number; minute: number; second: number }, includeSeconds: boolean): string {
+  const period = hour < 12 ? 'pagi' : hour < 14 ? 'tengah hari' : hour < 19 ? 'petang' : 'malam';
+  const seconds = includeSeconds ? `:${String(second).padStart(2, '0')}` : '';
+  return `${String(hour % 12 || 12).padStart(2, '0')}:${String(minute).padStart(2, '0')}${seconds} ${period}`;
+}
 
 export function formatTime(value: string | Date | null | undefined, includeSeconds = false): string {
   if (!value) return '—';
   const clock = typeof value === 'string' ? parseClockTime(value) : null;
-  if (clock) {
-    const hour = String(clock.hour % 12 || 12).padStart(2, '0');
-    const minute = String(clock.minute).padStart(2, '0');
-    const seconds = includeSeconds ? `:${String(clock.second).padStart(2, '0')}` : '';
-    return `${hour}:${minute}${seconds} ${clock.hour < 12 ? 'AM' : 'PM'}`;
-  }
+  if (clock) return displayClock(clock, includeSeconds);
   if (typeof value === 'string' && !/^\d{4}-\d{2}-\d{2}T/.test(value)) return '—';
   const date = value instanceof Date ? value : new Date(value);
   if (!Number.isFinite(date.getTime())) return '—';
   const parts = timeFormatter.formatToParts(date);
   const part = (type: Intl.DateTimeFormatPartTypes) => parts.find(entry => entry.type === type)?.value;
-  return `${part('hour')}:${part('minute')}${includeSeconds ? `:${part('second')}` : ''} ${part('dayPeriod')}`;
+  return displayClock({ hour: Number(part('hour')), minute: Number(part('minute')), second: Number(part('second')) }, includeSeconds);
 }
 
 export function toTimeInput(value: string | null | undefined): string {

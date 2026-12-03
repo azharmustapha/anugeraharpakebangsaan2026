@@ -40,6 +40,9 @@ export default function AturCaraPage() {
     const now = useSyncExternalStore(subscribeClock, getClockSnapshot, getServerClockSnapshot);
     const currentAgendaId = getCurrentAgendaId(senaraiAgenda, perhimpunan?.tarikh ?? null, now);
     const agendaGroups = groupAgenda(senaraiAgenda);
+    const themeText = perhimpunan?.tema?.trim();
+    const normalizeTitle = (value: string) => value.replace(/\s+/g, ' ').toLocaleLowerCase('ms');
+    const showTheme = Boolean(themeText && normalizeTitle(themeText) !== normalizeTitle(perhimpunan?.tajuk ?? ''));
 
     useEffect(() => {
         async function muatAturCara() {
@@ -112,7 +115,7 @@ export default function AturCaraPage() {
                             <h2 className="font-bold text-[#101e35] text-base leading-snug">
                                 {perhimpunan.tajuk}
                             </h2>
-                            <EventTheme tema={perhimpunan.tema} />
+                            {showTheme && <EventTheme tema={perhimpunan.tema} />}
                             <div className="flex flex-col gap-2 text-xs font-medium text-slate-500">
                                 <div className="flex items-center gap-2">
                                     <Calendar className="w-4 h-4 text-slate-500" />

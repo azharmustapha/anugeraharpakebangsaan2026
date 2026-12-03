@@ -1,4 +1,4 @@
-import { Calendar, Clock, Loader2, MapPin, Minimize, QrCode, ScanLine, Users } from 'lucide-react';
+import { Award, Calendar, Clock, Loader2, MapPin, Minimize, QrCode, ScanLine, Users } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import type { CSSProperties, Ref } from 'react';
 import { formatDate } from '@/lib/date';
@@ -31,9 +31,10 @@ export function AssemblyDisplay({
         <div className={styles.display}>
             <header className={styles.header}>
                 <div className={styles.brand}>
+                    <span className={styles.brandMark}><Award aria-hidden="true" /></span>
                     <div>
-                        <p>Urus Setia Anugerah ARPA</p>
-                        <span>Paparan kehadiran dewan</span>
+                        <p>Anugerah ARPA</p>
+                        <span>Kebangsaan 2026</span>
                     </div>
                 </div>
                 <div className={styles.controls}>
@@ -54,8 +55,9 @@ export function AssemblyDisplay({
             <main className={styles.main}>
                 <section className={styles.event} aria-labelledby="display-event-title" aria-busy={loading}>
                     <div className={styles.eventInfo}>
+                        <p className={styles.welcome}>Selamat datang ke majlis</p>
                         <h1 id="display-event-title" title={event?.tajuk}>{loading ? 'Menyediakan paparan dewan…' : error
-                            ? 'Maklumat sesi tidak dapat dimuatkan' : event?.tajuk || 'Menunggu perhimpunan seterusnya'}</h1>
+                            ? 'Maklumat sesi tidak dapat dimuatkan' : event?.tajuk || 'Menantikan majlis seterusnya'}</h1>
                         {event && !error ? (
                             <div className={styles.details}>
                                 <span><Calendar aria-hidden="true" />{formatDate(event.tarikh)}</span>
@@ -95,11 +97,12 @@ export function AssemblyDisplay({
                     </section>
 
                     <section className={styles.registration} aria-labelledby="display-qr-title" aria-busy={loading}>
+                        <p className={styles.registrationLabel}>Pengesahan kehadiran</p>
                         <h2 id="display-qr-title"><ScanLine aria-hidden="true" />{active ? 'Imbas & sahkan kehadiran'
                             : loading ? 'Menyediakan kod QR' : 'Kod QR belum tersedia'}</h2>
                         <div className={styles.qr}>
                             {active && registrationUrl ? (
-                                <QRCodeSVG value={registrationUrl} size={640} level="M" marginSize={4}
+                                <QRCodeSVG value={registrationUrl} size={640} level="M" marginSize={4} bgColor="#ffffff" fgColor="#091727"
                                     role="img" title="Kod QR pengesahan kehadiran sesi aktif" />
                             ) : (
                                 <div className={styles.qrPlaceholder}>
@@ -116,7 +119,7 @@ export function AssemblyDisplay({
 
             <footer className={styles.footer}>
                 <span>Urus Setia Anugerah ARPA</span>
-                <span>{error ? 'Mencuba semula secara automatik' : 'Paparan kehadiran dewan'}</span>
+                <span>{error ? 'Mencuba semula secara automatik' : 'Meraikan kecemerlangan bersama'}</span>
             </footer>
         </div>
     );

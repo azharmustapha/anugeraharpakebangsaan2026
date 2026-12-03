@@ -1,4 +1,5 @@
 import type { KehadiranPeserta, PendaftaranPeserta } from '../types/database';
+import { formatDate, formatTime } from './date.ts';
 
 export interface ParticipantRow {
   id: string;
@@ -27,9 +28,6 @@ export function buildParticipantList(registrations: PendaftaranPeserta[], attend
   return rows.sort((a, b) => a.nama_pegawai.localeCompare(b.nama_pegawai, 'ms'));
 }
 
-const hourFormatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-const dayFormatter = new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'long', year: 'numeric' });
-
 export function buildAdminOverview(registrations: PendaftaranPeserta[], attendance: KehadiranPeserta[]) {
   const participants = buildParticipantList(registrations, attendance);
   const checkedIn = participants.filter(row => row.registration && row.attendance).length;
@@ -48,14 +46,14 @@ export function buildAdminOverview(registrations: PendaftaranPeserta[], attendan
     const hour = Math.floor(time / 3_600_000) * 3_600_000;
     hours.set(hour, (hours.get(hour) || 0) + 1);
   }
-  const multipleDays = new Set([...hours.keys()].map(hour => dayFormatter.format(hour))).size > 1;
+  const multipleDays = new Set([...hours.keys()].map(hour => formatDate(new Date(hour)))).size > 1;
   return {
     registered: registrations.length, attended: attendance.length, checkedIn,
     pending: registrations.length - checkedIn, legacy: attendance.length - checkedIn,
     rate: registrations.length ? Math.round(checkedIn / registrations.length * 100) : null,
     divisions: [...divisions.values()].sort((a, b) => b.registered - a.registered || b.attended - a.attended || a.name.localeCompare(b.name, 'ms')),
     arrivals: [...hours].sort((a, b) => a[0] - b[0]).map(([hour, count]) => ({
-      hour, count, label: `${multipleDays ? dayFormatter.format(hour) + ' · ' : ''}${hourFormatter.format(hour)}`,
+      hour, count, label: `${multipleDays ? formatDate(new Date(hour)) + ' · ' : ''}${formatTime(new Date(hour))}`,
     })),
   };
 }

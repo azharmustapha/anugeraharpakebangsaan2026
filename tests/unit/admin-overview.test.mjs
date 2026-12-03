@@ -31,7 +31,7 @@ test('overview separates preregistration attendance from legacy records and grou
     { name:'Unit B', registered:1, attended:0 },
     { name:'Unit C', registered:0, attended:1 },
   ]);
-  assert.deepEqual(result.arrivals.map(row => [row.label,row.count]), [['07:00',1],['08:00',1]]);
+  assert.deepEqual(result.arrivals.map(row => [row.label,row.count]), [['07:00 pagi',1],['08:00 pagi',1]]);
 });
 
 test('participant list retains pending registrations and every unlinked attendance record', () => {
@@ -43,12 +43,12 @@ test('participant list retains pending registrations and every unlinked attendan
   assert.equal(rows.find(row => row.attendance?.id === 'a2').registration, null);
 });
 
-test('arrival labels show full Malaysian English dates across local midnight', () => {
+test('arrival labels show full Malay dates and day periods across local midnight', () => {
   const result = overview.buildAdminOverview([], [
-    { ...attendance[0], waktu_hadir: '2026-11-02T15:45:00Z' },
-    { ...attendance[1], waktu_hadir: '2026-11-02T16:15:00Z' },
+    { ...attendance[0], waktu_hadir: '2026-12-02T15:45:00Z' },
+    { ...attendance[1], waktu_hadir: '2026-12-02T16:15:00Z' },
   ]);
-  assert.deepEqual(result.arrivals.map(row => row.label), ['2 November 2026 · 23:00', '3 November 2026 · 00:00']);
+  assert.deepEqual(result.arrivals.map(row => row.label), ['2 Disember 2026 · 11:00 malam', '3 Disember 2026 · 12:00 pagi']);
 });
 
 test('empty and legacy-only sessions have no invented attendance percentage', () => {
