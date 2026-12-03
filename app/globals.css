@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f5ef;
+  --foreground: #18263b;
+  --denim: #101e35;
+  --denim-mid: #987b3c;
+  --denim-pale: #ddd3b9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--foreground); }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--denim); outline-offset: 4px; }
+.site-background { background: var(--background); background-image: repeating-linear-gradient(115deg, transparent 0 5px, #101e3503 5px 6px); min-height: 100svh; display: flex; flex-direction: column; }
+.site-content { width: 100%; flex: 1 0 auto; overflow-wrap: anywhere; }
+.site-content > div { background-color: transparent; border-radius: inherit; }
+.site-navbar { border-bottom: 1px solid #e4ddcc; flex-shrink: 0; }
+.brand-mark { display: block; flex-shrink: 0; width: 4.75rem; height: 3.75rem; object-fit: contain; background: white; }
+.navbar-wordmark { display: block; max-width: 20rem; }
+.navbar-wordmark > span { display: block; font-size: 0.9375rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+.navbar-wordmark small { display: block; margin-top: 0.3rem; color: #626878; font-size: 0.6875rem; }
+.denim-surface { position: relative; background-color: var(--denim); background-image: repeating-linear-gradient(115deg, transparent 0 3px, #ffffff05 3px 4px), repeating-linear-gradient(25deg, transparent 0 4px, #0e29451a 4px 5px); color: white; }
+.denim-surface::before { content: ''; position: absolute; inset: 0.65rem; border: 1px dashed #ddd3b980; border-radius: 0.55rem; pointer-events: none; }
+.registration-panel { background: white; border: 1px solid #ccdbe8; border-radius: 1rem; padding: 2rem; box-shadow: 0 15px 45px #101e3508; }
+.registration-input { display: block; width: 100%; min-height: 3rem; padding: 0.75rem; border: 1px solid #ddd3b9; border-radius: 0.5rem; background: white; color: var(--foreground); font-size: 1rem; }
+.registration-input::placeholder { color: #758a9c; }
+.registration-input:disabled { background: var(--background); }
+.primary-action, .secondary-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.25rem; border: 1px solid var(--denim); border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.primary-action { background: var(--denim); color: white; box-shadow: inset 0 0 0 3px var(--denim), inset 0 0 0 4px #ffffff25; }
+.primary-action:hover:not(:disabled) { background: #315f8b; }
+.secondary-action { background: white; border-color: #ddd3b9; color: var(--denim); }
+.secondary-action:hover { background: var(--background); }
+.primary-action:disabled { opacity: 0.5; cursor: not-allowed; }
+.event-theme { border-left: 2px solid var(--denim-pale); padding-left: 0.875rem; margin-top: 1rem; min-width: 0; max-width: 60ch; }
+.event-theme-label { color: #626878; font-size: 0.75rem; line-height: 1.5; }
+.event-theme-text { margin-top: 0.375rem; color: var(--denim); font: 800 1.5rem/1.15 'Arial Black', 'Segoe UI', sans-serif; letter-spacing: -0.045em; white-space: pre-line; overflow-wrap: anywhere; }
+.event-theme-display .event-theme-text { font-size: clamp(2rem, 3.5vw, 3rem); }
+.event-theme-image { display: block; width: 100%; height: auto; margin-top: 0.5rem; object-fit: contain; }
+.session-code { color: var(--denim-mid); font-size: 0.6875rem; font-weight: 600; }
+.attendance-card { background: white; border: 1px solid #b9cddd; border-radius: 0.875rem; overflow: hidden; box-shadow: 0 20px 55px #101e3512; color: #18263b; }
+.attendance-card-brand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 1rem 1.5rem; background: white; }
+.attendance-card-brand strong { font-size: 0.6875rem; color: #101e35; line-height: 1.4; white-space: nowrap; }
+.attendance-card-brand > span { display: flex; flex-direction: column; align-items: end; gap: 0.4rem; margin-left: auto; color: #626878; font-size: 0.625rem; }
+.attendance-card-brand > span svg { width: 1rem; height: 1rem; color: #101e35; }
+.attendance-card-brand .brand-mark { width: 3.5rem; height: 2.8rem; }
+.attendance-card-top { overflow: hidden; background: #101e35; }
+.attendance-card-header-image { display: block; width: 100%; height: auto; }
+.attendance-card-main { padding: 1.4rem 1.75rem 1.5rem; }
+.attendance-verified { display: flex; align-items: center; gap: 0.4rem; color: #35614d; font-size: 0.6875rem; }
+.attendance-card-name { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.025em; margin-top: 0.8rem; line-height: 1.3; }
+.attendance-card-unit { font-size: 0.75rem; line-height: 1.6; color: #626878; margin-top: 0.3rem; }
+.attendance-card-main .session-code { margin-top: 1.25rem; }
+.attendance-card-event { font-size: 0.8125rem; font-weight: 600; line-height: 1.5; margin-top: 0.3rem; }
+.attendance-card-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.6875rem; line-height: 1.5; margin-top: 1rem; }
+.attendance-card-meta dt { color: #626878; margin-bottom: 0.2rem; }
+.attendance-card-meta dd { font-weight: 600; }
+.attendance-card-stub { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.75rem; border-top: 2px dashed #afc3d5; background: #f7f5ef; }
+.attendance-card-stub::before, .attendance-card-stub::after { content: ''; position: absolute; width: 1.25rem; height: 1.25rem; top: -0.625rem; border: 1px solid #b9cddd; border-radius: 50%; background: white; }
+.attendance-card-stub::before { left: -0.7rem; }
+.attendance-card-stub::after { right: -0.7rem; }
+.attendance-card-number { min-width: 0; }
+.attendance-card-number > span:not(.music-wave) { display: block; font-size: 0.6875rem; color: #626878; }
+.attendance-card-number strong { display: block; font-size: 3.25rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.055em; color: var(--denim); font-variant-numeric: tabular-nums; }
+.attendance-card-number .music-wave { height: 0.8rem; width: 4rem; margin: 0.3rem 0; }
+.attendance-card-number p { color: #626878; font-size: 0.625rem; line-height: 1.6; max-width: 23ch; }
+.attendance-card-qr { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+.attendance-card-qr > span { font-size: 0.5625rem; color: #626878; }
+.site-footer { background: white; border-top: 1px solid #e4ddcc; color: var(--foreground); flex: 0 0 auto; }
+.footer-content { max-width: 76rem; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr minmax(16rem,0.5fr); gap: 3rem; }
+.footer-brand-link { display: inline-flex; align-items: center; gap: 0.875rem; }
+.footer-brand-name { display: block; font-size: 0.9375rem; font-weight: 650; }
+.footer-brand-subtitle { display: block; margin-top: 0.2rem; color: #626878; font-size: 0.75rem; }
+.footer-description { max-width: 25rem; margin-top: 0.875rem; color: #626878; font-size: 0.75rem; line-height: 1.8; }
+.footer-navigation h2 { margin-bottom: 0.5rem; color: var(--denim); font-size: 0.75rem; font-weight: 600; }
+.footer-links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.75rem; color: #626878; }
+.footer-links a:hover { color: var(--denim); text-decoration: underline; text-underline-offset: 0.3rem; }
+.footer-bottom { border-top: 1px solid #e5edf4; }
+.footer-bottom-content { max-width: 76rem; margin: 0 auto; padding: 1rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; color: #626878; font-size: 0.6875rem; line-height: 1.7; }
+@media (max-width: 767px) {
+  .registration-panel { padding: 1.5rem; }
+  .footer-content { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.75rem 1.25rem; }
+  .footer-bottom-content { flex-direction: column; padding: 1rem 1.25rem; }
+  .site-content input:not([type="checkbox"]):not([type="radio"]), .site-content select, .site-content textarea { font-size: 1rem; }
+  .attendance-card-main { padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* Shared admin panels and the public confirmation card use the same quiet edges. */
+.denim-panel { background: #fff; border: 1px solid #ccdbe8; border-radius: 0.75rem; padding: 1.5rem; }
+.denim-stat { background: #fff; border: 1px solid #e4ddcc; border-radius: 0.75rem; padding: 1.25rem; color: #626878; font-size: 0.75rem; }
+.denim-stat strong { display: block; margin-top: 0.5rem; color: #101e35; font-size: 2rem; font-weight: 500; line-height: 1.15; }
+.registration-panel:has(> .checkin-heading) { padding: 0; overflow: hidden; }
+.checkin-heading { position: relative; padding: 2rem; background-color: #101e35; background-image: repeating-linear-gradient(115deg, transparent 0 3px, #ffffff05 3px 4px), repeating-linear-gradient(25deg, transparent 0 4px, #0e29451a 4px 5px); color: white; }
+.registration-panel[data-appearance="default"] > .checkin-heading { background: linear-gradient(#101e3580, #101e3580), url('/arpa-texture.svg') center / cover no-repeat, #101e35; }
+.checkin-heading::before { content: ''; position: absolute; inset: 0.6rem; border: 1px dashed #ddd3b980; border-radius: 0.55rem; pointer-events: none; }
+.checkin-heading p { position: relative; display: flex; align-items: center; gap: 0.5rem; color: #eee8d9; font-size: 0.75rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.checkin-heading h2 { position: relative; font-size: 1.45rem; font-weight: 500; line-height: 1.45; letter-spacing: -0.025em; }
+.checkin-content { padding: 2rem; }
+@media (max-width: 767px) { .checkin-heading, .checkin-content { padding: 1.6rem; } }
+/* Static musical details are shared across the concert and its ticket. */
+.music-wave { display: inline-flex; align-items: center; justify-content: space-between; gap: 2px; width: 5rem; height: 2rem; color: inherit; flex-shrink: 0; }
+.music-wave > i { display: block; width: 3px; height: var(--bar-height); min-height: 2px; border-radius: 2px; background: currentColor; }
+.concert-artwork { position: relative; width: 18rem; aspect-ratio: 1; color: #eee8d9; }
+.concert-orbit { position: absolute; inset: 2%; border: 1px solid #e1c9874d; border-radius: 50%; }
+.concert-orbit::after { content: ''; position: absolute; inset: -7%; border: 1px dashed #e1c98730; border-radius: 50%; }
+.concert-record { position: absolute; inset: 10%; border-radius: 50%; border: 2px solid #82a2be; background: repeating-radial-gradient(circle, #17273f 0 2px, #5e5033 3px 4px, #163b5f 5px 7px); box-shadow: 5px 12px 24px #0a27444d; }
+.concert-record-label { position: absolute; inset: 31%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; border-radius: 50%; background: #f7f5ef; color: #101e35; text-align: center; }
+.concert-record-label > svg { width: 16%; height: 16%; }
+.concert-record-label > span { font-size: clamp(0.7rem, 1.4vw, 1.125rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+.concert-record-label > i { margin-top: 0.2rem; width: 6px; height: 6px; background: #101e35; border-radius: 50%; }
+.concert-mic { position: absolute; width: 60%; height: 80%; right: 2%; bottom: -3%; transform: rotate(13deg); color: #f3f7fb; filter: drop-shadow(4px 6px 0 #17273f); }
+.concert-mic > svg { width: 100%; height: 100%; }
+.concert-note { position: absolute; width: 12%; height: 12%; top: -1%; right: 10%; transform: rotate(12deg); }
+.concert-spark { position: absolute; bottom: 9%; left: -1%; font-size: 2rem; }
+.concert-ribbon { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid #ddd3b9; border-radius: 0.625rem; background: white; color: #101e35; font-size: 0.75rem; }
+.concert-ribbon > span:first-child { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.concert-ribbon > span:first-child svg { width: 1rem; height: 1rem; }
+.concert-ribbon > span:last-child { color: #626878; font-size: 0.6875rem; }
+.concert-ribbon .music-wave { width: 4rem; height: 1.4rem; color: #987b3c; }
+.checkin-heading .music-wave { width: 3.25rem; height: 1.1rem; margin-left: auto; }
+.footer-bottom-content > p:first-child { display: inline-flex; align-items: center; gap: 1rem; font-weight: 600; color: #101e35; }
+.footer-bottom .music-wave { width: 3.5rem; height: 1rem; }
+.ticket-page-intro { margin-bottom: 1.5rem; text-align: center; }
+.ticket-page-intro p { color: #35614d; font-size: 0.75rem; }
+.ticket-page-intro h2 { margin-top: 0.4rem; color: #101e35; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.04em; }
+.ticket-page-intro > span { display: block; margin-top: 0.5rem; color: #626878; font-size: 0.75rem; line-height: 1.6; }
+.agenda-concert-header { position: relative; padding: 2rem; overflow: hidden; border-radius: 0.875rem; margin-bottom: 1.5rem; background: linear-gradient(#101e3580, #101e3580), url('/arpa-texture.svg') center / cover no-repeat, #101e35; }
+.agenda-concert-header h1 { position: relative; font-size: 2.5rem; font-weight: 750; letter-spacing: -0.05em; }
+.agenda-concert-header > p { position: relative; font-size: 0.8125rem; color: #eee8d9; margin-top: 0.75rem; }
+.agenda-concert-header > .music-wave { position: absolute; right: 2rem; top: 2.5rem; width: 5rem; height: 2.5rem; color: #ddd3b9; }
+.admin-concert-ribbon { margin-bottom: 1.25rem; }
+@media (max-width: 767px) {
+  .navbar-wordmark { max-width: 13rem; }
+  .navbar-wordmark > span { font-size: 0.8125rem; }
+  .navbar-wordmark small { font-size: 0.5625rem; }
+  .site-navbar .brand-mark { width: 3.75rem; height: 3rem; }
+  .attendance-card-brand { padding-inline: 1.25rem; }
+  .attendance-card-main { padding: 1.25rem 1.5rem; }
+  .attendance-card-stub { padding: 1.25rem 1.5rem; }
+  .concert-record-label > span { font-size: 0.875rem; }
+  .concert-ribbon > span:last-child { display: none; }
+  .agenda-concert-header { padding: 1.75rem 1.5rem; }
+  .agenda-concert-header h1 { font-size: 2rem; }
+  .agenda-concert-header > .music-wave { right: 1.5rem; width: 3rem; }
+}
+body:has(.cabutan-page) .admin-theme-strip,
+body:has(.cabutan-projector) .admin-theme-strip { display: none; }
+
+/* Awards-night identity; functional class names are retained for compatibility. */
+:root { --arpa-navy: #101e35; --arpa-gold: #b49752; --arpa-ivory: #f7f5ef; }
+.site-background { background: var(--arpa-ivory); }
+.site-navbar { border-top: 3px solid var(--arpa-gold); border-bottom-color: #ddd3b9; }
+.navbar-wordmark > span, .footer-brand-name { font-family: Georgia, 'Times New Roman', serif; }
+.navbar-wordmark > span { font-size: 1.25rem; }
+.navbar-wordmark small { color: #766132; letter-spacing: .08em; }
+.arpa-brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border: 1px solid #b49752; border-radius: 50%; color: #987b3c; flex-shrink: 0; }
+.arpa-brand-mark > svg { width: 2.1rem; height: 2.1rem; }
+.site-footer { border-top: 1px solid #ddd3b9; background: #eee8d9; }
+.denim-panel, .registration-panel, .concert-ribbon { border-color: #ddd3b9; border-radius: .5rem; }
+.denim-panel { border-top: 2px solid #b49752; }
+.checkin-heading h2, .agenda-concert-header h1, .attendance-card-event, .ticket-page-intro h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.015em; }
+.checkin-heading, .registration-panel[data-appearance="default"] > .checkin-heading, .agenda-concert-header { background: #101e35 url('/arpa-texture.svg') center / cover; }
+.checkin-heading::before { border: 1px solid #b4975266; border-radius: .25rem; }
+.attendance-card-brand { border-bottom: 2px solid #b49752; }
+.attendance-card-top { background: #101e35; }
+.attendance-card-header-image { width: 100%; height: auto; }
+.attendance-card-stub { border-color: #b49752; }
+.music-wave.ceremony-rule { gap: .5rem; color: #b49752; }
+.music-wave.ceremony-rule > i { height: 1px; min-height: 1px; width: auto; flex: 1; border-radius: 0; }
+.music-wave.ceremony-rule > svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.ceremony-emblem { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem; color: #e1c987; }
+.ceremony-emblem > svg { width: 65%; height: 65%; }
+.ceremony-emblem > span { font-family: Georgia, serif; font-size: 1.4rem; letter-spacing: .06em; }
+.concert-ribbon { flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }

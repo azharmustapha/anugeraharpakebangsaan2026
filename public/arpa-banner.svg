@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="889" viewBox="0 0 2400 889">
+<title>Anugerah ARPA Kebangsaan 2026</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#20334e"/></linearGradient><linearGradient id="gold"><stop stop-color="#987b3c"/><stop offset=".5" stop-color="#eedda9"/><stop offset="1" stop-color="#b49752"/></linearGradient></defs>
+<path fill="url(#bg)" d="M0 0h2400v889H0z"/>
+<g fill="none" stroke="#b49752"><path opacity=".65" d="M65 65h2270v759H65z"/><path opacity=".25" d="M85 85h2230v719H85z"/><path opacity=".18" d="M1820 0l580 580M1940 0l460 460M2060 0l340 340M0 620l269 269M0 740l149 149"/></g>
+<g transform="translate(1110 145)" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"><path d="M40 0h100v53c0 48-20 73-50 73S40 101 40 53zM40 16H10v29c0 31 18 45 38 45M140 16h30v29c0 31-18 45-38 45M90 126v35M50 173h80M65 161h50"/><path stroke-width="3" d="M90 20l7 15 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2z"/></g>
+<text x="1200" y="435" fill="#f7f5ef" text-anchor="middle" font-family="Georgia,serif" font-size="106">Anugerah ARPA</text>
+<text x="1200" y="555" fill="#f7f5ef" text-anchor="middle" font-family="Georgia,serif" font-size="88">Kebangsaan 2026</text>
+<path d="M950 620h500" stroke="url(#gold)" stroke-width="2"/>
+<text x="1200" y="701" fill="#e1c987" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" letter-spacing="3">Mengiktiraf pencapaian. Meraikan kecemerlangan.</text>
+</svg>

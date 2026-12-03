@@ -1,0 +1,160 @@
+# Naik taraf White & Denim dan prapendaftaran
+
+Panduan semasa: 31 Oktober 2026. Nama fail dikekalkan supaya pautan lama terus berfungsi. Tiada migrasi live, penyediaan akaun atau deployment dianggap selesai melalui perubahan repositori ini.
+
+## Pilih laluan pemasangan
+
+Database baharu menggunakan `supabase/schema.sql`, yang mengandungi kontrak akhir selepas semua perubahan. Skema menyertakan sesi demo aktif `KJPA-DEMO`; semak/edit tajuk, tarikh dan lokasi sebenar atau cipta sesi majlis sebelum membuka pengesahan kepada peserta. Database sedia ada menjalankan hanya migrasi yang belum digunakan, mengikut turutan berikut dalam `supabase/migrations/`:
+
+1. `202610070001_security_and_sessions.sql`
+2. `202610070002_passport_numbers.sql`
+3. `202610080001_registration_email_and_pledge.sql`
+4. `202610130001_create_event_time_compatibility.sql`
+5. `202610130002_agenda_management.sql`
+6. `202610130003_optional_agenda_start.sql`
+7. `202610140001_cabutan_winners.sql`
+8. `202610170001_cabutan_exclude_passports.sql`
+9. `202610270001_white_denim_preregistration.sql`
+10. `202610310001_all_attendees_cabutan.sql`
+11. `202610310002_audit_trail.sql`
+
+Migrasi ketiga ialah langkah struktur sejarah; ia tidak bermaksud borang e-mel/akur janji lama dibuka semula. Migrasi kesembilan menggugurkan kedua-dua overload pendaftaran awam lama dan laluan simpan pemenang pilihan klien. Migrasi kesepuluh membenarkan semua peserta yang sudah hadir, termasuk No. Peserta 1–5, menyertai cabutan; pemenang terdahulu kekal dikecualikan. Slot 1 mempunyai 75 cabutan dan Slot 2 mempunyai 80 cabutan, diikuti cabutan utama tanpa had tetap. Jangan jalankan aplikasi lama terhadap kontrak baharu, atau aplikasi baharu sebelum SQL sepadannya tersedia.
+
+## Jejak audit pentadbir
+
+Migrasi ke-11 menyediakan `/admin/audit` (modul **Jejak audit**) dengan tapisan modul/tindakan, 50 rekod setiap halaman dan butiran sebelum/selepas. Trigger database merekod INSERT, UPDATE dan DELETE pada sesi, prapendaftaran, kehadiran, tentatif, pemenang cabutan dan keahlian pentadbir, termasuk perubahan melalui RPC. Ia merekod UUID/e-mel pelaku ketika perubahan, peranan panggilan dan masa database; paparan menggunakan waktu Malaysia. Perubahan tanpa perbezaan dan transaksi yang dibatalkan tidak menghasilkan sejarah tambahan. Login/logout dan bacaan/eksport bukan mutasi jadual dan tidak direkod di sini.
+
+Sejarah bermula apabila migrasi digunakan; tiada sejarah lama direka atau diisi semula. No. KP dan token pasport dikecualikan daripada snapshot. Hanya pentadbir semasa boleh membaca jejak audit. Tiada keizinan INSERT/UPDATE/DELETE/TRUNCATE untuk peranan aplikasi, termasuk `service_role`; penulisan dibuat oleh trigger dalaman dalam schema `audit_private` yang tidak terdedah sebagai RPC. Trigger turut menolak UPDATE/DELETE/TRUNCATE audit melalui SQL pemilik biasa. TRUNCATE jadual yang diaudit ditolak kerana ia memintas trigger baris; gunakan DELETE yang diaudit. Tiada foreign key audit yang boleh menyebabkan pemadaman sejarah apabila sesi/pengguna dipadam.
+
+Pemilik database yang boleh menggugurkan jadual, membuang trigger atau menukar keizinan masih mengawal database. Untuk perlindungan terhadap pengendali database sendiri, perlukan salinan log ke storan luaran yang dikunci. Tiada jaminan tersebut diberikan oleh jadual aplikasi ini.
+
+Gunakan migrasi pada database sasaran sebelum deploy aplikasi sepadan. Ujian tempatan: `node --test tests/database/audit-trail.test.mjs tests/unit/audit-trail.test.mjs`; ia mengesahkan pemasangan baharu/naik taraf, rakaman automatik/RPC, hak akses, penolakan perubahan, rollback dan pengekalan sejarah. Migrasi disediakan mengikut penamaan repositori kerana CLI Supabase tidak tersedia dalam persekitaran pembangunan ini.
+
+## Sandaran dan persediaan
+
+Gunakan tempoh penyelenggaraan, hentikan pengesahan/cabutan, ambil sandaran database lengkap dan sahkan kaedah pemulihannya. Rekod jumlah sesi, kehadiran dan pemenang; simpan snapshot token/No. Peserta dalam saluran pentadbiran selamat untuk perbandingan selepas migrasi. Jangan masukkan data peribadi atau token sebenar ke chat, Git atau log CI.
+
+Uji keseluruhan turutan pada salinan staging dahulu. Migrasi keselamatan lama mungkin berhenti pada polisi tambahan atau nama bertindih yang tidak dikenal pasti. Semak dengan pemilik data; jangan padam peserta, reka identiti atau membuka SELECT awam untuk memintas pemeriksaan. Selepas kontrak baharu tersedia, dua orang dengan nama sama dibenarkan berdasarkan KP berbeza.
+
+Jika beberapa sesi aktif pada skema lama, migrasi keselamatan mengekalkan satu sesi mengikut turutan deterministik; semak sesi aktif yang dikehendaki selepas naik taraf. Migrasi baharu menggunakan transaksi serta kunci jadual/baris. Jangan menjalankan penulisan serentak semasa rollout.
+
+## Perubahan kontrak akhir
+
+| Data/operasi | Kontrak semasa |
+| --- | --- |
+| `pendaftaran_peserta` | Nama, KP teks 12 digit, unit, e-mel pilihan, sesi, masa/identiti pendaftar; unik `(perhimpunan_id,no_kp)` |
+| `kehadiran_peserta` | Rekod hadir, `pendaftaran_id` unik bagi rekod baharu, `kaedah_pengesahan`, `disahkan_oleh`, masa/token/No. Peserta |
+| `cabutan_permohonan` | Snapshot keputusan/calon per ID cabutan; tiada akses jadual bagi role API |
+| `perhimpunan.penganjur` | Sesi lama tanpa metadata ditandakan `BRSA (sejarah)`; sesi baharu Kelab JPA |
+| `preregister_participants(event_id,participants)` | Admin, JSON array 1–1000 objek; sahkan seluruh kelompok, pulangkan jumlah import; gagal seluruh transaksi jika tidak sah/pendua |
+| `update_preregistered_participant(registration_id,officer_name,identity_number,division,email_address)` | Admin; KP tidak boleh berubah selepas hadir |
+| `check_in_participant(session_code,identity_number)` | Awam/admin; padan KP dipradaftar dan sesi aktif, pulangkan token sahaja |
+| `admin_check_in_participant(event_id,identity_number)` | Admin; kontrak hadir sama, merekod identiti admin |
+| `get_passport(passport_token)` | Awam melalui token; objek kad tanpa KP/e-mel atau null |
+| `get_attendance_count(event_id)` | Kiraan rekod hadir sahaja |
+| `draw_cabutan_winner(draw_id,event_id)` | Admin; pilih/simpan pemenang dan snapshot dalam satu transaksi, pulangkan `{winner,candidates}` |
+| `update_event_details(event_id,event_title,event_theme,event_date,start_time,venue)` | Admin; edit metadata, tetapkan Kelab JPA; tidak mengubah status aktif |
+| `create_event(event_title,event_theme,event_date,start_time,venue,session_code)` | Admin; sesi baharu Kelab JPA, tema kosong menjadi White & Denim, pertukaran sesi atomik |
+| `set_active_event(event_id)` | Admin; aktifkan satu sesi; null menutup semua sesi |
+
+Objek import menggunakan `{nama_pegawai,no_kp,bahagian_unit,emel}`. KP mesti JSON string; ruang/tanda sempang dibuang dan huruf ditolak. Nama ditrim/ditukar kepada huruf besar, unit ditrim dan e-mel pilihan dinormalisasi kepada huruf kecil. Nama/unit 1–200 aksara; e-mel sah maksimum 254; tema maksimum 500. Had import Excel UI ialah 2 MB dan 1–1,000 peserta daripada helaian pertama.
+
+`register_attendance` dan `save_cabutan_winner` digugurkan. Helper dalaman `normalize_identity_number` dan `record_participant_check_in` tidak boleh dilaksanakan oleh role API. Hanya admin allowlist boleh membaca prapendaftaran/kehadiran melalui RLS; tiada SELECT awam bagi kedua-dua jadual.
+
+## Data sejarah dan pengulangan migrasi
+
+Migrasi baharu tidak memadam atau menomborkan semula rekod/token/pemenang lama, dan tidak mereka KP, e-mel atau persetujuan. Rekod hadir lama kekal tanpa `pendaftaran_id`, dengan kaedah `legasi`. Ia tetap dikira hadir dan tertakluk kepada syarat cabutan biasa. Jangan mempradaftar semula peserta lama yang sudah hadir dalam sesi sama tanpa rekonsiliasi oleh pemilik data; tiada padanan automatik nama kepada KP.
+
+Tajuk, kod, tarikh, tema dan agenda sejarah tidak ditulis semula secara pukal. Untuk menukar sesi semasa kepada majlis Kelab JPA, pilih sesi yang betul dan simpan edit maklumat melalui dashboard; tindakan ini sengaja menetapkan penganjur Kelab JPA. `supabase/seeds/20261019_brsa2026_agenda.sql` ialah import sejarah khusus BRSA2026, bukan seed untuk sesi Kelab JPA.
+
+Migrasi `202610270001` boleh dijalankan semula: jadual/lajur/indeks sedia ada digunakan, fungsi/polisi diganti, dan metadata sejarah hanya diisi apabila penganjur null. Uji ulang pada staging dan bandingkan snapshot; jangan anggap keselamatan ulangan menggantikan sandaran. Jika SQL Editor kekal dalam transaksi dibatalkan, jalankan `ROLLBACK;`, siasat punca dan cuba semula selepas dibetulkan.
+
+## Akaun dan konfigurasi
+
+Cipta pengguna Supabase Auth, lengkapkan pengesahan e-mel, kemudian tambah UUID sebenar menggunakan alat pentadbiran dipercayai:
+
+```sql
+-- Gantikan UUID contoh dengan UUID pengguna yang sudah disahkan.
+INSERT INTO public.admin_users(user_id)
+VALUES ('00000000-0000-4000-8000-000000000001')
+ON CONFLICT (user_id) DO NOTHING;
+```
+
+Pendaftar dan urus setia menggunakan akses admin allowlist yang sama; tiada peranan akaun tambahan. Akaun biasa tidak boleh memasukkan dirinya ke allowlist. Pembatalan entri menolak operasi seterusnya, tetapi data yang sudah dimuat ke pelayar tidak boleh ditarik balik secara retroaktif.
+
+Gunakan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable/anon sahaja). Jangan letakkan service-role/secret key pada aplikasi. Tetapkan nilai sebelum binaan; perubahan URL/kunci memerlukan binaan semula. Fail `.env.local`, `.env.production` dan `.env.test` sebenar tidak dikomit.
+
+```powershell
+npm ci
+npm run build
+npm start
+```
+
+Jika menggunakan reverse proxy, tetapkan hos awam sebenar dengan betul. Kamera/perkongsian telefon memerlukan konteks HTTPS yang sesuai. Semak had/rate limit pada rangkaian dan platform sasaran; perlindungan teragih untuk endpoint KP tidak boleh disimpulkan daripada ujian satu proses.
+
+## Pengecualian cabutan peserta
+
+Selepas migrasi sedia ada, jalankan `supabase/migrations/20261102060232_participant_draw_exclusions.sql` bersama keluaran aplikasi ini. Database baharu sudah menyertakannya dalam `supabase/schema.sql`. Kedua-dua pengecualian bermula dengan `false`, termasuk rekod sedia ada. Tetapan sebelum hadir disalin ketika pengesahan dan perubahan seterusnya menyelaraskan rekod pendaftaran/kehadiran. Pilihan **Cabutan slot** meliputi Slot 1 dan 2; **Cabutan utama** digunakan selepas 155 pemenang biasa. Hanya pentadbir boleh menyimpan melalui `set_participant_draw_exclusion`; nombor peserta, pemenang dan snapshot cabutan terdahulu dikekalkan.
+
+## SQL penerimaan selepas migrasi
+
+Jalankan bacaan berikut dengan akaun pemilik. Hasil kiraan pelanggaran mestilah 0 dan akses awam yang dilarang mestilah false. Query ini tidak mencetak KP atau token.
+
+```sql
+SELECT count(*) AS active_sessions FROM public.perhimpunan WHERE status_aktif; -- 0 atau 1
+SELECT count(*) AS invalid_identity_rows FROM public.pendaftaran_peserta
+WHERE no_kp !~ '^[0-9]{12}$';
+SELECT count(*) AS duplicate_registration_groups FROM (
+  SELECT 1 FROM public.pendaftaran_peserta
+  GROUP BY perhimpunan_id,no_kp HAVING count(*)>1
+) d;
+SELECT count(*) AS duplicate_attendance_groups FROM (
+  SELECT 1 FROM public.kehadiran_peserta WHERE pendaftaran_id IS NOT NULL
+  GROUP BY pendaftaran_id HAVING count(*)>1
+) d;
+SELECT count(*) AS cross_event_links FROM public.kehadiran_peserta k
+JOIN public.pendaftaran_peserta p ON p.id=k.pendaftaran_id
+WHERE p.perhimpunan_id<>k.perhimpunan_id;
+SELECT count(*) AS publicly_disclosed_cards FROM public.kehadiran_peserta k
+WHERE public.get_passport(k.token_pasport) ?| ARRAY['no_kp','emel','akur_janji_pada'];
+SELECT to_regprocedure('public.register_attendance(text,text,text)') IS NULL AS old_short_rpc_removed,
+       to_regprocedure('public.register_attendance(text,text,text,text,boolean)') IS NULL AS old_registration_removed,
+       to_regprocedure('public.save_cabutan_winner(uuid,uuid,uuid)') IS NULL AS client_draw_removed;
+SELECT has_table_privilege('anon','public.pendaftaran_peserta','SELECT') AS public_preregistration_read,
+       has_table_privilege('anon','public.kehadiran_peserta','SELECT') AS public_attendance_read,
+       has_table_privilege('authenticated','public.cabutan_permohonan','SELECT') AS direct_snapshot_read;
+SELECT has_function_privilege('anon','public.check_in_participant(text,text)','EXECUTE') AS public_checkin_allowed,
+       has_function_privilege('anon','public.preregister_participants(uuid,jsonb)','EXECUTE') AS public_preregister_forbidden,
+       has_function_privilege('anon','public.record_participant_check_in(uuid,text,uuid)','EXECUTE') AS internal_checkin_forbidden;
+SELECT tablename,policyname,roles,cmd,qual,with_check FROM pg_policies
+WHERE schemaname='public' AND tablename IN
+('admin_users','perhimpunan','pendaftaran_peserta','kehadiran_peserta','atur_cara','cabutan_pemenang','cabutan_permohonan')
+ORDER BY tablename,policyname;
+```
+
+- [ ] Bandingkan jumlah/token/nombor/pemenang lama dengan snapshot sebelum migrasi; jangan memaparkan snapshot secara awam.
+- [ ] Uji nama sama/KP berbeza, KP berformat/sifar depan, pendua kelompok dan import tidak sah tanpa simpanan separa.
+- [ ] Uji awam/akaun biasa tidak boleh membaca prapendaftaran atau melaksanakan mutasi admin.
+- [ ] Uji belum dipradaftar, KP tidak sah dan sesi tertutup; tiada senarai peserta dibocorkan.
+- [ ] Uji pengesahan berulang/serentak: satu token, satu masa, satu nombor; cuba serentak dengan penutupan sesi.
+- [ ] Uji QR/kad lama dan baharu, PNG/PDF tanpa KP/e-mel, pengimbas sesi aktif dan hos/path QR yang tidak sah.
+- [ ] Uji cabutan tanpa calon, nombor 1–5, pemenang terdahulu, dua admin serentak dan retry ID sama selepas timeout/refresh.
+- [ ] Padankan count dengan rekod hadir, laporan status dengan prapendaftaran, dan sejarah pemenang selepas refresh.
+- [ ] Uji login/refresh/expiry/logout, pelayar mudah alih, kamera, perkongsian dan fullscreen dewan.
+
+## Ujian dan rollback
+
+```powershell
+npm test
+npm run lint
+npx tsc --noEmit --incremental false
+npm run build
+# Hanya projek ujian boleh dilupuskan dengan konfigurasi ujian berasingan:
+node --env-file=.env.test scripts/test-database.mjs
+node --env-file=.env.test scripts/test-session-concurrency.mjs
+node --env-file=.env.test scripts/test-auth.mjs
+```
+
+`npm test` menggunakan unit/PGlite. Skrip database memerlukan `TEST_DATABASE_URL` dan `ALLOW_DATABASE_TESTS=true`; sambungan mesti menyokong fixture pemilik/pertukaran role. Skrip auth menggunakan URL/kunci dan akaun admin/member ujian dalam `.env.test`; `TEST_APP_URL` menambah semakan HTTP. Tiada fallback automatik kepada kelayakan produksi. `SKIPPED` ialah belum diuji. Ujian ini bukan bukti kapasiti 100–400 atau pengesahan kamera fizikal.
+
+Jika rollout gagal, hentikan penulisan dan pulihkan database serta aplikasi versi sepadan menggunakan proses yang telah diuji. Nilai rekod sah yang dicipta selepas sandaran sebelum restore. Jangan menjalankan aplikasi lama dengan RPC baharu atau memulihkan akses awam ke jadual sebagai jalan pintas. Tiada migrasi turun automatik disediakan; backup dan rekonsiliasi data ialah sebahagian rancangan pemulihan.
