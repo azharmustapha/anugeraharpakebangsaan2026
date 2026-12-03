@@ -219,3 +219,8 @@ body:has(.ceremony-home) > .site-content { max-width: none; }
   .site-navbar .navbar-wordmark small { font-size: .5625rem; }
   .site-navbar .brand-mark { width: 2.75rem; height: 2.75rem; }
 }
+
+.attendance-card-table { margin: 1.25rem 0; padding: 1rem 1.25rem; border: 1px solid #b99a57; border-radius: 12px; background: #f6f0df; color: #101e35; }
+.attendance-card-table span { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; }
+.attendance-card-table strong { display: block; margin-top: .25rem; font-size: 1.8rem; line-height: 1.2; }
+.attendance-card-table p { margin-top: .35rem; font-size: .7rem; }

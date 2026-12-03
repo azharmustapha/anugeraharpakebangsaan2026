@@ -9,7 +9,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { passportNumber } from '../../lib/attendance.ts';
 import { formatDate, formatTime } from '../../lib/date.ts';
 
-async function renderCard() {
+async function renderCard(no_meja) {
   const source = await readFile(new URL('../../components/passport-card.tsx', import.meta.url), 'utf8');
   const compiled = transpileModule(source, { compilerOptions: { module: ModuleKind.CommonJS, jsx: JsxEmit.ReactJSX } }).outputText;
   const exports = {};
@@ -29,7 +29,7 @@ async function renderCard() {
     return imports[name];
   }, { location: { origin: 'https://majlis.example' } });
   const data = { nama_pegawai: 'Peserta Contoh', bahagian_unit: 'Unit Contoh', no_pasport: 28,
-    waktu_hadir: '2026-10-31T00:24:00Z', token_pasport: 'PAS-11111111',
+    waktu_hadir: '2026-10-31T00:24:00Z', token_pasport: 'PAS-11111111', no_meja,
     no_kp: '001231101234', emel: 'private@example.com',
     perhimpunan: { tajuk: 'Majlis Contoh', tarikh: '2026-10-31', lokasi: 'Dewan Contoh', kod_sesi: 'KJ26' } };
   return renderToStaticMarkup(exports.PassportCard({ data }));
@@ -41,6 +41,11 @@ test('attendance card links its QR to the same-origin canonical token URL', asyn
   const qr = renderToStaticMarkup(React.createElement(QRCodeSVG, { value: 'https://majlis.example/kad/PAS-11111111', size: 100, level: 'H', marginSize: 4, title: 'Kod QR tiket kehadiran' }));
   assert.ok(html.includes(qr), 'QR encodes the same canonical URL as the card link');
   assert.match(html, /No\. Peserta/);
+});
+
+test('ticket displays its assigned table and a useful fallback for legacy tickets', async () => {
+  assert.match(await renderCard(12), /<strong>Meja 12<\/strong>/);
+  assert.match(await renderCard(null), /Rujuk urus setia/);
 });
 
 test('attendance card does not expose private identity fields or retired folder content', async () => {

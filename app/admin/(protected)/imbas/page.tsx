@@ -13,7 +13,7 @@ import { formatTime } from '@/lib/date';
 import type { Perhimpunan } from '@/types/database';
 
 type Preview = { id: string; nama_pegawai: string; bahagian_unit: string | null; event: Perhimpunan; identity: string };
-type Verified = { nama_pegawai: string; bahagian_unit: string; no_pasport?: number; waktu_hadir: string; token_pasport: string };
+type Verified = { nama_pegawai: string; bahagian_unit: string; no_pasport?: number; no_meja?: number | null; waktu_hadir: string; token_pasport: string };
 
 function CardScanner({ onScan }: { onScan: (value: string) => Promise<void> }) {
   useEffect(() => {
@@ -57,6 +57,7 @@ export default function CheckInDeskPage() {
     try {
       const client = getBrowserSupabase();
       const { data: token, error } = await client.rpc('admin_check_in_participant', {event_id:preview.event.id,identity_number:preview.identity});
+      if (error?.code === 'P0003') throw new Error('Semua meja telah penuh. Tambah kapasiti meja sesi sebelum mengesahkan peserta.');
       if (error || typeof token !== 'string' || !isPassportToken(token)) throw new Error('Kehadiran belum dapat disahkan. Pastikan sesi masih aktif dan akses pentadbir sah. Cuba semula tidak menggandakan rekod.');
       const { data: card, error: cardError } = await client.rpc('get_passport',{passport_token:token});
       if (cardError || !card || card.token_pasport !== token) throw new Error('Kehadiran telah diterima tetapi kad belum dapat dimuatkan. Cuba pengesahan semula untuk kad yang sama.');
@@ -72,7 +73,7 @@ export default function CheckInDeskPage() {
       const client = getBrowserSupabase();
       const event = await findRegistrationSession(client, null);
       if (!event) throw new Error('Tiada sesi aktif untuk semakan kad.');
-      const { data, error } = await client.from('kehadiran_peserta').select('nama_pegawai,bahagian_unit,waktu_hadir,token_pasport,no_pasport')
+      const { data, error } = await client.from('kehadiran_peserta').select('nama_pegawai,bahagian_unit,waktu_hadir,token_pasport,no_pasport,no_meja')
         .eq('perhimpunan_id',event.id).eq('token_pasport',token).maybeSingle();
       if (error) throw new Error('Semakan tidak dapat dilakukan. Semak sambungan dan akses pentadbir.');
       const current = await findRegistrationSession(client,null);
@@ -88,7 +89,7 @@ export default function CheckInDeskPage() {
     <section className="denim-panel"><h2 className="mb-5 text-lg font-semibold">Pengesahan melalui nombor KP</h2><form onSubmit={findParticipant}><label htmlFor="desk-ic" className="mb-2 block text-sm">Nombor kad pengenalan peserta</label><input id="desk-ic" className="registration-input" inputMode="numeric" autoComplete="off" maxLength={20} required disabled={busy || scanning} value={identity} onChange={e => setIdentity(e.target.value)} placeholder="000000-00-0000" /><button className="primary-action mt-4 w-full" disabled={busy || scanning}><Search className="size-4" />{busy ? 'Menyemak…' : 'Semak peserta'}</button></form>
       {preview && <div className="mt-6 border-t border-slate-200 pt-6"><p className="session-code">{preview.event.kod_sesi}</p><h3 className="mt-2 text-xl font-semibold">{preview.nama_pegawai}</h3><p className="mt-2 text-sm text-slate-500">{preview.bahagian_unit}</p><p className="mt-4 text-xs leading-relaxed text-slate-500">Pastikan maklumat ini sepadan dengan peserta di kaunter.</p><button type="button" className="primary-action mt-4 w-full" disabled={busy} onClick={confirmAttendance}>{busy ? 'Mengesahkan…' : 'Sahkan hadir'}</button><button type="button" className="secondary-action mt-2 w-full" disabled={busy} onClick={() => setPreview(null)}>Batal</button></div>}
     </section>
-    {verified && <section className="denim-panel border-emerald-200" aria-labelledby="verified-title"><p role="status" className="mb-4 flex items-center gap-2 text-sm text-emerald-700"><CheckCircle2 className="size-5" />Kehadiran disahkan</p><h2 id="verified-title" className="text-2xl font-semibold">{verified.nama_pegawai}</h2><p className="mt-2 text-sm text-slate-500">{verified.bahagian_unit}</p><dl className="my-6 grid grid-cols-2 gap-4"><div><dt className="text-xs text-slate-500">No. Peserta</dt><dd className="mt-2 text-3xl font-semibold">{passportNumber(verified.no_pasport)}</dd></div><div><dt className="text-xs text-slate-500">Waktu hadir</dt><dd className="mt-2 text-lg">{formatTime(verified.waktu_hadir,true)}</dd></div></dl><Link href={`/kad/${encodeURIComponent(verified.token_pasport)}`} className="secondary-action w-full">Buka kad kehadiran</Link></section>}
+    {verified && <section className="denim-panel border-emerald-200" aria-labelledby="verified-title"><p role="status" className="mb-4 flex items-center gap-2 text-sm text-emerald-700"><CheckCircle2 className="size-5" />Kehadiran disahkan</p><h2 id="verified-title" className="text-2xl font-semibold">{verified.nama_pegawai}</h2><p className="mt-2 text-sm text-slate-500">{verified.bahagian_unit}</p><dl className="my-6 grid grid-cols-2 gap-4"><div><dt className="text-xs text-slate-500">No. Peserta</dt><dd className="mt-2 text-3xl font-semibold">{passportNumber(verified.no_pasport)}</dd></div><div><dt className="text-xs text-slate-500">Meja</dt><dd className="mt-2 text-3xl font-semibold">{verified.no_meja ?? 'Rujuk urus setia'}</dd></div><div><dt className="text-xs text-slate-500">Waktu hadir</dt><dd className="mt-2 text-lg">{formatTime(verified.waktu_hadir,true)}</dd></div></dl><Link href={`/kad/${encodeURIComponent(verified.token_pasport)}`} className="secondary-action w-full">Buka kad kehadiran</Link></section>}
     <section className="denim-panel"><h2 className="mb-2 text-lg font-semibold">Semakan QR kad</h2><p className="mb-5 text-sm leading-relaxed text-slate-500">Imbas QR pada kad untuk menyemak kehadiran yang sudah disahkan. Untuk peserta belum hadir, gunakan nombor KP di atas.</p><button type="button" disabled={busy} className="secondary-action w-full" onClick={() => { setScanning(!scanning); setPreview(null); setError(''); }}><ScanLine className="size-4" />{scanning ? 'Tutup kamera' : 'Buka pengimbas QR'}</button>{scanning && <CardScanner onScan={handleScan} />}</section>
     <Link href="/admin/peserta" className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4"><Users className="size-4" />Urus prapendaftaran peserta</Link>
   </main>;

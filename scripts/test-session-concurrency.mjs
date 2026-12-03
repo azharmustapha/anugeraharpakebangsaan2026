@@ -37,7 +37,7 @@ async function waitForLock(pid) {
     if (rows[0]?.wait_event_type === 'Lock') return;
     await pause(50);
   }
-  throw new Error('Session close did not wait for the registration transaction lock.');
+  throw new Error('Competing operation did not wait for the event transaction lock.');
 }
 
 try {
@@ -77,6 +77,42 @@ try {
   const numbers = (await owner.query('SELECT no_pasport FROM public.kehadiran_peserta WHERE perhimpunan_id=$1 ORDER BY no_pasport',[firstId])).rows;
   assert.deepEqual(numbers.map(row=>Number(row.no_pasport)),[1,2,3]);
   console.log('PASS: simultaneous check-ins allocate distinct consecutive participant numbers.');
+
+  await beginAdmin(first);
+  await first.query('SELECT public.set_event_seating($1,1,4)', [firstId]);
+  await first.query('COMMIT');
+  await owner.query(`INSERT INTO public.pendaftaran_peserta(perhimpunan_id,nama_pegawai,no_kp)
+    VALUES ($1,'FINAL SEAT A','001231140004'),($1,'FINAL SEAT B','001231140005')`, [firstId]);
+  await first.query('BEGIN; SET LOCAL ROLE anon');
+  const accepted = (await first.query('SELECT public.check_in_participant($1,$2) AS token', [code,'001231140004'])).rows[0].token;
+  await second.query('BEGIN; SET LOCAL ROLE anon');
+  closePending = second.query('SELECT public.check_in_participant($1,$2)', [code,'001231140005'])
+    .then(result => ({result}), error => ({error}));
+  await waitForLock(secondPid);
+  await first.query('COMMIT');
+  const full = await closePending;
+  assert.equal(full.error?.code, 'P0003');
+  await second.query('ROLLBACK');
+  const occupied = (await owner.query('SELECT no_meja,count(*)::int AS n FROM public.kehadiran_peserta WHERE perhimpunan_id=$1 GROUP BY no_meja', [firstId])).rows;
+  assert.deepEqual(occupied, [{no_meja:1,n:4}]);
+  assert.equal((await first.query('SELECT public.check_in_participant($1,$2) AS token', [code,'001231140004'])).rows[0].token, accepted);
+  console.log('PASS: competing final-seat check-ins wait, admit exactly one and preserve retry assignment.');
+
+  await beginAdmin(first);
+  await first.query('SELECT public.set_event_seating($1,1,5)', [firstId]);
+  await first.query('COMMIT');
+  await first.query('BEGIN; SET LOCAL ROLE anon');
+  await first.query('SELECT public.check_in_participant($1,$2)', [code,'001231140005']);
+  await beginAdmin(second);
+  closePending = second.query('SELECT public.set_event_seating($1,1,4)', [firstId])
+    .then(result => ({result}), error => ({error}));
+  await waitForLock(secondPid);
+  await first.query('COMMIT');
+  const reduced = await closePending;
+  assert.equal(reduced.error?.code, '22023');
+  await second.query('ROLLBACK');
+  assert.equal((await owner.query('SELECT peserta_semeja FROM public.perhimpunan WHERE id=$1', [firstId])).rows[0].peserta_semeja, 5);
+  console.log('PASS: capacity reduction waits for check-in and rejects insufficient committed capacity.');
 } finally {
   await first.query('ROLLBACK').catch(() => {});
   if (closePending) await closePending;

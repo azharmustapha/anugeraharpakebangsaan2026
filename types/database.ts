@@ -1,4 +1,6 @@
 export interface Perhimpunan {
+    jumlah_meja?: number | null;
+    peserta_semeja?: number | null;
     jumlah_cabutan?: number | null;
     id: string;
     tajuk: string;
@@ -58,6 +60,7 @@ export interface KehadiranPeserta extends DrawExclusions {
     waktu_hadir: string;
     token_pasport: string;
     no_pasport?: number;
+    no_meja?: number | null;
     dicipta_pada?: string;
 }
 
@@ -99,5 +102,6 @@ export interface PassportData {
     waktu_hadir: string;
     token_pasport: string;
     no_pasport?: number;
+    no_meja?: number | null;
     perhimpunan: Pick<Perhimpunan, 'tajuk' | 'tema' | 'tarikh' | 'lokasi' | 'kod_sesi'>;
 }

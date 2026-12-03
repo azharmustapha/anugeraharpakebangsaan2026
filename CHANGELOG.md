@@ -1,5 +1,13 @@
 # Log Perubahan (Changelog)
 
+## 3 Disember 2026 — Tiket dan agihan meja rawak
+
+- Tambah jumlah meja, peserta semeja dan pratonton kapasiti pada daftar/edit sesi.
+- Tetapkan meja secara rawak dalam transaksi pengesahan kendiri atau urus setia; ulang pengesahan mengekalkan tiket/meja dan kapasiti penuh menolak kehadiran baharu.
+- Paparkan meja pada tiket digital, eksport PNG/PDF dan semakan QR urus setia.
+- Konfigurasi sesi lama mengisi meja peserta hadir secara atomik; perubahan kapasiti mengekalkan meja sedia ada.
+- Migrasi `20261203090000_ticket_seating.sql` disediakan untuk database sedia ada; belum diterapkan pada hosted database.
+
 ## 3 Disember 2026 — Rombakan cabutan bertuah
 
 - Gantikan susunan slot tetap pada skrin dengan cabutan biasa dan jumlah pemenang sesi yang boleh disimpan admin.

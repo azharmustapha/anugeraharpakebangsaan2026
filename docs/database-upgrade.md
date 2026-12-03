@@ -4,6 +4,18 @@ Panduan semasa: 31 Oktober 2026. Nama fail dikekalkan supaya pautan lama terus b
 
 ## Pilih laluan pemasangan
 
+### Tiket dengan meja rawak
+
+Jalankan `supabase/migrations/20261203090000_ticket_seating.sql` selepas migrasi terdahulu dan sebelum deploy aplikasi baharu. Pemasangan kosong menggunakan `supabase/schema.sql`. Migrasi hosted belum dijalankan melalui perubahan repositori ini.
+
+Semasa **Daftar Sesi**, urus setia wajib memasukkan **Jumlah meja tersedia** (1–10000) dan **Bilangan peserta setiap meja** (1–1000). Tetapan juga boleh dikemas kini melalui **Edit maklumat sesi dan penganjur**. Borang memaparkan jumlah kapasiti. Simpanan butiran sesi dan kapasiti adalah satu transaksi.
+
+Sesi lama kekal tanpa agihan meja sehingga kapasiti disimpan. Simpanan pertama menetapkan meja rawak untuk semua peserta yang sudah hadir, tanpa menukar token atau nombor peserta. Simpanan ditolak sepenuhnya jika kapasiti tidak mencukupi. Meja yang sudah ditetapkan dikekalkan; kapasiti tidak boleh dikurangkan di bawah nombor meja atau bilangan penghuni sedia ada.
+
+Pengesahan kendiri dan urus setia menggunakan agihan yang sama. Meja dipilih secara rawak daripada meja yang belum penuh. Jika penuh, kehadiran baharu tidak direkodkan dan peserta dirujuk kepada urus setia. Pengesahan semula memulangkan tiket dan meja asal. Nombor meja turut disertakan dalam eksport PNG/PDF tiket dan semakan QR admin.
+
+Ujian fungsi: `node --test tests/database/seating.test.mjs tests/unit/passport-card.test.mjs`. Ujian PostgreSQL berasingan: `npm run test:concurrency`, dengan `TEST_DATABASE_URL` untuk database ujian pakai buang yang telah dimigrasi dan `ALLOW_DATABASE_TESTS=true`. Skrip ini merangkumi perebutan tempat terakhir dan pengurangan kapasiti serentak dengan pengesahan; ia tidak berjalan tanpa konfigurasi tersebut.
+
 ### Cabutan biasa dengan jumlah pemenang boleh ditetapkan
 
 Keluaran 3 Disember 2026 menggantikan paparan slot tetap dengan cabutan biasa: admin menyimpan jumlah pemenang sesi (1–10000), kemudian setiap klik memilih seorang pemenang. Jalankan `supabase/migrations/20261203073500_configurable_simple_draw.sql` pada database sedia ada sebelum menggunakan skrin baharu. Database kosong menggunakan `supabase/schema.sql` yang sudah merangkuminya. Migrasi ini belum diterapkan pada database hosted melalui perubahan repositori ini.
