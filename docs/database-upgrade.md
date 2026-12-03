@@ -18,9 +18,11 @@ Ujian fungsi: `node --test tests/database/seating.test.mjs tests/unit/passport-c
 
 ### Cabutan biasa dengan jumlah pemenang boleh ditetapkan
 
+**Pengecualian tunggal:** Selepas migrasi cabutan biasa, jalankan `supabase/migrations/20261203081200_unified_lucky_draw_exclusion.sql`. Halaman Peserta kini hanya mempunyai satu pilihan **Cabutan bertuah** di bawah pengecualian. Jika mana-mana pengecualian lama ditanda, peserta kekal dikecualikan. RPC admin `set_lucky_draw_exclusion(event_id,registration_id,attendance_id,excluded)` menyimpan kedua-dua medan legasi dalam satu transaksi dan menyelaraskan kehadiran berkaitan; membuang tanda membenarkan penyertaan semula. Database dan klien cabutan biasa menggunakan gabungan kedua-dua nilai lama. Medan lama dikekalkan untuk keserasian dan sejarah, tanpa dua kategori dalam paparan baharu. Migrasi hosted belum diterapkan.
+
 Keluaran 3 Disember 2026 menggantikan paparan slot tetap dengan cabutan biasa: admin menyimpan jumlah pemenang sesi (1–10000), kemudian setiap klik memilih seorang pemenang. Jalankan `supabase/migrations/20261203073500_configurable_simple_draw.sql` pada database sedia ada sebelum menggunakan skrin baharu. Database kosong menggunakan `supabase/schema.sql` yang sudah merangkuminya. Migrasi ini belum diterapkan pada database hosted melalui perubahan repositori ini.
 
-`perhimpunan.jumlah_cabutan` bermula dengan `NULL`; admin perlu menetapkannya melalui **Tetapan cabutan**. Rekod pemenang, nombor hadiah dan snapshot terdahulu dikekalkan serta diambil kira dalam jumlah sesi. Jumlah tidak boleh kurang daripada bilangan pemenang yang masih sah. Pemenang utama lama yang menunggu masih perlu disahkan atau ditandakan tidak hadir dahulu. Cabutan biasa menggunakan pengecualian **Cabutan slot**; pengecualian hadiah utama kekal bagi rekod/aliran legasi. Pemenang terdahulu, termasuk yang tidak hadir, tidak dipilih semula.
+`perhimpunan.jumlah_cabutan` bermula dengan `NULL`; admin perlu menetapkannya melalui **Tetapan cabutan**. Rekod pemenang, nombor hadiah dan snapshot terdahulu dikekalkan serta diambil kira dalam jumlah sesi. Jumlah tidak boleh kurang daripada bilangan pemenang yang masih sah. Pemenang utama lama yang menunggu masih perlu disahkan atau ditandakan tidak hadir dahulu. Cabutan biasa menggunakan satu **Pengecualian cabutan bertuah** seperti diterangkan di atas. Pemenang terdahulu, termasuk yang tidak hadir, tidak dipilih semula.
 
 RPC baharu `set_draw_total(event_id,winner_total)` dan `draw_simple_winner(draw_id,event_id)` memerlukan admin allowlist. Kedua-duanya mengunci baris sesi supaya tetapan dan permintaan cabutan menggunakan jumlah yang sama. Retry ID sama memulangkan snapshot asal, termasuk selepas sesi ditutup atau jumlah selesai. Laluan cabutan lama turut menggunakan had baharu apabila sesi telah ditetapkan. Skrin gagal dengan mesej naik taraf jika lajur baharu belum tersedia.
 
@@ -116,7 +118,7 @@ Jika menggunakan reverse proxy, tetapkan hos awam sebenar dengan betul. Kamera/p
 
 ## Pengecualian cabutan peserta
 
-Selepas migrasi sedia ada, jalankan `supabase/migrations/20261102060232_participant_draw_exclusions.sql` bersama keluaran aplikasi ini. Database baharu sudah menyertakannya dalam `supabase/schema.sql`. Kedua-dua pengecualian bermula dengan `false`, termasuk rekod sedia ada. Tetapan sebelum hadir disalin ketika pengesahan dan perubahan seterusnya menyelaraskan rekod pendaftaran/kehadiran. Pilihan **Cabutan slot** meliputi Slot 1 dan 2; **Cabutan utama** digunakan selepas 155 pemenang biasa. Hanya pentadbir boleh menyimpan melalui `set_participant_draw_exclusion`; nombor peserta, pemenang dan snapshot cabutan terdahulu dikekalkan.
+Migrasi sejarah `20261102060232_participant_draw_exclusions.sql` menyediakan medan pengecualian legasi yang bermula dengan `false`. Keluaran semasa menggabungkan kedua-duanya kepada satu **Cabutan bertuah** melalui migrasi `20261203081200_unified_lucky_draw_exclusion.sql` dan RPC admin `set_lucky_draw_exclusion`. Tetapan sebelum hadir disalin ketika pengesahan dan perubahan seterusnya menyelaraskan rekod pendaftaran/kehadiran. Mana-mana pengecualian lama kekal berkuat kuasa sehingga admin membuang tanda pilihan tunggal itu. Nombor peserta, pemenang dan snapshot cabutan terdahulu dikekalkan.
 
 ## SQL penerimaan selepas migrasi
 

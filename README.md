@@ -10,6 +10,8 @@ Cabutan bertuah menggunakan jumlah pemenang yang ditetapkan admin bagi setiap se
 
 Untuk database sedia ada, terapkan migrasi `20261203073500_configurable_simple_draw.sql` sebelum menggunakan skrin cabutan baharu. Lihat [panduan naik taraf](docs/database-upgrade.md#cabutan-biasa-dengan-jumlah-pemenang-boleh-ditetapkan).
 
+Pengecualian peserta kini hanya mempunyai satu pilihan **Cabutan bertuah**. Terapkan juga `20261203081200_unified_lucky_draw_exclusion.sql` untuk menyimpan pilihan tunggal dan mengekalkan pengecualian lama.
+
 ## Setup
 
 Next.js 16.3.6, React 19, TypeScript, Tailwind CSS 4 dan Supabase PostgreSQL/Auth/RLS. Gunakan Node.js 24 untuk WebSocket natif Supabase.

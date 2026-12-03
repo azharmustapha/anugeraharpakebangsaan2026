@@ -1,5 +1,11 @@
 # Log Perubahan (Changelog)
 
+## 3 Disember 2026 — Pengecualian cabutan tunggal
+
+- Gabungkan pilihan cabutan slot/utama kepada satu **Cabutan bertuah**, termasuk bantuan pada halaman Peserta dan skrin cabutan.
+- Mana-mana pengecualian lama kekal berkuat kuasa; satu simpanan admin menghidupkan/mematikan kedua-dua medan legasi secara atomik sebelum atau selepas daftar hadir.
+- Selaraskan calon yang dipaparkan dan pilihan server supaya peserta dengan mana-mana pengecualian lama tidak terpilih. Migrasi `20261203081200_unified_lucky_draw_exclusion.sql` diperlukan; belum diterapkan pada database hosted.
+
 ## 3 Disember 2026 — Tiket dan agihan meja rawak
 
 - Tambah jumlah meja, peserta semeja dan pratonton kapasiti pada daftar/edit sesi.

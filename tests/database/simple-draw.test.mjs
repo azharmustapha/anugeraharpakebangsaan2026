@@ -18,7 +18,7 @@ test('configurable draw: admin quota, snapshots, exclusions and legacy protectio
     await db.query('INSERT INTO public.admin_users(user_id) VALUES ($1)', [admin]);
     const event = (await db.query(`INSERT INTO public.perhimpunan(tajuk,tarikh,masa_mula,lokasi,kod_sesi,status_aktif)
       VALUES ('Draw',current_date,'20:00','Hall','DRAW',true) RETURNING id`)).rows[0].id;
-    for (let n=1;n<=4;n++) await db.query(`INSERT INTO public.kehadiran_peserta(perhimpunan_id,nama_pegawai,bahagian_unit,token_pasport,kecuali_cabutan_slot,no_pasport)
+    for (let n=1;n<=4;n++) await db.query(`INSERT INTO public.kehadiran_peserta(perhimpunan_id,nama_pegawai,bahagian_unit,token_pasport,kecuali_cabutan_utama,no_pasport)
       VALUES ($1,$2,'Unit',$3,$4,$5)`, [event,`Person ${n}`,randomUUID(),n===4,n]);
     const call = async (sql,params=[]) => (await db.query(sql,params)).rows[0]?.result;
     const total = n => call('SELECT public.set_draw_total($1,$2) AS result',[event,n]);

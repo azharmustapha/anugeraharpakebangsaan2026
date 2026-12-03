@@ -130,7 +130,7 @@ export function SimpleDrawView({ draw, projector = false }: { draw: DrawState; p
     </div>
 
     {projector && <section className="lucky-recent" aria-label="Pemenang terkini"><div className="lucky-recent-title"><Trophy aria-hidden="true" /><span>Pemenang<br />terkini</span></div>{recent.length ? recent.map(row=><div className="lucky-recent-person" key={row.id}><strong>{formatDrawNumber(row.no_pasport)}</strong><span>{row.nama_pegawai}</span></div>) : <p>Siapakah pemenang pertama kita?</p>}</section>}
-    <footer className="lucky-footer"><span>{projector ? 'Nombor dan nama pemenang dipaparkan selepas setiap cabutan.' : 'Peserta yang sudah hadir layak mengikut pengecualian Cabutan slot. Pemenang terdahulu dikecualikan.'}</span><span>Urus Setia Anugerah ARPA</span></footer>
+    <footer className="lucky-footer"><span>{projector ? 'Nombor dan nama pemenang dipaparkan selepas setiap cabutan.' : 'Peserta yang sudah hadir layak kecuali yang ditandakan dalam Pengecualian cabutan bertuah. Pemenang terdahulu dikecualikan.'}</span><span>Urus Setia Anugerah ARPA</span></footer>
 
     {showHistory && <div className="lucky-history-backdrop" onClick={closeHistory}><section id="lucky-history" className="lucky-history" role="dialog" aria-modal="true" aria-labelledby="lucky-history-title" onClick={event=>event.stopPropagation()}><HistoryDialog draw={draw} onClose={closeHistory} /></section></div>}
   </main>;

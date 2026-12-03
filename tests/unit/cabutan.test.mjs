@@ -42,16 +42,15 @@ test('draw pool is empty when only previous winners remain, including early atte
   assert.deepEqual(cabutan.getEligibleDrawParticipants([], []), []);
 });
 
-test('draw exclusions apply independently to both ordinary slots and the main draw', () => {
+test('one lucky draw exclusion preserves either historical exclusion', () => {
   const people = [
     { id: 'default', no_pasport: 1 },
     { id: 'slot', no_pasport: 2, kecuali_cabutan_slot: true },
     { id: 'main', no_pasport: 3, kecuali_cabutan_utama: true },
     { id: 'both', no_pasport: 4, kecuali_cabutan_slot: true, kecuali_cabutan_utama: true },
   ];
-  for (const slot of [1, 2]) assert.deepEqual(cabutan.getEligibleDrawParticipants(people, [], slot).map(p => p.id), ['default', 'main']);
-  assert.deepEqual(cabutan.getEligibleDrawParticipants(people, [], 'grand').map(p => p.id), ['default', 'slot']);
-  assert.deepEqual(cabutan.getEligibleDrawParticipants(people, [{ peserta_id: 'default' }], 'grand').map(p => p.id), ['slot']);
+  assert.deepEqual(cabutan.getEligibleDrawParticipants(people, []).map(p => p.id), ['default']);
+  assert.deepEqual(cabutan.getEligibleDrawParticipants(people, [{ peserta_id: 'default' }]), []);
 });
 
 test('draw IDs remain valid UUIDs when randomUUID is unavailable on HTTP', () => {

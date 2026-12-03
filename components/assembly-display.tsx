@@ -1,4 +1,5 @@
-import { Award, Calendar, Clock, Loader2, MapPin, Minimize, QrCode, ScanLine, Users } from 'lucide-react';
+import { Calendar, Clock, Loader2, MapPin, Minimize, QrCode, ScanLine, Users } from 'lucide-react';
+import { BrandLogo } from './brand-logo';
 import { QRCodeSVG } from 'qrcode.react';
 import type { CSSProperties, Ref } from 'react';
 import { formatDate } from '@/lib/date';
@@ -31,7 +32,7 @@ export function AssemblyDisplay({
         <div className={styles.display}>
             <header className={styles.header}>
                 <div className={styles.brand}>
-                    <span className={styles.brandMark}><Award aria-hidden="true" /></span>
+                    <span className={styles.brandMark}><BrandLogo /></span>
                     <div>
                         <p>Anugerah ARPA</p>
                         <span>Kebangsaan 2026</span>

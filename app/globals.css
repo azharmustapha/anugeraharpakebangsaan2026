@@ -224,3 +224,6 @@ body:has(.ceremony-home) > .site-content { max-width: none; }
 .attendance-card-table span { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; }
 .attendance-card-table strong { display: block; margin-top: .25rem; font-size: 1.8rem; line-height: 1.2; }
 .attendance-card-table p { margin-top: .35rem; font-size: .7rem; }
+
+/* Preserve the full proportions of the national coat of arms in every brand slot. */
+img.brand-mark.arpa-brand-mark { object-fit: contain; border: 0; border-radius: 0; background: transparent; }
