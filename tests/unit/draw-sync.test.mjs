@@ -30,3 +30,8 @@ test('broadcasts support all 174 draw positions and stop at the programme limit'
   for (const index of [163, 164, 173]) assert.deepEqual(sync.parseDrawMessage({ ...live, index }, 'event-a'), { ...live, index });
   assert.equal(sync.parseDrawMessage({ ...live, index: 174 }, 'event-a'), null);
 });
+
+test('configurable broadcasts support the new maximum without changing legacy validation', () => {
+  assert.equal(sync.parseDrawMessage({...live,index:9999},'event-a',10000)?.index,9999);
+  assert.equal(sync.parseDrawMessage({...live,index:10000},'event-a',10000),null);
+});

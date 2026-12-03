@@ -6,7 +6,9 @@ Aplikasi kehadiran dan urus setia **Anugerah ARPA Kebangsaan 2026**, majlis anug
 
 Prapendaftaran individu dan import Excel, pengesahan kehadiran melalui nombor KP, kad digital dengan QR dan eksport PNG/PDF, atur cara, paparan dewan, pengurusan sesi, pengimbas QR, cabutan bertuah, pengecualian peserta dan jejak audit pentadbir.
 
-Aliran kerja, kontrak database dan peraturan cabutan projek sumber dikekalkan. Identiti visual menggunakan navy, emas dan latar batik. Kod pakaian: **Batik**.
+Cabutan bertuah menggunakan jumlah pemenang yang ditetapkan admin bagi setiap sesi, dengan seorang pemenang dipilih bagi setiap klik. Rekod lama dan pemulihan cabutan dikekalkan. Identiti visual menggunakan navy, emas dan latar batik. Kod pakaian: **Batik**.
+
+Untuk database sedia ada, terapkan migrasi `20261203073500_configurable_simple_draw.sql` sebelum menggunakan skrin cabutan baharu. Lihat [panduan naik taraf](docs/database-upgrade.md#cabutan-biasa-dengan-jumlah-pemenang-boleh-ditetapkan).
 
 ## Setup
 

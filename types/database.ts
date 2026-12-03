@@ -1,4 +1,5 @@
 export interface Perhimpunan {
+    jumlah_cabutan?: number | null;
     id: string;
     tajuk: string;
     tema?: string | null;

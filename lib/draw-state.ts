@@ -14,8 +14,26 @@ type DrawStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 const pendingKey = (eventId: string) => `kelab-jpa:pending-draw:${eventId}`;
 const prizeKey = (eventId: string,drawId: string) => `kelab-jpa:pending-prize:${eventId}:${drawId}`;
 const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
+const pendingEventKey = 'arpa:pending-draw-event';
 
-export function readPendingDraw(storage: DrawStorage, eventId: string): string | null {
+// Recover the event before looking for an active session: it may have closed
+// after committing the draw. Also discover IDs written by the legacy screen.
+export function readPendingDrawEvent(storage: Pick<Storage,'getItem'|'key'|'length'>): string | null {
+  const remembered = storage.getItem(pendingEventKey);
+  if (remembered && readPendingDraw(storage,remembered)) return remembered;
+  const prefix = 'kelab-jpa:pending-draw:';
+  for (let index = storage.length-1; index>=0; index--) {
+    const key = storage.key(index);
+    if (key?.startsWith(prefix) && readPendingDraw(storage,key.slice(prefix.length))) return key.slice(prefix.length);
+  }
+  return null;
+}
+
+export function rememberPendingDrawEvent(storage: Pick<Storage,'setItem'>,eventId: string) {
+  storage.setItem(pendingEventKey,eventId);
+}
+
+export function readPendingDraw(storage: Pick<Storage,'getItem'>, eventId: string): string | null {
   const stored = storage.getItem(pendingKey(eventId));
   if (stored && !uuidPattern.test(stored)) throw new Error('ID cabutan tertunda tidak sah. Hubungi pentadbir sebelum meneruskan.');
   return stored;
@@ -57,12 +75,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 // Fail closed: only display a saved winner that belongs to this draw's snapshot.
-export function validateDrawSnapshot(value: unknown, drawId: string, eventId: string): DrawSnapshot {
+export function validateDrawSnapshot(value: unknown, drawId: string, eventId: string, maximumDraws = TOTAL_DRAW_COUNT): DrawSnapshot {
   if (!isRecord(value) || !isRecord(value.winner) || !Array.isArray(value.candidates) || !value.candidates.length) {
     throw new Error('Snapshot calon cabutan tidak sah.');
   }
   const winner = value.winner;
-  if (value.drawIndex !== undefined && (typeof value.drawIndex !== 'number' || !Number.isSafeInteger(value.drawIndex) || value.drawIndex < 0 || value.drawIndex >= TOTAL_DRAW_COUNT)) {
+  if (value.drawIndex !== undefined && (typeof value.drawIndex !== 'number' || !Number.isSafeInteger(value.drawIndex) || value.drawIndex < 0 || value.drawIndex >= maximumDraws)) {
     throw new Error('Turutan cabutan tidak sah.');
   }
   if (winner.id !== drawId || winner.perhimpunan_id !== eventId || typeof winner.peserta_id !== 'string' ||

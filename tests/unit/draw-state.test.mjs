@@ -24,6 +24,11 @@ test('server-assigned draw index overrides stale client history while old saved 
   for (const drawIndex of [-1, 174, 0.5, NaN]) assert.throws(() => draw.validateDrawSnapshot({ ...result, drawIndex }, 'draw-a', 'event-a'));
 });
 
+test('configurable snapshots support more than 174 winners with a strict session cap', () => {
+  assert.equal(draw.validateDrawSnapshot({...result,drawIndex:9999},'draw-a','event-a',10000).drawIndex,9999);
+  assert.throws(()=>draw.validateDrawSnapshot({...result,drawIndex:10000},'draw-a','event-a',10000));
+});
+
 test('RPC snapshots accept each of the earliest five attendees as a candidate and winner', () => {
   const candidates = [1, 2, 3, 4, 5].map(no_pasport => ({ id: `person-${no_pasport}`, no_pasport }));
   for (const candidate of candidates) {

@@ -4,6 +4,16 @@ Panduan semasa: 31 Oktober 2026. Nama fail dikekalkan supaya pautan lama terus b
 
 ## Pilih laluan pemasangan
 
+### Cabutan biasa dengan jumlah pemenang boleh ditetapkan
+
+Keluaran 3 Disember 2026 menggantikan paparan slot tetap dengan cabutan biasa: admin menyimpan jumlah pemenang sesi (1–10000), kemudian setiap klik memilih seorang pemenang. Jalankan `supabase/migrations/20261203073500_configurable_simple_draw.sql` pada database sedia ada sebelum menggunakan skrin baharu. Database kosong menggunakan `supabase/schema.sql` yang sudah merangkuminya. Migrasi ini belum diterapkan pada database hosted melalui perubahan repositori ini.
+
+`perhimpunan.jumlah_cabutan` bermula dengan `NULL`; admin perlu menetapkannya melalui **Tetapan cabutan**. Rekod pemenang, nombor hadiah dan snapshot terdahulu dikekalkan serta diambil kira dalam jumlah sesi. Jumlah tidak boleh kurang daripada bilangan pemenang yang masih sah. Pemenang utama lama yang menunggu masih perlu disahkan atau ditandakan tidak hadir dahulu. Cabutan biasa menggunakan pengecualian **Cabutan slot**; pengecualian hadiah utama kekal bagi rekod/aliran legasi. Pemenang terdahulu, termasuk yang tidak hadir, tidak dipilih semula.
+
+RPC baharu `set_draw_total(event_id,winner_total)` dan `draw_simple_winner(draw_id,event_id)` memerlukan admin allowlist. Kedua-duanya mengunci baris sesi supaya tetapan dan permintaan cabutan menggunakan jumlah yang sama. Retry ID sama memulangkan snapshot asal, termasuk selepas sesi ditutup atau jumlah selesai. Laluan cabutan lama turut menggunakan had baharu apabila sesi telah ditetapkan. Skrin gagal dengan mesej naik taraf jika lajur baharu belum tersedia.
+
+CLI Supabase tidak tersedia dan percubaan mengaksesnya melalui npm gagal kerana rangkaian registry tidak dapat dicapai; SQL migrasi disediakan terus dan diuji dengan PGlite untuk pemasangan bersih, naik taraf berisi pemenang serta aplikasi semula migrasi. Tiada dependency baharu dipasang. Sebelum operasi, terapkan SQL ini dan semak cabutan serentak menggunakan sambungan Postgres berasingan pada staging, serta fullscreen pada pelayar/peranti dewan sebenar.
+
 Database baharu menggunakan `supabase/schema.sql`, yang mengandungi kontrak akhir selepas semua perubahan. Skema menyertakan sesi demo aktif `KJPA-DEMO`; semak/edit tajuk, tarikh dan lokasi sebenar atau cipta sesi majlis sebelum membuka pengesahan kepada peserta. Database sedia ada menjalankan hanya migrasi yang belum digunakan, mengikut turutan berikut dalam `supabase/migrations/`:
 
 1. `202610070001_security_and_sessions.sql`

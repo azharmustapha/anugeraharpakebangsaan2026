@@ -10,10 +10,10 @@ export interface LiveDraw {
 export type DrawMessage = LiveDraw | { phase:'resolved';eventId:string;index:number;drawId:string;winner:CabutanPemenang }
   | { phase: 'preparing' | 'idle'; eventId: string; index: number };
 
-export function parseDrawMessage(value: unknown, eventId: string): DrawMessage | null {
+export function parseDrawMessage(value: unknown, eventId: string, maximumDraws = TOTAL_DRAW_COUNT): DrawMessage | null {
   if (!value || typeof value !== 'object') return null;
   const data = value as Record<string, unknown>;
-  if (data.eventId !== eventId || !Number.isSafeInteger(data.index) || (data.index as number) < 0 || (data.index as number) >= TOTAL_DRAW_COUNT) return null;
+  if (data.eventId !== eventId || !Number.isSafeInteger(data.index) || (data.index as number) < 0 || (data.index as number) >= maximumDraws) return null;
   if (data.phase === 'preparing' || data.phase === 'idle') return data as unknown as DrawMessage;
   if ((data.phase !== 'rolling' && data.phase !== 'resolved') || typeof data.drawId !== 'string') return null;
   const winner = data.winner as CabutanPemenang | undefined;
@@ -35,11 +35,11 @@ export function mergeLiveDraw<T extends { winner: CabutanPemenang }>(queue: T[],
 
 // Only subscribed admin clients receive participant labels. Polling recovers
 // committed results if a broadcast is lost or the connection is unavailable.
-export function connectDrawSync(client: SupabaseClient, eventId: string, receive: (message: DrawMessage) => void) {
+export function connectDrawSync(client: SupabaseClient, eventId: string, receive: (message: DrawMessage) => void, maximumDraws = TOTAL_DRAW_COUNT) {
   let connected = false;
   const channel = client.channel(`cabutan:${eventId}`, { config: { private: true } })
     .on('broadcast', { event: 'draw-state' }, ({ payload }) => {
-      const message = parseDrawMessage(payload, eventId);
+      const message = parseDrawMessage(payload, eventId, maximumDraws);
       if (message) receive(message);
     }).subscribe(status => { connected = status === 'SUBSCRIBED'; });
   return {

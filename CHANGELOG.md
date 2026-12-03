@@ -1,5 +1,12 @@
 # Log Perubahan (Changelog)
 
+## 3 Disember 2026 — Rombakan cabutan bertuah
+
+- Gantikan susunan slot tetap pada skrin dengan cabutan biasa dan jumlah pemenang sesi yang boleh disimpan admin.
+- Reka semula skrin admin dan projektor navy/emas, nombor besar, sejarah pemenang, baki cabutan serta mod paparan penuh dengan fallback pelayar.
+- Kuatkuasakan had di database, kekalkan rekod lama dan pulihkan ID cabutan sama selepas refresh/gangguan walaupun sesi sudah ditutup.
+- Migrasi `20261203073500_configurable_simple_draw.sql` diperlukan untuk database sedia ada; belum diterapkan pada hosted database.
+
 Ikon aplikasi menggunakan piring hitam dengan huruf JPA berwarna denim; navbar menggunakan Jata Negara rasmi.
 
 Perubahan semasa aplikasi **JPA — White & Denim** direkodkan di sini. Entri terdahulu dikekalkan sebagai sejarah; istilah dan aliran lama di dalamnya bukan kontrak aplikasi semasa.
