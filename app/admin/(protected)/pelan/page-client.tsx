@@ -46,7 +46,7 @@ export default function HallPlanAdminPage() {
     <header>
       <Link href="/admin" className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm"><ArrowLeft className="size-4" />Dashboard</Link>
       <h1 className="flex items-center gap-3 text-3xl font-semibold tracking-tight"><MapIcon className="size-7" />Pelan dewan</h1>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-500">Pelan sementara yang dipaparkan kepada peserta melalui butang <strong>Lihat lokasi meja</strong> pada tiket. {HALL_LAYOUT.tables.length} meja ({vipCount} VIP). Label meja mesti sama dengan lajur <code>NO. MEJA</code> dalam Excel prapendaftaran. Pelan diubah dalam <code>lib/hall-layout.ts</code>.</p>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-500">Pelan cadangan (slaid Cadangan Susun Atur Dewan) yang dipaparkan kepada peserta melalui butang <strong>Lihat lokasi meja</strong> pada tiket. {HALL_LAYOUT.tables.length} meja ({vipCount} VVIP). Label meja mesti sama dengan lajur <code>NO. MEJA</code> dalam Excel prapendaftaran. Pelan diubah dalam <code>lib/hall-layout.ts</code>.</p>
     </header>
     <AdminModuleNav />
     {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>}
@@ -57,7 +57,7 @@ export default function HallPlanAdminPage() {
           {sessions.map(item => <option key={item.id} value={item.id}>{item.tajuk} ({item.kod_sesi})</option>)}
         </select></div>
       <div><label htmlFor="plan-preview" className="mb-2 block text-sm font-semibold">Pratonton meja peserta</label>
-        <input id="plan-preview" className="registration-input" value={preview} maxLength={20} placeholder="Cth: 12 atau VIP 1" onChange={event => setPreview(event.target.value)} />
+        <input id="plan-preview" className="registration-input" value={preview} maxLength={20} placeholder="Cth: 12 atau VVIP" onChange={event => setPreview(event.target.value)} />
         <p className="mt-1.5 text-xs text-slate-500" aria-live="polite">{!preview.trim() ? 'Taip no. meja untuk melihat paparan peserta.' : previewTable ? `Dipaparkan sebagai ${previewTable.label}.` : 'Tiada meja sepadan dalam pelan; butang pelan tidak akan dipaparkan pada tiket.'}</p></div>
     </div>
 

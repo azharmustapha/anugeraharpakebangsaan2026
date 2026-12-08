@@ -32,7 +32,7 @@ Dikemas kini: 8 Disember 2026. Senarai ini membezakan kod yang tersedia, perkara
 
 - [ ] Terapkan migrasi `20261208100000_manual_table_seating.sql` pada database hosted (selepas sandaran), kemudian deploy aplikasi sepadan. **Belum diterapkan.**
 - [ ] Cipta sesi majlis sebenar: tajuk, tarikh, masa, lokasi dan kod sesi.
-- [ ] Sahkan susun atur dewan sebenar dan penomboran meja (VIP 1–8, 1–52), kemas kini `lib/hall-layout.ts`, kemudian semak `/admin/pelan` tiada no. meja tidak sepadan.
+- [ ] Sahkan penomboran meja cadangan (VVIP, blok atas 1–59, kiri bawah 60–83, kanan 84–108) dan bilangan 108 meja, kemas kini `lib/hall-layout.ts`, kemudian semak `/admin/pelan` tiada no. meja tidak sepadan.
 - [ ] Sediakan susunan meja dalam Excel (`NO. MEJA`), pradaftar senarai jemputan sebenar dan semak jumlah serta meja dalam pratonton.
 - [ ] Tetapkan jumlah pemenang cabutan dan tandakan pengecualian (contohnya VIP/urus setia) sebelum majlis.
 - [ ] Uji kamera pengimbas, PNG/PDF, paparan telefon dan skrin penuh projektor pada peranti sebenar di dewan.

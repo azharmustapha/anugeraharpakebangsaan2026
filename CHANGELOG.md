@@ -1,5 +1,10 @@
 # Log Perubahan (Changelog)
 
+## 8 Disember 2026 — Pelan dewan: Cadangan Susun Atur Dewan
+
+- `lib/hall-layout.ts` kini mengikut slaid "Cadangan Susun Atur Dewan" (61.8 m x 32.4 m): pentas utama dan LED di dinding kiri, rostrum, piala, band, Teknikal, LED dinding atas dan karpet merah berbentuk L dari Pintu Masuk ke Meja VVIP. 109 meja: VVIP, blok atas 1–59, blok kiri bawah 60–83, blok kanan 84–108 (penomboran cadangan, menunggu pengesahan). Label VIP 1–8 lama dibuang.
+- Laluan pada tiket kini mengikut karpet merah dan celah antara barisan/lajur (`hallRoute`); ujian memastikan laluan ke setiap meja tidak melintasi meja lain. Tiada perubahan database.
+
 ## 8 Disember 2026 — Pelan dewan: lokasi meja peserta
 
 - Butang **Lihat lokasi meja** pada tiket `/kad/[token]` (hanya jika no. meja sepadan dengan pelan) membuka pelan dewan SVG: meja peserta bercahaya emas, label "Meja anda" dan laluan dari pintu masuk. Animasi dimatikan jika pengguna memilih kurang gerakan. Pelan tidak dimasukkan ke PNG/PDF.

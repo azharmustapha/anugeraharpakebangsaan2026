@@ -30,11 +30,11 @@ Muat turun **templat Excel** pada skrin Peserta. Lajurnya ialah `NAMA PENUH`, `J
 
 Jika no. meja peserta sepadan dengan meja dalam pelan dewan, tiket `/kad/[token]` memaparkan butang **Lihat lokasi meja**. Butang ini membuka pelan dengan meja peserta bercahaya emas dan laluan dari pintu masuk. Pelan tidak dimasukkan ke dalam PNG/PDF. Jika tiada padanan, tiket hanya memaparkan no. meja seperti biasa.
 
-1. Pelan semasa ialah **sementara**, berdasarkan lakaran tangan: pentas di hadapan, laluan tengah, Laluan Masuk dan Pintu Masuk di bawah kiri, 60 meja bulat.
-2. Penomboran sementara (menunggu pengesahan urus setia): **VIP 1–8** dari kiri ke kanan, barisan hadapan dahulu (VIP 1–4 hadapan, VIP 5–8 belakang); **blok kiri 1–24** dan **blok kanan 25–52**, setiap blok dari hadapan ke belakang, kiri ke kanan.
-3. Isi `NO. MEJA` dalam Excel dengan label yang sama, contohnya `12` atau `VIP 3`. Padanan tidak mengira huruf besar/kecil, ruang atau awalan "Meja" (`meja 12`, `VIP3` juga sepadan).
+1. Pelan semasa ialah **cadangan**, berdasarkan slaid "Cadangan Susun Atur Dewan" (dewan 61.8 m x 32.4 m): pentas utama dan LED di dinding kiri, LED di dinding atas, band di bawah kiri, Teknikal di bawah, karpet merah berbentuk L dari Pintu Masuk (bawah) ke Meja VVIP di sebelah pentas, dan 108 meja bulat.
+2. Penomboran cadangan (menunggu pengesahan urus setia): **VVIP**; **blok atas 1–59** (4 barisan x 12 meja, barisan ke-5 11 meja); **blok kiri bawah 60–83** (4 x 6); **blok kanan 84–108** (5 x 5). Dalam setiap blok, barisan dari atas (dinding LED) ke bawah, setiap barisan dari kiri (sebelah pentas) ke kanan.
+3. Isi `NO. MEJA` dalam Excel dengan label yang sama, contohnya `12` atau `VVIP`. Padanan tidak mengira huruf besar/kecil, ruang atau awalan "Meja" (`meja 12`, `vvip` juga sepadan).
 4. Buka **Pelan dewan** (`/admin/pelan`) untuk melihat pelan penuh, bilangan peserta dipradaftar setiap meja dan senarai no. meja yang **tidak sepadan** dengan pelan (biasanya salah ejaan). Medan **Pratonton meja peserta** menunjukkan paparan yang dilihat peserta.
-5. Untuk mengubah susun atur atau penomboran, edit senarai `tables` (label, x, y, jenis) serta kedudukan pentas, laluan dan pintu dalam `lib/hall-layout.ts`; panduan ada dalam komen fail tersebut. Jalankan `npm test` (ujian label unik dan tiada pertindihan), semak `/admin/pelan`, kemudian deploy. Tiada perubahan database diperlukan.
+5. Untuk mengubah susun atur atau penomboran, edit senarai `tables` (label, x, y, jenis) serta ruang (`areas`), karpet merah dan pintu dalam `lib/hall-layout.ts`; panduan ada dalam komen fail tersebut. Jalankan `npm test` (ujian label unik, tiada pertindihan dan laluan tidak melintasi meja lain), semak `/admin/pelan`, kemudian deploy. Tiada perubahan database diperlukan.
 
 Format yang diterima termasuk `.xlsx`, `.xls`, `.xlsm` dan `.xlsb`. CSV tidak diterima. Had satu fail ialah 2 MB dan 1–1,000 peserta. Fail berkata laluan perlu disimpan semula tanpa kata laluan. Formula mesti ditampal sebagai nilai; makro tidak dijalankan.
 

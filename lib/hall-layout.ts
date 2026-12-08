@@ -1,106 +1,221 @@
-// Pelan dewan (SEMENTARA): dilukis daripada lakaran tangan urus setia, 8 Disember 2026.
+// Pelan dewan: "Cadangan Susun Atur Dewan" (slaid 21), dewan 61.8 m x 32.4 m, 8 Disember 2026.
 //
 // Cara mengemas kini pelan:
 // - Koordinat menggunakan unit viewBox (lebar `width`, tinggi `height`); x ke kanan, y ke bawah.
-//   Pentas di atas, pintu masuk di bawah kiri.
+//   Dinding atas = skrin LED, pentas utama di dinding kiri, pintu masuk di bawah (hujung karpet merah).
+//   Pelan tidak mengikut skala tepat.
 // - Setiap meja: `label` mesti SAMA dengan nilai lajur NO. MEJA dalam Excel prapendaftaran.
 //   Padanan tidak mengira huruf besar/kecil, ruang atau awalan "Meja " (contoh: "meja 5", "5" dan
-//   "VIP1"/"VIP 1" dianggap sama).
+//   "vvip"/"VVIP" dianggap sama).
 // - Tambah, buang atau alihkan meja dengan mengubah senarai `tables`. Label mesti unik.
 // - `kind: 'vip'` dipaparkan dengan bingkai emas; `'normal'` untuk meja biasa.
-// - Selepas mengubah, jalankan `npm test` (ujian integriti pelan) dan semak /admin/pelan.
+// - `areas` ialah ruang yang tidak boleh diletakkan meja (pentas, band, teknikal dan lain-lain);
+//   `carpet` ialah karpet merah berbentuk L yang diikut oleh laluan ke meja (`hallRoute`).
+// - Selepas mengubah, jalankan `npm test` (ujian integriti pelan dan laluan) dan semak /admin/pelan.
 //
-// Penomboran sementara (menunggu pengesahan urus setia): VIP 1–8 dari kiri ke kanan, barisan hadapan
-// dahulu; blok kiri 1–24 kemudian blok kanan 25–52, setiap blok dari hadapan ke belakang, kiri ke kanan.
+// Penomboran (CADANGAN, menunggu pengesahan urus setia): VVIP di sebelah pentas; blok atas 1–59,
+// blok kiri bawah 60–83, blok kanan 84–108. Dalam setiap blok, barisan dari atas (dinding LED) ke
+// bawah, setiap barisan dari kiri (sebelah pentas) ke kanan.
 
 export type HallTableKind = 'vip' | 'normal';
 export type HallTable = { label: string; x: number; y: number; kind: HallTableKind };
 export type HallRect = { x: number; y: number; width: number; height: number; label: string };
+export type HallAreaKind = 'stage' | 'screen' | 'feature' | 'band' | 'tech';
+export type HallArea = HallRect & { kind: HallAreaKind };
 export type HallLayout = {
   width: number;
   height: number;
   tableRadius: number;
-  stage: HallRect;
-  aisle: HallRect;
-  walkway: HallRect;
-  door: HallRect;
+  /** Fixed features tables must not overlap. Drawn in order (later on top). */
+  areas: HallArea[];
+  /** Red carpet: vertical strip from the entrance, then the strip across to the VVIP table. */
+  carpet: { up: HallRect; across: HallRect };
+  entrance: HallRect;
+  /** Guest route: up the carpet; tables above the carpet are reached along `crossY`, then up a column gap. */
+  routing: { crossY: number; rowGap: number; columnGap: number };
   tables: HallTable[];
 };
 
 export const HALL_LAYOUT: HallLayout = {
-  width: 1300,
-  height: 1390,
-  tableRadius: 40,
-  stage: { x: 205, y: 40, width: 670, height: 70, label: 'PENTAS' },
-  aisle: { x: 680, y: 330, width: 50, height: 960, label: 'Laluan tengah' },
-  walkway: { x: 30, y: 1210, width: 700, height: 80, label: 'Laluan Masuk' },
-  door: { x: 0, y: 1205, width: 30, height: 90, label: 'Pintu Masuk' },
+  width: 1860,
+  height: 1000,
+  tableRadius: 26,
+  areas: [
+    { x: 712, y: 12, width: 356, height: 40, label: 'LED', kind: 'screen' },
+    { x: 40, y: 30, width: 200, height: 60, label: 'Backdrop', kind: 'feature' },
+    { x: 260, y: 110, width: 110, height: 50, label: 'Rostrum', kind: 'feature' },
+    { x: 10, y: 200, width: 40, height: 420, label: 'LED', kind: 'screen' },
+    { x: 60, y: 200, width: 280, height: 420, label: 'PENTAS UTAMA', kind: 'stage' },
+    { x: 220, y: 545, width: 110, height: 50, label: 'Rostrum', kind: 'feature' },
+    { x: 350, y: 225, width: 80, height: 45, label: 'Piala', kind: 'feature' },
+    { x: 20, y: 690, width: 300, height: 270, label: 'Band', kind: 'band' },
+    { x: 720, y: 925, width: 300, height: 55, label: 'Teknikal', kind: 'tech' },
+  ],
+  carpet: {
+    up: { x: 1145, y: 492, width: 90, height: 508, label: 'Karpet merah' },
+    across: { x: 480, y: 492, width: 755, height: 60, label: 'Karpet merah' },
+  },
+  entrance: { x: 1140, y: 988, width: 100, height: 12, label: 'Pintu Masuk' },
+  routing: { crossY: 482, rowGap: 39, columnGap: 55 },
   tables: [
-  // Meja VIP
-  { label: 'VIP 1', x: 330, y: 370, kind: 'vip' },
-  { label: 'VIP 2', x: 520, y: 370, kind: 'vip' },
-  { label: 'VIP 3', x: 890, y: 370, kind: 'vip' },
-  { label: 'VIP 4', x: 1080, y: 370, kind: 'vip' },
-  { label: 'VIP 5', x: 420, y: 465, kind: 'vip' },
-  { label: 'VIP 6', x: 590, y: 465, kind: 'vip' },
-  { label: 'VIP 7', x: 820, y: 465, kind: 'vip' },
-  { label: 'VIP 8', x: 990, y: 465, kind: 'vip' },
-  // Blok kiri: meja 1–24
-  { label: '1', x: 257, y: 630, kind: 'normal' },
-  { label: '2', x: 402, y: 630, kind: 'normal' },
-  { label: '3', x: 547, y: 630, kind: 'normal' },
-  { label: '4', x: 185, y: 718, kind: 'normal' },
-  { label: '5', x: 330, y: 718, kind: 'normal' },
-  { label: '6', x: 475, y: 718, kind: 'normal' },
-  { label: '7', x: 620, y: 718, kind: 'normal' },
-  { label: '8', x: 257, y: 806, kind: 'normal' },
-  { label: '9', x: 402, y: 806, kind: 'normal' },
-  { label: '10', x: 547, y: 806, kind: 'normal' },
-  { label: '11', x: 185, y: 894, kind: 'normal' },
-  { label: '12', x: 330, y: 894, kind: 'normal' },
-  { label: '13', x: 475, y: 894, kind: 'normal' },
-  { label: '14', x: 620, y: 894, kind: 'normal' },
-  { label: '15', x: 257, y: 982, kind: 'normal' },
-  { label: '16', x: 402, y: 982, kind: 'normal' },
-  { label: '17', x: 547, y: 982, kind: 'normal' },
-  { label: '18', x: 185, y: 1070, kind: 'normal' },
-  { label: '19', x: 330, y: 1070, kind: 'normal' },
-  { label: '20', x: 475, y: 1070, kind: 'normal' },
-  { label: '21', x: 620, y: 1070, kind: 'normal' },
-  { label: '22', x: 257, y: 1158, kind: 'normal' },
-  { label: '23', x: 402, y: 1158, kind: 'normal' },
-  { label: '24', x: 547, y: 1158, kind: 'normal' },
-  // Blok kanan: meja 25–52
-  { label: '25', x: 862, y: 615, kind: 'normal' },
-  { label: '26', x: 1007, y: 615, kind: 'normal' },
-  { label: '27', x: 1152, y: 615, kind: 'normal' },
-  { label: '28', x: 790, y: 703, kind: 'normal' },
-  { label: '29', x: 935, y: 703, kind: 'normal' },
-  { label: '30', x: 1080, y: 703, kind: 'normal' },
-  { label: '31', x: 1225, y: 703, kind: 'normal' },
-  { label: '32', x: 862, y: 791, kind: 'normal' },
-  { label: '33', x: 1007, y: 791, kind: 'normal' },
-  { label: '34', x: 1152, y: 791, kind: 'normal' },
-  { label: '35', x: 790, y: 879, kind: 'normal' },
-  { label: '36', x: 935, y: 879, kind: 'normal' },
-  { label: '37', x: 1080, y: 879, kind: 'normal' },
-  { label: '38', x: 1225, y: 879, kind: 'normal' },
-  { label: '39', x: 862, y: 967, kind: 'normal' },
-  { label: '40', x: 1007, y: 967, kind: 'normal' },
-  { label: '41', x: 1152, y: 967, kind: 'normal' },
-  { label: '42', x: 790, y: 1055, kind: 'normal' },
-  { label: '43', x: 935, y: 1055, kind: 'normal' },
-  { label: '44', x: 1080, y: 1055, kind: 'normal' },
-  { label: '45', x: 1225, y: 1055, kind: 'normal' },
-  { label: '46', x: 862, y: 1143, kind: 'normal' },
-  { label: '47', x: 1007, y: 1143, kind: 'normal' },
-  { label: '48', x: 1152, y: 1143, kind: 'normal' },
-  { label: '49', x: 790, y: 1231, kind: 'normal' },
-  { label: '50', x: 935, y: 1231, kind: 'normal' },
-  { label: '51', x: 1080, y: 1231, kind: 'normal' },
-  { label: '52', x: 1225, y: 1231, kind: 'normal' },
+    // Meja VVIP (di sebelah pentas, hujung karpet merah)
+    { label: 'VVIP', x: 440, y: 522, kind: 'vip' },
+    // Blok atas: meja 1–59
+    { label: '1', x: 530, y: 130, kind: 'normal' },
+    { label: '2', x: 640, y: 130, kind: 'normal' },
+    { label: '3', x: 750, y: 130, kind: 'normal' },
+    { label: '4', x: 860, y: 130, kind: 'normal' },
+    { label: '5', x: 970, y: 130, kind: 'normal' },
+    { label: '6', x: 1080, y: 130, kind: 'normal' },
+    { label: '7', x: 1190, y: 130, kind: 'normal' },
+    { label: '8', x: 1300, y: 130, kind: 'normal' },
+    { label: '9', x: 1410, y: 130, kind: 'normal' },
+    { label: '10', x: 1520, y: 130, kind: 'normal' },
+    { label: '11', x: 1630, y: 130, kind: 'normal' },
+    { label: '12', x: 1740, y: 130, kind: 'normal' },
+    { label: '13', x: 530, y: 208, kind: 'normal' },
+    { label: '14', x: 640, y: 208, kind: 'normal' },
+    { label: '15', x: 750, y: 208, kind: 'normal' },
+    { label: '16', x: 860, y: 208, kind: 'normal' },
+    { label: '17', x: 970, y: 208, kind: 'normal' },
+    { label: '18', x: 1080, y: 208, kind: 'normal' },
+    { label: '19', x: 1190, y: 208, kind: 'normal' },
+    { label: '20', x: 1300, y: 208, kind: 'normal' },
+    { label: '21', x: 1410, y: 208, kind: 'normal' },
+    { label: '22', x: 1520, y: 208, kind: 'normal' },
+    { label: '23', x: 1630, y: 208, kind: 'normal' },
+    { label: '24', x: 1740, y: 208, kind: 'normal' },
+    { label: '25', x: 530, y: 286, kind: 'normal' },
+    { label: '26', x: 640, y: 286, kind: 'normal' },
+    { label: '27', x: 750, y: 286, kind: 'normal' },
+    { label: '28', x: 860, y: 286, kind: 'normal' },
+    { label: '29', x: 970, y: 286, kind: 'normal' },
+    { label: '30', x: 1080, y: 286, kind: 'normal' },
+    { label: '31', x: 1190, y: 286, kind: 'normal' },
+    { label: '32', x: 1300, y: 286, kind: 'normal' },
+    { label: '33', x: 1410, y: 286, kind: 'normal' },
+    { label: '34', x: 1520, y: 286, kind: 'normal' },
+    { label: '35', x: 1630, y: 286, kind: 'normal' },
+    { label: '36', x: 1740, y: 286, kind: 'normal' },
+    { label: '37', x: 530, y: 364, kind: 'normal' },
+    { label: '38', x: 640, y: 364, kind: 'normal' },
+    { label: '39', x: 750, y: 364, kind: 'normal' },
+    { label: '40', x: 860, y: 364, kind: 'normal' },
+    { label: '41', x: 970, y: 364, kind: 'normal' },
+    { label: '42', x: 1080, y: 364, kind: 'normal' },
+    { label: '43', x: 1190, y: 364, kind: 'normal' },
+    { label: '44', x: 1300, y: 364, kind: 'normal' },
+    { label: '45', x: 1410, y: 364, kind: 'normal' },
+    { label: '46', x: 1520, y: 364, kind: 'normal' },
+    { label: '47', x: 1630, y: 364, kind: 'normal' },
+    { label: '48', x: 1740, y: 364, kind: 'normal' },
+    { label: '49', x: 640, y: 442, kind: 'normal' },
+    { label: '50', x: 750, y: 442, kind: 'normal' },
+    { label: '51', x: 860, y: 442, kind: 'normal' },
+    { label: '52', x: 970, y: 442, kind: 'normal' },
+    { label: '53', x: 1080, y: 442, kind: 'normal' },
+    { label: '54', x: 1190, y: 442, kind: 'normal' },
+    { label: '55', x: 1300, y: 442, kind: 'normal' },
+    { label: '56', x: 1410, y: 442, kind: 'normal' },
+    { label: '57', x: 1520, y: 442, kind: 'normal' },
+    { label: '58', x: 1630, y: 442, kind: 'normal' },
+    { label: '59', x: 1740, y: 442, kind: 'normal' },
+    // Blok kiri bawah: meja 60–83
+    { label: '60', x: 530, y: 610, kind: 'normal' },
+    { label: '61', x: 640, y: 610, kind: 'normal' },
+    { label: '62', x: 750, y: 610, kind: 'normal' },
+    { label: '63', x: 860, y: 610, kind: 'normal' },
+    { label: '64', x: 970, y: 610, kind: 'normal' },
+    { label: '65', x: 1080, y: 610, kind: 'normal' },
+    { label: '66', x: 530, y: 688, kind: 'normal' },
+    { label: '67', x: 640, y: 688, kind: 'normal' },
+    { label: '68', x: 750, y: 688, kind: 'normal' },
+    { label: '69', x: 860, y: 688, kind: 'normal' },
+    { label: '70', x: 970, y: 688, kind: 'normal' },
+    { label: '71', x: 1080, y: 688, kind: 'normal' },
+    { label: '72', x: 530, y: 766, kind: 'normal' },
+    { label: '73', x: 640, y: 766, kind: 'normal' },
+    { label: '74', x: 750, y: 766, kind: 'normal' },
+    { label: '75', x: 860, y: 766, kind: 'normal' },
+    { label: '76', x: 970, y: 766, kind: 'normal' },
+    { label: '77', x: 1080, y: 766, kind: 'normal' },
+    { label: '78', x: 530, y: 844, kind: 'normal' },
+    { label: '79', x: 640, y: 844, kind: 'normal' },
+    { label: '80', x: 750, y: 844, kind: 'normal' },
+    { label: '81', x: 860, y: 844, kind: 'normal' },
+    { label: '82', x: 970, y: 844, kind: 'normal' },
+    { label: '83', x: 1080, y: 844, kind: 'normal' },
+    // Blok kanan: meja 84–108
+    { label: '84', x: 1300, y: 522, kind: 'normal' },
+    { label: '85', x: 1410, y: 522, kind: 'normal' },
+    { label: '86', x: 1520, y: 522, kind: 'normal' },
+    { label: '87', x: 1630, y: 522, kind: 'normal' },
+    { label: '88', x: 1740, y: 522, kind: 'normal' },
+    { label: '89', x: 1300, y: 610, kind: 'normal' },
+    { label: '90', x: 1410, y: 610, kind: 'normal' },
+    { label: '91', x: 1520, y: 610, kind: 'normal' },
+    { label: '92', x: 1630, y: 610, kind: 'normal' },
+    { label: '93', x: 1740, y: 610, kind: 'normal' },
+    { label: '94', x: 1300, y: 688, kind: 'normal' },
+    { label: '95', x: 1410, y: 688, kind: 'normal' },
+    { label: '96', x: 1520, y: 688, kind: 'normal' },
+    { label: '97', x: 1630, y: 688, kind: 'normal' },
+    { label: '98', x: 1740, y: 688, kind: 'normal' },
+    { label: '99', x: 1300, y: 766, kind: 'normal' },
+    { label: '100', x: 1410, y: 766, kind: 'normal' },
+    { label: '101', x: 1520, y: 766, kind: 'normal' },
+    { label: '102', x: 1630, y: 766, kind: 'normal' },
+    { label: '103', x: 1740, y: 766, kind: 'normal' },
+    { label: '104', x: 1300, y: 844, kind: 'normal' },
+    { label: '105', x: 1410, y: 844, kind: 'normal' },
+    { label: '106', x: 1520, y: 844, kind: 'normal' },
+    { label: '107', x: 1630, y: 844, kind: 'normal' },
+    { label: '108', x: 1740, y: 844, kind: 'normal' },
   ],
 };
+
+/** Walking route from the entrance to a table, as [x, y] points. */
+export function hallRoute(table: HallTable, layout: HallLayout = HALL_LAYOUT): [number, number][] {
+  const r = layout.tableRadius;
+  const { up, across } = layout.carpet;
+  const { crossY, rowGap, columnGap } = layout.routing;
+  const carpetX = up.x + up.width / 2;
+  const start: [number, number] = [carpetX, layout.entrance.y];
+  // Beside the carpet (the VVIP table): walk up, then along the carpet.
+  if (table.x + r <= across.x) {
+    const y = across.y + across.height / 2;
+    return [start, [carpetX, y], [table.x + r, y]];
+  }
+  // Tables above the carpet: walk to the top of the carpet, across, then up the gap right of the table.
+  if (table.y < across.y) {
+    const gapX = table.x + columnGap;
+    return [start, [carpetX, crossY], [gapX, crossY], [gapX, table.y], [table.x + r, table.y]];
+  }
+  // Tables below the carpet strip: walk up to the gap above the row, across, then down to the table.
+  const gapY = table.y - rowGap;
+  return [start, [carpetX, gapY], [table.x, gapY], [table.x, table.y - r]];
+}
+
+export type HallTableLocation = { area: string; directions: string };
+
+/** Plain-language location of a table, from the guest's point of view entering at the foot of the carpet. */
+export function hallTableLocation(table: HallTable, layout: HallLayout = HALL_LAYOUT): HallTableLocation {
+  const r = layout.tableRadius;
+  const { up, across } = layout.carpet;
+  if (table.x + r <= across.x) return { area: 'Sebelah pentas', directions: 'Ikut karpet merah hingga ke hujungnya. Meja ini di sebelah pentas utama.' };
+  const upper = table.y < across.y;
+  const left = table.x < up.x;
+  const block = layout.tables.filter(other => other.x + r > across.x && (other.y < across.y) === upper && (upper || (other.x < up.x) === left));
+  // Rows are counted from the carpet (upper block) or from the entrance (blocks beside the carpet): nearest first.
+  const rows = [...new Set(block.map(other => other.y))].sort((a, b) => b - a);
+  const row = rows.indexOf(table.y) + 1;
+  const inRow = block.filter(other => other.y === table.y).map(other => other.x)
+    .sort((a, b) => upper ? a - b : Math.abs(a - up.x) - Math.abs(b - up.x));
+  const seat = inRow.indexOf(table.x) + 1;
+  if (upper) return { area: 'Seberang karpet (arah skrin LED)', directions: `Ikut karpet merah hingga ke selekoh. Meja ini di seberang karpet: barisan ke-${row} dari karpet, meja ke-${seat} dari arah pentas.` };
+  const side = left ? 'kiri' : 'kanan';
+  return { area: `Sebelah ${side} karpet`, directions: `Ikut karpet merah dari pintu masuk. Meja ini di sebelah ${side} karpet: barisan ke-${row} dari pintu masuk, meja ke-${seat} dari karpet.` };
+}
 
 /** Normalised key for a table label: lowercase, no whitespace, no leading "Meja". */
 export function hallTableKey(value: string | number | null | undefined): string | null {
@@ -158,7 +273,7 @@ export function hallLayoutIssues(layout: HallLayout = HALL_LAYOUT): string[] {
     const a = layout.tables[i], b = layout.tables[j];
     if (Math.hypot(a.x - b.x, a.y - b.y) < r * 2) issues.push(`Meja ${a.label} dan ${b.label} bertindih.`);
   }
-  for (const table of layout.tables) for (const area of [layout.stage, layout.aisle, layout.walkway]) {
+  for (const table of layout.tables) for (const area of [...layout.areas, layout.carpet.up, layout.carpet.across]) {
     const nx = Math.max(area.x, Math.min(table.x, area.x + area.width));
     const ny = Math.max(area.y, Math.min(table.y, area.y + area.height));
     if (Math.hypot(table.x - nx, table.y - ny) < r) issues.push(`Meja ${table.label} bertindih dengan ${area.label}.`);

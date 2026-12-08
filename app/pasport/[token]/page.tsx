@@ -186,7 +186,6 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
                         <MapPin className="w-4 h-4" /><span>{showPlan ? 'Tutup pelan dewan' : 'Lihat lokasi meja'}</span>
                     </button>
                     {showPlan && <section id="hall-plan-panel" className="mt-4" aria-label="Lokasi meja anda">
-                        <p className="mb-3 text-sm text-slate-600">Masuk melalui pintu di bawah kiri, ikut laluan tengah ke meja yang bercahaya. Seret pelan ke kiri/kanan jika perlu.</p>
                         <HallPlan highlight={data.no_meja} title="Pelan dewan majlis" />
                     </section>}
                 </div>}

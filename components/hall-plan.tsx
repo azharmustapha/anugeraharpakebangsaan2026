@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
-import { HALL_LAYOUT, findHallTable, type HallLayout } from '@/lib/hall-layout';
+import { HALL_LAYOUT, findHallTable, hallRoute, hallTableLocation, type HallLayout } from '@/lib/hall-layout';
 
 type HallPlanProps = {
   /** The participant's table (raw NO. MEJA value). Highlighted when it matches a layout label. */
@@ -13,72 +13,130 @@ type HallPlanProps = {
   title?: string;
 };
 
+const CHAIRS = 10;
+
 export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'Pelan dewan' }: HallPlanProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const titleId = useId();
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const titleId = `${uid}-title`, descId = `${uid}-desc`;
+  const id = (name: string) => `${uid}-${name}`;
   const target = findHallTable(highlight, layout);
+  const location = target ? hallTableLocation(target, layout) : null;
   const r = layout.tableRadius;
-  const { stage, aisle, walkway, door } = layout;
-  const aisleX = aisle.x + aisle.width / 2;
-  const walkY = walkway.y + walkway.height / 2;
+  const { areas, carpet, entrance } = layout;
+  const carpetX = carpet.up.x + carpet.up.width / 2;
+  const chairs = Array.from({ length: CHAIRS }, (_, i) => {
+    const angle = (i / CHAIRS) * Math.PI * 2;
+    return [Math.round(Math.cos(angle) * (r + 8) * 10) / 10, Math.round(Math.sin(angle) * (r + 8) * 10) / 10] as const;
+  });
 
-  // On narrow screens the plan scrolls sideways: scroll only as far as needed to show the table, keeping the entrance in view where possible.
+  // On narrow screens the plan scrolls sideways: bring the participant's table to the middle of the view.
   useEffect(() => {
     const box = scrollRef.current;
     if (!box || !target) return;
     const svg = box.querySelector('svg');
     if (!svg) return;
     const scale = svg.clientWidth / layout.width;
-    box.scrollLeft = Math.max(0, (target.x + r) * scale + 16 - box.clientWidth);
-  }, [target, layout.width, r]);
+    box.scrollLeft = Math.max(0, target.x * scale - box.clientWidth / 2);
+  }, [target, layout.width]);
 
-  // Walking route: door → along the entry walkway → up the centre aisle → across to the table.
-  const route = target ? [
-    [door.x + door.width, walkY], [aisleX, walkY], [aisleX, target.y],
-    [target.x + (target.x < aisleX ? r : -r), target.y],
-  ].map(point => point.join(',')).join(' ') : '';
-  const calloutY = target && target.y - r - 46 < 0 ? target.y + r + 8 : (target?.y ?? 0) - r - 46;
-  const calloutX = target ? Math.min(Math.max(target.x - 70, 10), layout.width - 150) : 0;
+  // Walking route: entrance → up the red carpet → between the rows to the table.
+  const route = target ? hallRoute(target, layout).map(point => point.join(',')).join(' ') : '';
+  const calloutAbove = target ? target.y - r - 76 >= 0 : true;
+  const calloutY = target ? (calloutAbove ? target.y - r - 76 : target.y + r + 24) : 0;
+  const calloutX = target ? Math.min(Math.max(target.x - 100, 12), layout.width - 212) : 0;
 
   return <figure className="hall-plan">
+    {target && location && <div className="hall-plan-locator">
+      <div className="hall-plan-locator-number"><span>Meja</span><strong>{target.label}</strong></div>
+      <div className="hall-plan-locator-text"><p className="hall-plan-locator-area">{location.area}</p><p>{location.directions}</p></div>
+    </div>}
     <div ref={scrollRef} className="hall-plan-scroll" tabIndex={0} role="region" aria-labelledby={titleId}>
-      <svg viewBox={`0 0 ${layout.width} ${layout.height}`} role="img" aria-labelledby={titleId}>
-        <title id={titleId}>{target ? `${title}: meja anda ialah ${target.label}. Masuk melalui pintu di bawah kiri, ikut laluan tengah.` : title}</title>
-        <rect x="0" y="0" width={layout.width} height={layout.height} rx="28" className="hall-plan-floor" />
-        <rect {...stage} rx="10" className="hall-plan-stage" />
-        <text x={stage.x + stage.width / 2} y={stage.y + stage.height / 2 + 10} className="hall-plan-stage-label">{stage.label}</text>
-        <rect {...aisle} className="hall-plan-path" />
-        <rect {...walkway} className="hall-plan-path" />
-        <line x1={aisleX} y1={aisle.y + 10} x2={aisleX} y2={walkY} className="hall-plan-path-line" />
-        <line x1={door.x + door.width} y1={walkY} x2={aisleX} y2={walkY} className="hall-plan-path-line" />
-        <rect {...door} className="hall-plan-door" />
-        <circle cx={door.x + door.width + 22} cy={walkY} r="14" className="hall-plan-entry-dot" />
-        <g className="hall-plan-entry" aria-hidden="true">
-          <text x={door.x + 4} y={walkway.y + walkway.height + 40}>▲ Anda di sini<tspan className="hall-plan-entry-sub" dx="12">{door.label}</tspan></text>
-          <text x={walkway.x + walkway.width} y={walkway.y + walkway.height + 40} textAnchor="end" className="hall-plan-area-label">{walkway.label}</text>
+      <svg viewBox={`0 0 ${layout.width} ${layout.height}`} role="img" aria-labelledby={titleId} aria-describedby={location ? descId : undefined} className={target ? 'has-target' : undefined}>
+        <title id={titleId}>{target ? `${title}: meja anda ialah ${target.label}.` : title}</title>
+        {location && <desc id={descId}>{location.directions}</desc>}
+        <defs>
+          <radialGradient id={id('floor')} cx="50%" cy="45%" r="75%">
+            <stop offset="0" stopColor="#182b4d" /><stop offset="1" stopColor="#0b1628" />
+          </radialGradient>
+          <pattern id={id('grid')} width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M60 0H0V60" fill="none" stroke="rgba(229,213,174,.05)" strokeWidth="2" />
+          </pattern>
+          <linearGradient id={id('stage')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#e8d096" /><stop offset=".55" stopColor="#c9aa63" /><stop offset="1" stopColor="#a8873f" />
+          </linearGradient>
+          <linearGradient id={id('screen')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#4a86e0" /><stop offset="1" stopColor="#1c4592" />
+          </linearGradient>
+          <linearGradient id={id('carpet')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#8a1b29" /><stop offset=".5" stopColor="#ad2c3f" /><stop offset="1" stopColor="#8a1b29" />
+          </linearGradient>
+          <radialGradient id={id('active')} cx="40%" cy="35%" r="70%">
+            <stop offset="0" stopColor="#f6e4b0" /><stop offset="1" stopColor="#c9a24e" />
+          </radialGradient>
+          <filter id={id('glow')} x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <rect x="0" y="0" width={layout.width} height={layout.height} rx="28" fill={`url(#${id('floor')})`} />
+        <rect x="0" y="0" width={layout.width} height={layout.height} rx="28" fill={`url(#${id('grid')})`} />
+        <rect x="5" y="5" width={layout.width - 10} height={layout.height - 10} rx="24" className="hall-plan-wall" />
+
+        {areas.map((area, index) => {
+          const upright = area.height > area.width * 2;
+          const cx = area.x + area.width / 2, cy = area.y + area.height / 2;
+          const fill = area.kind === 'stage' ? `url(#${id('stage')})` : area.kind === 'screen' ? `url(#${id('screen')})` : undefined;
+          return <g key={index} className={`hall-plan-area is-${area.kind}`} filter={area.kind === 'screen' ? `url(#${id('glow')})` : undefined}>
+            <rect x={area.x} y={area.y} width={area.width} height={area.height} rx={area.kind === 'screen' ? 6 : 12} style={fill ? { fill } : undefined} />
+            <text x={cx} y={cy} dominantBaseline="central" transform={upright ? `rotate(-90 ${cx} ${cy})` : undefined}>{area.label}</text>
+          </g>;
+        })}
+
+        <g className="hall-plan-carpet">
+          <rect {...carpet.across} fill={`url(#${id('carpet')})`} />
+          <rect {...carpet.up} fill={`url(#${id('carpet')})`} />
+          <path d={`M${carpet.across.x} ${carpet.across.y}H${carpet.up.x + carpet.up.width}V${carpet.up.y + carpet.up.height}M${carpet.up.x} ${carpet.up.y + carpet.up.height}V${carpet.across.y + carpet.across.height}H${carpet.across.x}`} className="hall-plan-carpet-edge" />
         </g>
-        {route && <polyline points={route} className="hall-plan-route" />}
+
+        <rect {...entrance} rx="4" className="hall-plan-door" />
+        <g className="hall-plan-entry" aria-hidden="true">
+          <path d={`M${carpetX} ${entrance.y - 10}c-14-17-21-27-21-37a21 21 0 1 1 42 0c0 10-7 20-21 37z`} className="hall-plan-pin" />
+          <circle cx={carpetX} cy={entrance.y - 47} r="7.5" className="hall-plan-pin-dot" />
+          <text x={entrance.x + entrance.width + 22} y={entrance.y - 40}>Anda di sini</text>
+          <text x={entrance.x + entrance.width + 22} y={entrance.y - 14} className="hall-plan-entry-sub">{entrance.label}</text>
+        </g>
+
+        {route && <g className="hall-plan-route" aria-hidden="true">
+          <polyline points={route} className="hall-plan-route-casing" />
+          <polyline points={route} className="hall-plan-route-line" />
+        </g>}
+
         {layout.tables.map(table => {
           const active = table.label === target?.label;
           const caption = captions?.get(table.label);
           return <g key={table.label} className={'hall-plan-table' + (table.kind === 'vip' ? ' is-vip' : '') + (active ? ' is-active' : '')}>
+            {chairs.map(([dx, dy], i) => <circle key={i} cx={table.x + dx} cy={table.y + dy} r="4" className="hall-plan-chair" />)}
             {active && <circle cx={table.x} cy={table.y} r={r} className="hall-plan-pulse" />}
-            <circle cx={table.x} cy={table.y} r={r} />
-            <text x={table.x} y={table.y + (caption ? 2 : 9)} className="hall-plan-table-label">{table.label}</text>
-            {caption && <text x={table.x} y={table.y + 24} className="hall-plan-table-caption">{caption}</text>}
+            <circle cx={table.x} cy={table.y} r={r} className="hall-plan-top" style={active ? { fill: `url(#${id('active')})` } : undefined} filter={active ? `url(#${id('glow')})` : undefined} />
+            <text x={table.x} y={table.y + (caption ? -3 : 7)} className="hall-plan-table-label">{table.label}</text>
+            {caption && <text x={table.x} y={table.y + 15} className="hall-plan-table-caption">{caption}</text>}
           </g>;
         })}
+
         {target && <g className="hall-plan-callout" aria-hidden="true">
-          <rect x={calloutX} y={calloutY} width="140" height="38" rx="19" />
-          <text x={calloutX + 70} y={calloutY + 26}>Meja anda</text>
+          <path d={calloutAbove ? `M${target.x - 11} ${calloutY + 50}l11 14l11-14z` : `M${target.x - 11} ${calloutY + 2}l11-14l11 14z`} />
+          <rect x={calloutX} y={calloutY} width="200" height="52" rx="26" />
+          <text x={calloutX + 100} y={calloutY + 34}>Meja anda · {target.label}</text>
         </g>}
       </svg>
     </div>
     <figcaption className="hall-plan-legend">
-      <span><i className="is-vip" aria-hidden="true" />Meja VIP</span>
-      <span><i aria-hidden="true" />Meja biasa</span>
-      {target && <span><i className="is-active" aria-hidden="true" />Meja anda ({target.label})</span>}
-      <span className="hall-plan-note">Pelan sementara · tidak mengikut skala</span>
+      <span><i className="is-vip" aria-hidden="true" />Meja VVIP</span>
+      <span><i aria-hidden="true" />Meja tetamu</span>
+      <span><i className="is-carpet" aria-hidden="true" />Karpet merah</span>
+      {target && <span><i className="is-active" aria-hidden="true" />Meja anda</span>}
+      <span className="hall-plan-note">Dewan 61.8 m × 32.4 m · pelan cadangan, tidak mengikut skala · seret pelan ke kiri/kanan jika terpotong</span>
     </figcaption>
   </figure>;
 }
