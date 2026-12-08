@@ -85,6 +85,9 @@ CREATE TABLE IF NOT EXISTS public.atur_cara_import_backups (
 );
 ALTER TABLE public.atur_cara_import_backups ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.atur_cara_import_backups FROM PUBLIC, anon, authenticated;
+DROP POLICY IF EXISTS agenda_backups_api_deny ON public.atur_cara_import_backups;
+CREATE POLICY agenda_backups_api_deny ON public.atur_cara_import_backups
+  AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);
 INSERT INTO public.atur_cara_import_backups(perhimpunan_id, agenda)
 SELECT '0553d80c-dbea-408c-970d-1df8fd78fd88'::uuid,
   coalesce(jsonb_agg(to_jsonb(a) ORDER BY a.turutan, a.id), '[]'::jsonb)

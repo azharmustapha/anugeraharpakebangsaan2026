@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const appUrl = process.env.TEST_APP_URL;
 if (appUrl) {
-  for (const path of ['/admin','/admin/peserta','/admin/sesi-baru','/admin/tentatif','/admin/imbas','/admin/cabutan']) {
+  for (const path of ['/admin','/admin/peserta','/admin/sesi-baru','/admin/tentatif','/admin/imbas','/admin/cabutan','/admin/cabutan/paparan','/admin/audit']) {
     for (const forged of [false,true]) {
       const response = await fetch(new URL(path,appUrl), {
         redirect:'manual', headers: forged ? {Cookie:'admin_brsa_auth=sah'} : {},

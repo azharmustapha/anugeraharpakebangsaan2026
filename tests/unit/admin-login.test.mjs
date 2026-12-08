@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { verifyAdminLogin, waitForLogin, getLoginMessage } from '../../lib/auth/login.ts';
 
-const user = { id: 'admin-id' };
-function client({ authError = null, membership = {user_id:'admin-id'}, membershipError = null, session = {user}, signOutError = null } = {}) {
+const user = { id: 'admin-id', email_confirmed_at: '2026-12-01T00:00:00Z' };
+function client({ authUser = user, authError = null, membership = {user_id:'admin-id'}, membershipError = null, session = {user:authUser}, signOutError = null } = {}) {
   const state = { credentials: null, lookup: null, signedOut: null };
   return { state, auth: {
-    signInWithPassword: async credentials => { state.credentials = credentials; return {data:{user,session},error:authError}; },
+    signInWithPassword: async credentials => { state.credentials = credentials; return {data:{user:authUser,session},error:authError}; },
     signOut: async options => { state.signedOut = options; if(signOutError) throw signOutError; return {error:null}; },
   }, from(table) {
     assert.equal(table,'admin_users');
@@ -22,6 +22,15 @@ test('only authenticated admin members succeed; emails are trimmed and passwords
   assert.deepEqual(db.state.credentials,{email:'admin@jpa.gov.my',password:' password '});
   assert.deepEqual(db.state.lookup,{column:'user_id',id:'admin-id'});
   assert.equal(db.state.signedOut,null);
+});
+
+test('an otherwise successful password login cannot admit an unverified email', async () => {
+  for (const email_confirmed_at of [null, undefined, '']) {
+    const db = client({authUser:{id:'admin-id',email_confirmed_at}});
+    assert.deepEqual(await verifyAdminLogin(db,'admin@jpa.gov.my','password'),{ok:false,reason:'email_not_confirmed'});
+    assert.equal(db.state.lookup,null);
+    assert.deepEqual(db.state.signedOut,{scope:'local'});
+  }
 });
 
 test('invalid credentials, unconfirmed email, rate limits and transport failures have different results', async () => {

@@ -31,12 +31,17 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Local environment files must never be committed (including nested copies).
+.env
 .env*
+# Keep only the blank, documented template in source control.
 !.env.example
 
 # vercel
 .vercel
+
+# Supabase CLI cache
+/supabase/.temp/
 
 # typescript
 *.tsbuildinfo

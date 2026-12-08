@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export type LoginFailure = 'invalid_credentials' | 'email_not_confirmed' | 'rate_limited' | 'unavailable' | 'denied' | 'access_unavailable' | 'timeout';
+export type LoginFailure = 'invalid_credentials' | 'email_not_confirmed' | 'rate_limited' | 'account_locked' | 'unavailable' | 'denied' | 'access_unavailable' | 'timeout';
 export type LoginResult = { ok: true } | { ok: false; reason: LoginFailure };
 
 export async function verifyAdminLogin(client: SupabaseClient, email: string, password: string): Promise<LoginResult> {
@@ -16,6 +16,10 @@ export async function verifyAdminLogin(client: SupabaseClient, email: string, pa
   }
   const { user, session } = auth.data;
   if (!user || !session || session.user.id !== user.id) return { ok: false, reason: 'unavailable' };
+  if (!user.email_confirmed_at) {
+    try { await client.auth.signOut({ scope: 'local' }); } catch { /* Never publish this session. */ }
+    return { ok: false, reason: 'email_not_confirmed' };
+  }
   let reason: LoginFailure | null = null;
   try {
     const { data, error } = await client.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
@@ -45,6 +49,7 @@ export async function waitForLogin(operation: Promise<LoginResult>, signal: Abor
 
 export function getLoginMessage(reason: string | null): string {
   switch (reason) {
+    case 'account_locked': return 'Akaun dikunci sementara selepas 10 cubaan gagal. Cuba lagi selepas 15 minit.';
     case 'invalid_credentials': return 'E-mel atau kata laluan tidak sah. Semak maklumat dan cuba lagi.';
     case 'email_not_confirmed': return 'E-mel akaun belum disahkan. Semak e-mel pengesahan atau hubungi urus setia.';
     case 'rate_limited': return 'Terlalu banyak cubaan log masuk. Tunggu sebentar sebelum mencuba lagi.';

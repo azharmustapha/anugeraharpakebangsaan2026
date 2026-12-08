@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getSupabaseConfig } from './config';
 import { withAuthTimeout } from '../auth/timeout';
+import { AUTH_COOKIE_NAME, authCookieOptions } from '../auth/cookies';
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -15,6 +16,7 @@ export async function updateSession(request: NextRequest) {
   try {
     const auth = await withAuthTimeout(async signal => {
       const client = createServerClient(config.url, config.key, {
+        cookieOptions: { name: AUTH_COOKIE_NAME, ...authCookieOptions() },
         global: { fetch: (input, init) => fetch(input, { ...init, signal }) },
         cookies: {
           getAll: () => request.cookies.getAll(),
@@ -25,7 +27,7 @@ export async function updateSession(request: NextRequest) {
             response = NextResponse.next({ request });
             previousCookies.forEach(cookie => response.cookies.set(cookie));
             previousHeaders.forEach((value, name) => response.headers.set(name, value));
-            values.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+            values.forEach(({ name, value, options }) => response.cookies.set(name, value, authCookieOptions(options)));
             Object.entries(headers).forEach(([name, value]) => response.headers.set(name, value));
           },
         },

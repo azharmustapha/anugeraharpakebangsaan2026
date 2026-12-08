@@ -36,16 +36,26 @@ export function mergeLiveDraw<T extends { winner: CabutanPemenang }>(queue: T[],
 // Only subscribed admin clients receive participant labels. Polling recovers
 // committed results if a broadcast is lost or the connection is unavailable.
 export function connectDrawSync(client: SupabaseClient, eventId: string, receive: (message: DrawMessage) => void, maximumDraws = TOTAL_DRAW_COUNT) {
-  let connected = false;
-  const channel = client.channel(`cabutan:${eventId}`, { config: { private: true } })
-    .on('broadcast', { event: 'draw-state' }, ({ payload }) => {
-      const message = parseDrawMessage(payload, eventId, maximumDraws);
+  // The SDK argument remains for callers, but authentication lives only on the server.
+  void client;
+  let closed = false;
+  const url = `/api/admin/draw-sync?event=${encodeURIComponent(eventId)}`;
+  const stream = new EventSource(url);
+  const pending = new Set<AbortController>();
+  stream.onmessage = event => {
+    if (closed) return;
+    try {
+      const message = parseDrawMessage(JSON.parse(event.data), eventId, maximumDraws);
       if (message) receive(message);
-    }).subscribe(status => { connected = status === 'SUBSCRIBED'; });
+    } catch { /* Polling recovers malformed or missed broadcasts. */ }
+  };
   return {
     send(message: DrawMessage) {
-      if (connected) void channel.send({ type: 'broadcast', event: 'draw-state', payload: message }).catch(() => {});
+      if (closed) return;
+      const controller = new AbortController(); pending.add(controller);
+      void fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(message), signal: controller.signal }).catch(() => {}).finally(() => pending.delete(controller));
     },
-    close() { connected = false; void client.removeChannel(channel); },
+    close() { closed = true; stream.close(); pending.forEach(controller => controller.abort()); pending.clear(); },
   };
 }

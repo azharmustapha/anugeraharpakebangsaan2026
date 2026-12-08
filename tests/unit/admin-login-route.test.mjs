@@ -4,6 +4,11 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { transpileModule, ModuleKind, ScriptTarget } from 'typescript';
 import * as login from '../../lib/auth/login.ts';
+import * as cookies from '../../lib/auth/cookies.ts';
+import { allowSecurity } from '../helpers/security-stubs.mjs';
+import { loadTs } from '../helpers/load-ts.mjs';
+const secureHeaders=loadTs('lib/security/headers.ts');
+const boundedBody=loadTs('lib/security/body.ts');
 
 const require = createRequire(import.meta.url);
 const nextServer = require('next/server');
@@ -17,13 +22,17 @@ function route({membership={user_id:'admin-id'},membershipError=null,pendingMemb
   new Function('exports','require',code)(exports,name=>{
     if(name==='next/server') return nextServer;
     if(name==='@/lib/auth/login') return login;
+    if(name==='@/lib/auth/cookies') return cookies;
+    if(name==='@/lib/security/rate-limit') return allowSecurity;
+    if(name==='@/lib/security/headers') return secureHeaders;
+    if(name==='@/lib/security/body') return boundedBody;
     if(name==='@/lib/supabase/config') return {getSupabaseConfig:()=>configured?{url:'https://test.supabase.co',key:'public-test-key'}:null};
     assert.equal(name,'@supabase/ssr');
     return {createServerClient(url,key,options) {
       state.created=true;
       return {auth:{signInWithPassword:async()=>{
         options.cookies.setAll([{name:'sb-test-auth-token',value:'test-session',options:{path:'/',sameSite:'lax'}}]);
-        return {data:{user:{id:'admin-id'},session:{user:{id:'admin-id'}}},error:null};
+        return {data:{user:{id:'admin-id',email_confirmed_at:'2026-12-01T00:00:00Z'},session:{user:{id:'admin-id'}}},error:null};
       },signOut:async()=>({error:null})},from:()=>({select:()=>({eq:()=>({maybeSingle:()=>pendingMembership||Promise.resolve({data:membership,error:membershipError})})})})};
     }};
   });
@@ -40,6 +49,8 @@ test('successful admin login publishes cookies and returns a private response wi
   assert.equal(response.status,200);
   assert.deepEqual(await response.json(),{ok:true});
   assert.match(response.headers.get('set-cookie'),/sb-test-auth-token=test-session/);
+  assert.match(response.headers.get('set-cookie'),/HttpOnly/i);
+  assert.match(response.headers.get('set-cookie'),/SameSite=lax/i);
   assert.equal(response.headers.get('cache-control'),'private, no-store');
 });
 

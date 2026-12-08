@@ -6,6 +6,8 @@ import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { getLoginMessage, type LoginResult } from '@/lib/auth/login';
+import { clearLegacyAuth } from '@/lib/auth/browser-session';
+import { getSupabaseConfig } from '@/lib/supabase/config';
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Loader2, Lock } from 'lucide-react';
 
 function AdminLoginForm() {
@@ -17,6 +19,11 @@ function AdminLoginForm() {
   const [loading, setLoading] = useState(false);
   const requestRef = useRef<AbortController | null>(null);
   const reason = failure || (!dismissedRedirect ? searchParams.get('error') : null);
+
+  useEffect(() => {
+    const config = getSupabaseConfig();
+    if (config) clearLegacyAuth(config.url);
+  }, []);
 
   useEffect(() => () => {
     const controller = requestRef.current;

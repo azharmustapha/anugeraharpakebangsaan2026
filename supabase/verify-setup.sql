@@ -1,9 +1,8 @@
 -- Read-only checks for a newly installed ARPA database.
-SELECT c.relname AS table_name, c.relrowsecurity AS rls_enabled
+SELECT c.relname AS table_name, c.relrowsecurity AS rls_enabled,
+  (SELECT count(*) FROM pg_policy p WHERE p.polrelid=c.oid) AS policy_count
 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
 WHERE n.nspname = 'public' AND c.relkind = 'r'
-  AND c.relname IN ('perhimpunan','atur_cara','admin_users','pendaftaran_peserta',
-    'kehadiran_peserta','cabutan_pemenang','cabutan_permohonan','audit_trail')
 ORDER BY c.relname;
 
 SELECT p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS arguments,

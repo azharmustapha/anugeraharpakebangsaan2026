@@ -8,7 +8,7 @@ if (!process.env.TEST_DATABASE_URL || process.env.ALLOW_DATABASE_TESTS !== 'true
 const client = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL, statement_timeout: 15000 });
 await client.connect();
 try {
-  for (const file of ['access-control.sql','session-transitions.sql']) {
+  for (const file of ['access-control.sql','session-transitions.sql','row-security.sql']) {
     await client.query(await readFile(new URL(`../supabase/tests/${file}`, import.meta.url),'utf8'));
     console.log(`PASS: ${file}`);
   }
