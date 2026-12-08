@@ -38,7 +38,9 @@ test('server guard rejects anonymous, non-admin, revoked and unavailable identit
 });
 
 test('server guard admits a verified admin', async () => {
-  assert.deepEqual(await guard()(), { userId: 'admin' });
+  assert.deepEqual(await guard()(), { userId: 'admin', displayName: 'Admin' });
+  assert.deepEqual(await guard({ user: { id: 'admin', email: 'siti.aminah@example.gov.my', email_confirmed_at: '2026-12-01T00:00:00Z' } })(), { userId: 'admin', displayName: 'siti.aminah' });
+  assert.deepEqual(await guard({ user: { id: 'admin', email: 'a@example.gov.my', user_metadata: { full_name: ' Siti Aminah ' }, email_confirmed_at: '2026-12-01T00:00:00Z' } })(), { userId: 'admin', displayName: 'Siti Aminah' });
 });
 
 test('every protected page verifies admin access before returning its UI', async () => {
