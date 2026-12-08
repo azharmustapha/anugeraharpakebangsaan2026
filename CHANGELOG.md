@@ -1,5 +1,12 @@
 # Log Perubahan (Changelog)
 
+## 8 Disember 2026 — Keselamatan dilaksanakan di produksi
+
+- Sesi admin dalam cookie HttpOnly, log keluar di server, gateway data `/api/data` dengan allowlist, semakan admin di server pada setiap halaman, penyegerakan cabutan melalui server, had kadar dikongsi dan RLS eksplisit (komit `5b3abc7`).
+- Migrasi `20261203081200_unified_lucky_draw_exclusion.sql` dan `20261204021421_shared_rate_limits.sql` diterapkan pada database hosted selepas sandaran data. Migrasi Disember lain sudah sedia ada.
+- `APP_SECURITY_SECRET` ditetapkan di Vercel, digestnya didaftarkan dan `supabase/enable-rate-limit-gateway.sql` diaktifkan. Panggilan REST terus dengan kunci awam kini ditolak.
+- Dokumentasi dikemas kini kepada Anugerah ARPA Kebangsaan 2026: TODO baharu, [panduan operasi majlis](docs/operasi-majlis-arpa.md), status migrasi hosted dan ujian beban.
+
 ## 3 Disember 2026 — Pengecualian cabutan tunggal
 
 - Gabungkan pilihan cabutan slot/utama kepada satu **Cabutan bertuah**, termasuk bantuan pada halaman Peserta dan skrin cabutan.
@@ -21,9 +28,9 @@
 - Kuatkuasakan had di database, kekalkan rekod lama dan pulihkan ID cabutan sama selepas refresh/gangguan walaupun sesi sudah ditutup.
 - Migrasi `20261203073500_configurable_simple_draw.sql` diperlukan untuk database sedia ada; belum diterapkan pada hosted database.
 
-Ikon aplikasi menggunakan piring hitam dengan huruf JPA berwarna denim; navbar menggunakan Jata Negara rasmi.
+Ikon aplikasi dan navbar menggunakan Jata Negara rasmi.
 
-Perubahan semasa aplikasi **JPA — White & Denim** direkodkan di sini. Entri terdahulu dikekalkan sebagai sejarah; istilah dan aliran lama di dalamnya bukan kontrak aplikasi semasa.
+Perubahan aplikasi **Anugerah ARPA Kebangsaan 2026** direkodkan di sini. Entri sebelum November 2026 merekodkan projek sumber (Kelab JPA / White & Denim) sebagai sejarah; istilah dan aliran lama di dalamnya bukan kontrak aplikasi semasa.
 
 Format berpandukan piawaian [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan projek ini mematuhi [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 

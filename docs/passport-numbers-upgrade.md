@@ -1,6 +1,6 @@
 # No. Peserta dan keserasian nombor lama
 
-Istilah paparan semasa ialah **No. Peserta** pada **Kad Kehadiran Kelab JPA**. Nama fail ini, lajur `no_pasport`, kaunter `next_passport_number` dan nama teknikal eksport dikekalkan untuk keserasian. Ia bukan nombor KP atau bukti identiti.
+Istilah paparan semasa ialah **No. Peserta** pada **tiket digital Anugerah ARPA**. Nama fail ini, lajur `no_pasport`, kaunter `next_passport_number` dan nama teknikal eksport dikekalkan untuk keserasian. Ia bukan nombor KP atau bukti identiti.
 
 ## Bila nombor diberikan
 

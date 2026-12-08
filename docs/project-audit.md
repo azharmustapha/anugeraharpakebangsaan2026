@@ -1,5 +1,7 @@
 # Semakan struktur dan keperluan projek
 
+> **Dokumen sejarah.** Audit ini dibuat pada 28 Oktober 2026 untuk projek sumber Kelab JPA (White & Denim). Status semasa ARPA ada dalam [TODO](../TODO.md) dan [panduan operasi](operasi-majlis-arpa.md).
+
 Tarikh: 28 Oktober 2026 (Asia/Kuala_Lumpur). Semakan ini meliputi repositori tempatan; status deployment dan database sebenar perlu disahkan berasingan.
 
 ## Struktur yang diperlukan

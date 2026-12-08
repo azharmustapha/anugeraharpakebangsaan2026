@@ -1,36 +1,41 @@
-# Status pembangunan Kelab JPA
+# Status pembangunan Anugerah ARPA Kebangsaan 2026
 
-Dikemas kini: 28 Oktober 2026. Senarai ini membezakan kod yang tersedia daripada operasi pada persekitaran sebenar; ia bukan laporan deployment atau kapasiti.
+Dikemas kini: 8 Disember 2026. Senarai ini membezakan kod yang tersedia, perkara yang sudah dibuat pada produksi dan perkara yang masih perlu disahkan sebelum majlis.
 
 ## Kod tersedia
 
-- [x] Identiti White & Denim pada halaman awam, pentadbiran, kad dan tayangan dewan.
-- [x] Supabase Auth, allowlist admin, semakan server, RLS dan satu sesi aktif maksimum.
-- [x] Prapendaftaran per sesi dengan KP teks 12 digit, nama sama bagi KP berbeza dan e-mel pilihan.
-- [x] Import CSV 1–1,000 peserta, pratonton bertopeng, validasi dan transaksi seluruh kelompok.
-- [x] Pengesahan kendiri/admin untuk peserta dipradaftar; cubaan berulang menggunakan token/nombor/masa asal.
-- [x] Rekod lama, token, No. Peserta dan sejarah pemenang dikekalkan tanpa mereka KP atau persetujuan.
-- [x] Kad Kehadiran tanpa KP/e-mel, QR token `/kad/`, laluan `/pasport/` serasi, PNG/PDF serta PDF QR boleh klik.
-- [x] Kiraan hadir berasingan daripada dipradaftar, laporan CSV tanpa KP dan paginasi rekod admin.
-- [x] Butang VIP mencetuskan nombor/nama bergilir selama 2 saat, memaparkan pilihan server yang sudah disimpan, snapshot calon, cubaan semula ID sama dan sejarah pemenang.
-- [x] Paparan utama cabutan: Slot 1 sebanyak 78 nombor, Slot 2 sebanyak 77 nombor, 10 hadiah utama, sela masa dan barisan keputusan baharu; tanpa nama atau kuota pencabut.
-- [x] Pengecualian No. Peserta 1–5 serta pemenang terdahulu.
-- [x] Edit maklumat sesi secara sengaja; sesi baharu menggunakan Kelab JPA dan tema lalai White & Denim.
-- [x] Agenda pilihan masa, pengumpulan blok masa, edit/padam admin dan penunjuk jadual automatik.
-- [x] Ujian unit/PGlite, skrip integrasi pilihan dan panduan operasi/migrasi tersedia.
+- [x] Identiti rasmi ARPA (navy, emas, latar batik, Jata Negara) pada halaman awam, pentadbiran, tiket dan tayangan dewan. Kod pakaian: Batik.
+- [x] Supabase Auth dengan allowlist `admin_users`, semakan admin di server pada setiap halaman `/admin`, RLS eksplisit dan maksimum satu sesi aktif.
+- [x] Sesi log masuk admin dalam cookie HttpOnly, log keluar di server dan gateway data `/api/data` dengan allowlist jadual/RPC.
+- [x] Had kadar permintaan dikongsi dalam database (meliputi semua instans Vercel).
+- [x] Prapendaftaran individu dan import Excel 1–1,000 peserta: nama dan KP wajib; jawatan, bahagian/unit, telefon bimbit dan e-mel pilihan.
+- [x] Pengesahan kehadiran sendiri (QR dewan → `/daftar`) dan di kaunter (`/admin/imbas`); cubaan berulang memulangkan tiket asal.
+- [x] Tiket digital `/kad/[token]` tanpa KP/e-mel, dengan QR, No. Peserta dan **nombor meja rawak**; eksport PNG/PDF.
+- [x] Agihan meja: jumlah meja dan peserta semeja ditetapkan per sesi; kehadiran baharu ditolak apabila semua meja penuh.
+- [x] Cabutan bertuah: admin tetapkan jumlah pemenang (1–10,000), seorang pemenang setiap klik, paparan projektor, sejarah pemenang dan pemulihan selepas refresh.
+- [x] Satu pilihan **Cabutan bertuah** untuk mengecualikan peserta tertentu; pemenang terdahulu tidak dipilih semula.
+- [x] Atur cara, tayangan dewan, laporan Excel tanpa KP dan jejak audit pentadbir.
+- [x] 278 ujian unit/database lulus, lint tanpa ralat dan semakan TypeScript bersih (8 Disember 2026).
 
-## Sebelum rollout sebenar
+## Sudah dibuat pada produksi (8 Disember 2026)
 
-- [ ] Ambil sandaran yang boleh dipulihkan dan rekod snapshot jumlah/token/nombor/pemenang lama.
-- [ ] Jalankan semua migrasi belum digunakan mengikut turutan pada staging; uji ulang migrasi baharu dan semakan SQL.
-- [ ] Semak RLS/allowlist, RPC awam tanpa KP/e-mel, pengguna biasa dan akses halaman admin.
-- [ ] Pradaftar data sah untuk sesi sasaran; tentukan pengendalian rekod kehadiran lama tanpa KP bersama pemilik data.
-- [ ] Jalankan semakan beberapa sambungan terhadap check-in serentak, tutup-versus-check-in dan cabutan serentak/cubaan semula.
-- [ ] Uji kamera, PNG/PDF/perkongsian serta paparan mudah alih dan fullscreen pada peranti sasaran.
-- [ ] Ukur tahap 100/200/300/400 pada staging mengikut panduan beban; kapasiti belum diukur.
-- [ ] Konfigurasi dan uji kawalan kadar permintaan yang meliputi semua instans deployment.
-- [ ] Bina/semak kontena dan konfigurasi awam pada hos sasaran; laksanakan aplikasi dan SQL sebagai keluaran sepadan.
-- [ ] Semak pemulihan, log/telemetri tanpa KP dan prosedur pembetulan identiti selepas hadir.
+- [x] Kod keselamatan dikomit dan di-push ke `main` (komit `5b3abc7`) serta dideploy ke Vercel (`anugeraharpakebangsaan2026.vercel.app`).
+- [x] Disahkan Vercel produksi menggunakan projek Supabase ARPA yang sama dengan `.env.local`.
+- [x] Sandaran data (JSON semua jadual, fungsi dan polisi) sebelum migrasi: `D:\Development\arpa-backups\20261208-094959\`.
+- [x] Migrasi yang tertinggal diterapkan: `20261203081200_unified_lucky_draw_exclusion.sql` dan `20261204021421_shared_rate_limits.sql`. Migrasi Disember lain sudah sedia ada.
+- [x] `APP_SECURITY_SECRET` ditetapkan di Vercel (Production dan Preview) dan digestnya didaftarkan dalam `security_private.server_keys`.
+- [x] Kunci akhir `supabase/enable-rate-limit-gateway.sql` diaktifkan. Panggilan REST terus dengan kunci awam kini ditolak (401). Batal jika perlu: `ALTER ROLE authenticator RESET pgrst.db_pre_request; NOTIFY pgrst,'reload config';`
+
+## Sebelum majlis
+
+- [ ] Cipta sesi majlis sebenar: tajuk, tarikh, masa, lokasi, kod sesi, jumlah meja dan peserta semeja.
+- [ ] Pradaftar senarai jemputan sebenar dan semak jumlahnya.
+- [ ] Tetapkan jumlah pemenang cabutan dan tandakan pengecualian (contohnya VIP/urus setia) sebelum majlis.
+- [ ] Uji kamera pengimbas, PNG/PDF, paparan telefon dan skrin penuh projektor pada peranti sebenar di dewan.
+- [ ] Uji Wi-Fi/liputan data dewan dengan beberapa telefon serentak.
+- [ ] Ukur kapasiti 100/200/300/400 pengguna mengikut [panduan ujian beban](docs/load-testing-100-400.md). Kapasiti belum diukur.
+- [ ] Pastikan `supabase db dump` berfungsi (atau gunakan sandaran Supabase dashboard) dan ambil sandaran sejurus sebelum majlis.
+- [ ] Tetapkan prosedur pembetulan identiti selepas hadir dan siapa yang memegang akaun admin pada hari majlis.
 
 ## Di luar skop keluaran ini
 
@@ -38,4 +43,4 @@ Dikemas kini: 28 Oktober 2026. Senarai ini membezakan kod yang tersedia daripada
 - [ ] OTP atau pengesahan lokasi fizikal.
 - [ ] Penghantaran e-mel dan peranan akaun berasingan bagi pendaftar/urus setia.
 
-Rujuk [panduan operasi](docs/operasi-kelab-jpa.md) dan [panduan database](docs/database-upgrade.md). Keputusan semakan tempatan hendaklah dilaporkan bersama perintah/hasil sebenar; jangan menandakan setup produksi selesai melalui kelulusan kod sahaja.
+Rujuk [panduan operasi majlis](docs/operasi-majlis-arpa.md) dan [panduan database](docs/database-upgrade.md).

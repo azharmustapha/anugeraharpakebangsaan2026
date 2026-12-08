@@ -1,4 +1,4 @@
-# Langkah ujian beban pada Windows — Kelab JPA
+# Langkah ujian beban pada Windows — Anugerah ARPA Kebangsaan 2026
 
 Panduan semasa: 27 Oktober 2026. Contoh ini ialah baseline HTTP yang **belum menjadi bukti kapasiti staging**. Ia menyediakan prapendaftaran melalui admin sekali, kemudian membuat pengesahan awam, retry, bacaan kad dan polling. Gunakan [pelan lengkap 100–400](load-testing-100-400.md) untuk campuran trafik, ketahanan, cabutan dan ambang penerimaan penuh.
 
@@ -16,7 +16,7 @@ npm start
 
 Localhost sesuai untuk latihan sahaja. Run kapasiti menggunakan URL staging dengan mesin penjana berasingan. Pasang k6 melalui kaedah rasmi yang sesuai dengan mesin anda dan semak `k6 version`; alat ini tidak ditambah sebagai dependency aplikasi.
 
-Log masuk sebagai admin ujian dan cipta sesi aktif khusus, contohnya `UJIAN-KJPA-001`. Catat UUID sesi melalui alat pentadbiran dipercayai. Setiap run rasmi menggunakan sesi baharu supaya bilangan peserta mudah direkonsiliasi. Jangan terus menggunakan demo `KJPA-DEMO` sebagai majlis sebenar.
+Log masuk sebagai admin ujian dan cipta sesi aktif khusus, contohnya `UJIAN-ARPA-001`. Catat UUID sesi melalui alat pentadbiran dipercayai. Setiap run rasmi menggunakan sesi baharu supaya bilangan peserta mudah direkonsiliasi. Jangan gunakan sesi ujian ini sebagai majlis sebenar.
 
 Sediakan satu token akses Supabase Auth admin ujian sementara daripada sesi yang disahkan. Jangan gunakan service-role key, menyalin refresh token atau mengomit token ke fail. JWT admin hanya digunakan oleh `setup()` untuk prapendaftaran; operasi peserta menggunakan kunci awam. Login/mendapatkan JWT bukan ukuran beban dalam contoh ini.
 
@@ -152,7 +152,7 @@ $env:APP_URL = 'https://staging.example.invalid'
 $env:SUPABASE_URL = 'https://your-test-project.supabase.co'
 $env:SUPABASE_PUBLIC_KEY = 'test-publishable-or-anon-key'
 $env:EVENT_ID = '00000000-0000-4000-8000-000000000010'
-$env:SESSION_CODE = 'UJIAN-KJPA-001'
+$env:SESSION_CODE = 'UJIAN-ARPA-001'
 $env:USERS = '5'
 # Baca JWT ujian tanpa menulis nilainya ke sejarah perintah.
 $taskAdminJwt = Read-Host 'JWT akses admin ujian sementara' -AsSecureString

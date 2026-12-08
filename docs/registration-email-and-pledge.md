@@ -20,4 +20,4 @@ Ayat akur janji sejarah yang pernah digunakan ialah:
 
 > Saya bersetuju untuk bersama-sama mendukung dan menjayakan agenda Reformasi Perkhidmatan Awam demi meningkatkan kualiti penyampaian perkhidmatan kepada rakyat.
 
-Ayat ini direkodkan sebagai sejarah sahaja; jangan memaparkannya sebagai langkah wajib pengesahan White & Denim. Rujuk [operasi semasa](operasi-kelab-jpa.md) dan [turutan migrasi](database-upgrade.md).
+Ayat ini direkodkan sebagai sejarah sahaja; jangan memaparkannya sebagai langkah wajib pengesahan semasa. Rujuk [operasi semasa](operasi-majlis-arpa.md) dan [turutan migrasi](database-upgrade.md).
