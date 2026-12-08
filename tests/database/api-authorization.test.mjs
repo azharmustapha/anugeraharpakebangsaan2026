@@ -23,7 +23,7 @@ test('every exposed private RPC rejects anonymous and ordinary users in the data
     const privateFunctions = rows.filter(row => row.authenticated && !publicFunctions.has(row.proname) && row.proname !== 'is_admin');
     t.diagnostic(`Admin RPCs: ${privateFunctions.map(row => `${row.proname}(${row.signature})`).join('; ')}`);
     t.diagnostic(`Public RPCs: ${rows.filter(row => row.anonymous).map(row => `${row.proname}(${row.signature})`).join('; ')}`);
-    assert.ok(privateFunctions.length >= 15, 'Expected admin RPC inventory');
+    assert.ok(privateFunctions.length >= 14, 'Expected admin RPC inventory');
     for (const row of rows.filter(row => row.anonymous)) {
       assert.ok(publicFunctions.has(row.proname) || row.proname==='security_gate', `Unexpected anonymous RPC: ${row.proname}(${row.signature})`);
     }

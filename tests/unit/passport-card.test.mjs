@@ -6,7 +6,7 @@ import * as React from 'react';
 import * as jsxRuntime from 'react/jsx-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { QRCodeSVG } from 'qrcode.react';
-import { passportNumber } from '../../lib/attendance.ts';
+import { passportNumber, tableLabel } from '../../lib/attendance.ts';
 import { formatDate, formatTime } from '../../lib/date.ts';
 
 async function renderCard(no_meja) {
@@ -22,7 +22,7 @@ async function renderCard(no_meja) {
     'qrcode.react': { QRCodeSVG },
     'lucide-react': { CheckCircle2: () => null, Award: () => null, Disc3: () => null },
     '@/components/concert-artwork': { MusicWave: () => null },
-    '@/lib/attendance': { passportNumber }, '@/lib/date': { formatDate, formatTime },
+    '@/lib/attendance': { passportNumber, tableLabel }, '@/lib/date': { formatDate, formatTime },
   };
   new Function('exports', 'require', 'window', compiled)(exports, name => {
     assert.ok(name in imports, `Known dependency: ${name}`);
@@ -43,9 +43,15 @@ test('attendance card links its QR to the same-origin canonical token URL', asyn
   assert.match(html, /No\. Peserta/);
 });
 
-test('ticket displays its assigned table and a useful fallback for legacy tickets', async () => {
-  assert.match(await renderCard(12), /<strong>Meja 12<\/strong>/);
-  assert.match(await renderCard(null), /Rujuk urus setia/);
+test('ticket shows the secretariat table only when one is assigned', async () => {
+  assert.match(await renderCard('12'), /<strong>Meja 12<\/strong>/);
+  assert.match(await renderCard('VIP 1'), /<strong>Meja VIP 1<\/strong>/);
+  assert.match(await renderCard('Meja A3'), /<strong>Meja A3<\/strong>/);
+  for (const empty of [null, undefined, '', '  ']) {
+    const html = await renderCard(empty);
+    assert.ok(!html.includes('Meja'), `no table block for ${JSON.stringify(empty)}`);
+    assert.ok(!html.includes('Rujuk urus setia'));
+  }
 });
 
 test('attendance card does not expose private identity fields or retired folder content', async () => {

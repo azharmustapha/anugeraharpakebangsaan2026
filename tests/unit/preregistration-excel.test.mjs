@@ -6,7 +6,7 @@ import * as registration from '../../lib/preregistration.ts';
 
 const headers = ['Nama Pegawai', 'No. KP', 'Bahagian / Unit', 'E-mel (pilihan)'];
 const participant = [' Ali, Ahmad ', '001231-14-0001', 'Unit A\nHQ', 'ALI@EXAMPLE.COM'];
-const expected = [{ nama_pegawai: 'ALI, AHMAD', no_kp: '001231140001', bahagian_unit: 'Unit A\nHQ', emel: 'ali@example.com', jawatan: null, no_telefon_bimbit: null }];
+const expected = [{ nama_pegawai: 'ALI, AHMAD', no_kp: '001231140001', bahagian_unit: 'Unit A\nHQ', emel: 'ali@example.com', jawatan: null, no_telefon_bimbit: null, no_meja: null }];
 
 function workbook(rows, bookType = 'xlsx', customize) {
   const sheet = XLSX.utils.aoa_to_sheet(rows);
@@ -40,7 +40,7 @@ test('legacy Excel decodes Windows codepage characters without corrupting partic
   // BIFF5 fixture: the euro sign is encoded as byte 0x80 in Windows-1252.
   const file = await readFile(new URL('../fixtures/preregistration-legacy.xls', import.meta.url));
   const rows = await registration.parsePreregistrationExcel(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), 'peserta.xls');
-  assert.deepEqual(rows, [{ nama_pegawai: 'ALI €', no_kp: '001231140001', bahagian_unit: 'Unit A', emel: null, jawatan: null, no_telefon_bimbit: null }]);
+  assert.deepEqual(rows, [{ nama_pegawai: 'ALI €', no_kp: '001231140001', bahagian_unit: 'Unit A', emel: null, jawatan: null, no_telefon_bimbit: null, no_meja: null }]);
 });
 
 test('Excel preserves explicit numeric KP formatting but never guesses missing digits', async () => {
@@ -89,7 +89,7 @@ test('Excel imports saved formula results in row 4 while preserving IC and mobil
     sheet.E4 = { t: 's', v: '0123456789', f: 'TEXT(123456789,"0000000000")' };
   });
   assert.deepEqual(await registration.parsePreregistrationExcel(data, 'peserta.xlsx'), [
-    { nama_pegawai: 'ALI', jawatan: 'Pegawai', bahagian_unit: 'Unit A', no_kp: '001231140001', no_telefon_bimbit: '0123456789', emel: null },
+    { nama_pegawai: 'ALI', jawatan: 'Pegawai', bahagian_unit: 'Unit A', no_kp: '001231140001', no_telefon_bimbit: '0123456789', emel: null, no_meja: null },
   ]);
 });
 
@@ -147,7 +147,7 @@ test('Excel imports the full name, job title, IC and mobile headers with whitesp
     ['NAMA   PENUH', 'JAWATAN', 'NO. KAD\nPENGENALAN', 'NO. TELEFON   BIMBIT'],
     [' Ali ', ' Pegawai Tadbir ', '001231-14-0001', '012-345 6789'],
   ]), 'peserta.xlsx');
-  assert.deepEqual(rows, [{ nama_pegawai: 'ALI', jawatan: 'Pegawai Tadbir', no_kp: '001231140001', no_telefon_bimbit: '012-345 6789', bahagian_unit: null, emel: null }]);
+  assert.deepEqual(rows, [{ nama_pegawai: 'ALI', jawatan: 'Pegawai Tadbir', no_kp: '001231140001', no_telefon_bimbit: '012-345 6789', bahagian_unit: null, emel: null, no_meja: null }]);
 });
 
 test('Excel imports BAHAGIAN separately from job title with the five-column header', async () => {
@@ -155,7 +155,7 @@ test('Excel imports BAHAGIAN separately from job title with the five-column head
     ['NAMA   PENUH', 'JAWATAN', ' BAHAGIAN ', 'NO. KAD\nPENGENALAN', 'NO. TELEFON   BIMBIT'],
     [' Ali ', ' Pegawai Tadbir ', ' Bahagian Khidmat Pengurusan ', '001231-14-0001', '012-345 6789'],
   ]), 'peserta.xlsx');
-  assert.deepEqual(rows, [{ nama_pegawai: 'ALI', jawatan: 'Pegawai Tadbir', bahagian_unit: 'Bahagian Khidmat Pengurusan', no_kp: '001231140001', no_telefon_bimbit: '012-345 6789', emel: null }]);
+  assert.deepEqual(rows, [{ nama_pegawai: 'ALI', jawatan: 'Pegawai Tadbir', bahagian_unit: 'Bahagian Khidmat Pengurusan', no_kp: '001231140001', no_telefon_bimbit: '012-345 6789', emel: null, no_meja: null }]);
 });
 
 test('Excel identifies IC by header after adding the division column', async () => {
@@ -170,7 +170,7 @@ test('Excel accepts null optional values in the five-column format', async () =>
   assert.deepEqual(await registration.parsePreregistrationExcel(workbook([
     ['NAMA PENUH', 'JAWATAN', 'BAHAGIAN', 'NO. KAD PENGENALAN', 'NO. TELEFON BIMBIT'],
     ['Ali', '', ' ', '001231140001', ''],
-  ]), 'peserta.xlsx'), [{ nama_pegawai: 'ALI', no_kp: '001231140001', bahagian_unit: null, jawatan: null, no_telefon_bimbit: null, emel: null }]);
+  ]), 'peserta.xlsx'), [{ nama_pegawai: 'ALI', no_kp: '001231140001', bahagian_unit: null, jawatan: null, no_telefon_bimbit: null, emel: null, no_meja: null }]);
 });
 
 test('Excel rejects malformed mobile numbers when provided', async () => {
@@ -192,7 +192,7 @@ test('Excel finds the participant sheet after unrelated worksheets containing er
     ['NAMA PENUH', 'NO. KAD PENGENALAN'], ['Ali', '001231-14-0001'],
   ]), 'MASTER LIST ');
   const rows = await registration.parsePreregistrationExcel(XLSX.write(book, { type: 'array', bookType: 'xlsx' }), 'peserta.xlsx');
-  assert.deepEqual(rows, [{ nama_pegawai: 'ALI', no_kp: '001231140001', bahagian_unit: null, jawatan: null, no_telefon_bimbit: null, emel: null }]);
+  assert.deepEqual(rows, [{ nama_pegawai: 'ALI', no_kp: '001231140001', bahagian_unit: null, jawatan: null, no_telefon_bimbit: null, emel: null, no_meja: null }]);
 });
 
 test('Excel preserves zero padding in explicit numeric IC formats with hyphens', async () => {
@@ -202,13 +202,46 @@ test('Excel preserves zero padding in explicit numeric IC formats with hyphens',
   }
 });
 
-test('downloadable Excel template round trips and stores IC and mobile numbers as text', async () => {
+test('downloadable Excel template round trips and stores IC, mobile and table numbers as text', async () => {
   const buffer = await registration.createPreregistrationExcelTemplate();
   const book = XLSX.read(buffer, { type: 'array' });
   const sheet = book.Sheets[book.SheetNames[0]];
-  assert.deepEqual(XLSX.utils.sheet_to_json(sheet, { header: 1 })[0], ['NAMA PENUH', 'JAWATAN', 'BAHAGIAN', 'NO. KAD PENGENALAN', 'NO. TELEFON BIMBIT']);
+  assert.deepEqual(XLSX.utils.sheet_to_json(sheet, { header: 1 })[0], ['NAMA PENUH', 'JAWATAN', 'KEMENTERIAN/AGENSI', 'NO. KAD PENGENALAN', 'NO. TELEFON BIMBIT', 'NO. MEJA']);
   assert.equal(sheet.D2.t, 's');
   assert.equal(sheet.E2.t, 's');
+  assert.equal(sheet.F2.t, 's');
   const rows = await registration.parsePreregistrationExcel(buffer, 'Templat_Prapendaftaran.xlsx');
-  assert.deepEqual(rows, [{ nama_pegawai: 'PESERTA CONTOH', jawatan: 'PEGAWAI CONTOH', no_kp: '001231140001', no_telefon_bimbit: '0123456789', bahagian_unit: 'BAHAGIAN CONTOH', emel: null }]);
+  assert.deepEqual(rows, [{ nama_pegawai: 'PESERTA CONTOH', jawatan: 'PEGAWAI CONTOH', no_kp: '001231140001', no_telefon_bimbit: '0123456789', bahagian_unit: 'KEMENTERIAN CONTOH', emel: null, no_meja: '1' }]);
+});
+
+test('Excel imports KEMENTERIAN/AGENSI and the secretariat NO. MEJA column', async () => {
+  const rows = await registration.parsePreregistrationExcel(workbook([
+    ['NAMA PENUH', 'JAWATAN', 'KEMENTERIAN/AGENSI', 'NO. KAD PENGENALAN', 'NO. TELEFON BIMBIT', 'NO. MEJA', 'E-MEL'],
+    ['Ali', 'Pegawai', ' Kementerian Contoh ', '001231140001', '0123456789', ' VIP  1 ', 'ali@example.com'],
+    ['Abu', '', 'Agensi B', '001231140002', '', 12, ''],
+    ['Ain', '', '', '001231140003', '', '', ''],
+  ]), 'peserta.xlsx');
+  assert.deepEqual(rows.map(row => [row.bahagian_unit, row.no_meja]), [['Kementerian Contoh', 'VIP 1'], ['Agensi B', '12'], [null, null]]);
+  assert.equal(rows[0].emel, 'ali@example.com');
+});
+
+test('Excel without NO. MEJA still imports, and old BAHAGIAN headers map to Kementerian/Agensi', async () => {
+  for (const division of ['BAHAGIAN', 'Bahagian / Unit', 'UNIT', 'Kementerian', 'AGENSI', 'kementerian_agensi']) {
+    const rows = await registration.parsePreregistrationExcel(workbook([
+      ['NAMA PENUH', division, 'NO. KAD PENGENALAN'],
+      ['Ali', 'Agensi A', '001231140001'],
+    ]), 'peserta.xlsx');
+    assert.deepEqual(rows.map(row => [row.bahagian_unit, row.no_meja]), [['Agensi A', null]], division);
+  }
+  for (const table of ['No Meja', 'MEJA', 'Nombor Meja']) {
+    const rows = await registration.parsePreregistrationExcel(workbook([['NAMA PENUH', 'NO. KAD PENGENALAN', table], ['Ali', '001231140001', 'A3']]), 'peserta.xlsx');
+    assert.equal(rows[0].no_meja, 'A3', table);
+  }
+});
+
+test('Excel rejects a table label longer than 20 characters with its row number', async () => {
+  await assert.rejects(registration.parsePreregistrationExcel(workbook([
+    ['NAMA PENUH', 'NO. KAD PENGENALAN', 'NO. MEJA'],
+    ['Ali', '001231140001', 'X'.repeat(21)],
+  ]), 'peserta.xlsx'), /Baris 2: No\. meja maksimum 20 aksara/);
 });

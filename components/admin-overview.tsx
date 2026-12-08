@@ -23,10 +23,10 @@ export function AdminOverview({ registrations, attendance, ready }: { registrati
     </section>
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6" aria-labelledby="division-chart-title">
-        <h2 id="division-chart-title" className="text-lg font-semibold">Kehadiran mengikut bahagian</h2>
+        <h2 id="division-chart-title" className="text-lg font-semibold">Kehadiran mengikut kementerian/agensi</h2>
         <p className="mt-1 text-xs leading-relaxed text-slate-500">Perbandingan jemputan dan pegawai hadir bagi sesi dipilih.</p>
         <div className="mt-5 flex gap-5 text-xs text-slate-600"><span className="flex items-center gap-2"><i aria-hidden="true" className="size-2.5 rounded-sm bg-[#ddd3b9]" />Dipradaftar</span><span className="flex items-center gap-2"><i aria-hidden="true" className="size-2.5 rounded-sm bg-[#101e35]" />Hadir</span></div>
-        {!ready ? <p className="py-12 text-center text-sm text-slate-500">Statistik belum tersedia.</p> : !data.divisions.length ? <p className="py-12 text-center text-sm text-slate-500">Daftar peserta untuk melihat pecahan bahagian.</p> : <ul className="mt-5 max-h-96 space-y-5 overflow-y-auto pr-2">
+        {!ready ? <p className="py-12 text-center text-sm text-slate-500">Statistik belum tersedia.</p> : !data.divisions.length ? <p className="py-12 text-center text-sm text-slate-500">Daftar peserta untuk melihat pecahan kementerian/agensi.</p> : <ul className="mt-5 max-h-96 space-y-5 overflow-y-auto pr-2">
           {data.divisions.map(row => <li key={row.name}>
             <div className="mb-2 flex items-start justify-between gap-4 text-xs"><span className="break-words font-medium">{row.name}</span><span className="shrink-0 tabular-nums text-slate-500">{row.attended} hadir / {row.registered} dipradaftar</span></div>
             <div aria-hidden="true" className="space-y-1"><div className="h-2 rounded-r bg-[#ddd3b9]" style={{ width: `${row.registered / maxDivision * 100}%` }} /><div className="h-2 rounded-r bg-[#101e35]" style={{ width: `${row.attended / maxDivision * 100}%` }} /></div>
@@ -38,7 +38,7 @@ export function AdminOverview({ registrations, attendance, ready }: { registrati
         <p className="mt-1 text-xs text-slate-500">Pengesahan peserta yang telah dipradaftar.</p>
         <div className="my-7 flex justify-center"><div aria-hidden="true" className="flex size-40 items-center justify-center rounded-full" style={{ background: `conic-gradient(#101e35 0 ${ready ? data.rate || 0 : 0}%, #e2e8f0 0 100%)` }}><div className="flex size-28 flex-col items-center justify-center rounded-full bg-white"><strong className="text-3xl font-semibold tabular-nums">{ready && data.rate !== null ? `${data.rate}%` : '—'}</strong><span className="mt-1 text-xs text-slate-500">telah hadir</span></div></div></div>
         <dl className="space-y-3 text-sm"><div className="flex justify-between gap-3"><dt className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full bg-[#101e35]" />Telah hadir</dt><dd className="font-semibold tabular-nums">{ready ? data.checkedIn : '—'}</dd></div><div className="flex justify-between gap-3"><dt className="flex items-center gap-2"><span aria-hidden="true" className="size-2 rounded-full bg-slate-200" />Belum hadir</dt><dd className="font-semibold tabular-nums">{ready ? data.pending : '—'}</dd></div></dl>
-        {ready && data.legacy > 0 && <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-500">{data.legacy} rekod kehadiran lama tanpa prapendaftaran disertakan dalam jumlah hadir dan carta bahagian, serta dikecualikan daripada kadar jemputan.</p>}
+        {ready && data.legacy > 0 && <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-500">{data.legacy} rekod kehadiran lama tanpa prapendaftaran disertakan dalam jumlah hadir dan carta kementerian/agensi, serta dikecualikan daripada kadar jemputan.</p>}
         {ready && !data.registered && <p className="mt-5 text-xs leading-relaxed text-slate-500">Kadar kehadiran tersedia selepas peserta dipradaftar.</p>}
       </section>
     </div>

@@ -6,7 +6,25 @@ Panduan semasa: 31 Oktober 2026. Nama fail dikekalkan supaya pautan lama terus b
 
 ## Pilih laluan pemasangan
 
-### Tiket dengan meja rawak
+### Susunan meja manual daripada Excel (migrasi 23)
+
+> **Status hosted (8 Disember 2026):** `20261208100000_manual_table_seating.sql` **belum diterapkan** pada database produksi.
+
+Jalankan `supabase/migrations/20261208100000_manual_table_seating.sql` selepas migrasi 22, kemudian deploy aplikasi sepadan. Pemasangan kosong menggunakan `supabase/schema.sql`. Migrasi ini idempoten dan selamat dijalankan semula.
+
+- Menambah `pendaftaran_peserta.no_meja` (teks 1–20 aksara, NULL = tiada meja), diisi melalui lajur `NO. MEJA` Excel atau borang peserta.
+- Menukar `kehadiran_peserta.no_meja` daripada integer kepada teks; nombor meja rawak sedia ada dikekalkan (contohnya `3` menjadi `'3'`). Tiket lama terus memaparkan meja yang sama.
+- Membuang trigger agihan rawak `attendance_assign_table`, fungsi `assign_attendance_table`/`available_event_table` serta RPC `set_event_seating`, `create_event_with_seating` dan `update_event_with_seating`. Aplikasi kembali menggunakan `create_event` dan `update_event_details`. Lajur `perhimpunan.jumlah_meja`/`peserta_semeja` dikekalkan untuk sejarah tetapi tidak lagi digunakan.
+- `preregister_participants` menerima `no_meja` (rentetan atau null) bagi setiap peserta.
+- `update_preregistered_participant` mendapat parameter kelapan `table_number` (NULL mengekalkan meja, `''` membuang meja). Jika peserta sudah hadir, `kehadiran_peserta.no_meja` dikemas kini dalam transaksi yang sama.
+- `record_participant_check_in` menyalin meja prapendaftaran ke rekod kehadiran. Ralat `P0003` (meja penuh) tidak lagi wujud.
+- `get_passport` mengekalkan bentuk objek yang sama; `no_meja` kini teks atau null.
+
+Turutan rollout: sandaran, jalankan migrasi, deploy aplikasi. Antara migrasi dan deploy, aplikasi lama masih boleh mengesahkan kehadiran dan mengimport peserta (tanpa meja), tetapi **Daftar sesi** dan **Edit sesi** pada aplikasi lama gagal kerana RPC meja rawak telah dibuang; elakkan mengubah sesi dalam tempoh itu. Allowlist gateway `/api/data` (`lib/supabase/data-policy.ts`) telah dikemas kini.
+
+Ujian: `node --test tests/database/seating.test.mjs tests/unit/preregistration-excel.test.mjs tests/unit/passport-card.test.mjs`. `npm run test:concurrency` (dengan `TEST_DATABASE_URL` dan `ALLOW_DATABASE_TESTS=true`) kini menyemak edit meja serentak dengan pengesahan dan ketiadaan had kapasiti.
+
+### Tiket dengan meja rawak (sejarah, digantikan oleh migrasi 23)
 
 Jalankan `supabase/migrations/20261203090000_ticket_seating.sql` selepas migrasi terdahulu dan sebelum deploy aplikasi baharu. Pemasangan kosong menggunakan `supabase/schema.sql`. Migrasi hosted belum dijalankan melalui perubahan repositori ini.
 
@@ -54,6 +72,7 @@ Database baharu menggunakan `supabase/schema.sql`, yang mengandungi kontrak akhi
 20. `20261203090000_ticket_seating.sql`
 21. `20261204020149_explicit_table_rls.sql`
 22. `20261204021421_shared_rate_limits.sql`
+23. `20261208100000_manual_table_seating.sql` (belum diterapkan pada hosted)
 
 Selepas migrasi 22, daftar digest `APP_SECURITY_SECRET` (`node scripts/provision-app-security.mjs`), tetapkan pemboleh ubah itu pada semua instans deployment, deploy aplikasi, kemudian barulah jalankan `supabase/enable-rate-limit-gateway.sql`.
 
@@ -81,12 +100,12 @@ Jika beberapa sesi aktif pada skema lama, migrasi keselamatan mengekalkan satu s
 
 | Data/operasi | Kontrak semasa |
 | --- | --- |
-| `pendaftaran_peserta` | Nama, KP teks 12 digit, unit, e-mel pilihan, sesi, masa/identiti pendaftar; unik `(perhimpunan_id,no_kp)` |
-| `kehadiran_peserta` | Rekod hadir, `pendaftaran_id` unik bagi rekod baharu, `kaedah_pengesahan`, `disahkan_oleh`, masa/token/No. Peserta |
+| `pendaftaran_peserta` | Nama, KP teks 12 digit, kementerian/agensi (`bahagian_unit`), jawatan, telefon, e-mel dan `no_meja` teks pilihan, sesi, masa/identiti pendaftar; unik `(perhimpunan_id,no_kp)` |
+| `kehadiran_peserta` | Rekod hadir, `pendaftaran_id` unik bagi rekod baharu, `kaedah_pengesahan`, `disahkan_oleh`, masa/token/No. Peserta, `no_meja` teks disalin daripada prapendaftaran |
 | `cabutan_permohonan` | Snapshot keputusan/calon per ID cabutan; tiada akses jadual bagi role API |
 | `perhimpunan.penganjur` | Sesi lama tanpa metadata ditandakan `BRSA (sejarah)`; sesi baharu `Urus Setia Anugerah ARPA` |
 | `preregister_participants(event_id,participants)` | Admin, JSON array 1–1000 objek; sahkan seluruh kelompok, pulangkan jumlah import; gagal seluruh transaksi jika tidak sah/pendua |
-| `update_preregistered_participant(registration_id,officer_name,identity_number,division,email_address)` | Admin; KP tidak boleh berubah selepas hadir |
+| `update_preregistered_participant(registration_id,officer_name,identity_number,division,email_address,job_title,mobile_number,table_number)` | Admin; KP tidak boleh berubah selepas hadir; `table_number` NULL kekal, `''` buang, dan meja disegerakkan ke rekod kehadiran |
 | `check_in_participant(session_code,identity_number)` | Awam/admin; padan KP dipradaftar dan sesi aktif, pulangkan token sahaja |
 | `admin_check_in_participant(event_id,identity_number)` | Admin; kontrak hadir sama, merekod identiti admin |
 | `get_passport(passport_token)` | Awam melalui token; objek kad tanpa KP/e-mel atau null |

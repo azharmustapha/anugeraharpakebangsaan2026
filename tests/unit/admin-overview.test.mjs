@@ -14,7 +14,7 @@ const attendance = [
 
 test('overview accepts preregistrations with a null division', () => {
   const result = overview.buildAdminOverview([{ ...registrations[0], bahagian_unit: null }], []);
-  assert.deepEqual(result.divisions, [{ name: 'Tanpa bahagian', registered: 1, attended: 0 }]);
+  assert.deepEqual(result.divisions, [{ name: 'Tanpa kementerian/agensi', registered: 1, attended: 0 }]);
 });
 
 test('overview separates preregistration attendance from legacy records and groups Malaysian hours', () => {
@@ -58,4 +58,11 @@ test('empty and legacy-only sessions have no invented attendance percentage', ()
   assert.equal(result.pending, 0);
   assert.equal(result.legacy, 2);
   assert.equal(result.rate, null);
+});
+
+test('participant list shows the ticket table once attended, otherwise the preregistered table', () => {
+  const rows = overview.buildParticipantList([
+    { ...registrations[0], no_meja: 'A1' }, { ...registrations[1], no_meja: 'B2' }, { ...registrations[2], no_meja: null },
+  ], [{ ...attendance[0], no_meja: 'C3' }, { ...attendance[1], no_meja: '7' }]);
+  assert.deepEqual(Object.fromEntries(rows.map(row => [row.nama_pegawai, row.no_meja])), { ABU: 'B2', AIN: null, ALI: 'C3', LEGACY: '7' });
 });

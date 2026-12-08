@@ -11,6 +11,13 @@ export function isPassportToken(value: string): boolean {
   return /^PAS-(?:[A-F0-9]{8}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i.test(value);
 }
 
+/** Ticket label for a secretariat table value, or null when no table is assigned. */
+export function tableLabel(value: string | null | undefined): string | null {
+  const table = typeof value === 'string' ? value.trim() : '';
+  if (!table) return null;
+  return /^meja\b/i.test(table) ? table : `Meja ${table}`;
+}
+
 export function passportNumber(value: number | undefined): string {
   return typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? String(value) : '—';
 }

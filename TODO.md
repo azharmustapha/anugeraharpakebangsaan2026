@@ -8,14 +8,14 @@ Dikemas kini: 8 Disember 2026. Senarai ini membezakan kod yang tersedia, perkara
 - [x] Supabase Auth dengan allowlist `admin_users`, semakan admin di server pada setiap halaman `/admin`, RLS eksplisit dan maksimum satu sesi aktif.
 - [x] Sesi log masuk admin dalam cookie HttpOnly, log keluar di server dan gateway data `/api/data` dengan allowlist jadual/RPC.
 - [x] Had kadar permintaan dikongsi dalam database (meliputi semua instans Vercel).
-- [x] Prapendaftaran individu dan import Excel 1–1,000 peserta: nama dan KP wajib; jawatan, bahagian/unit, telefon bimbit dan e-mel pilihan.
+- [x] Prapendaftaran individu dan import Excel 1–1,000 peserta: nama dan KP wajib; jawatan, kementerian/agensi, telefon bimbit, e-mel dan no. meja pilihan. Header lama `BAHAGIAN` masih diterima.
 - [x] Pengesahan kehadiran sendiri (QR dewan → `/daftar`) dan di kaunter (`/admin/imbas`); cubaan berulang memulangkan tiket asal.
-- [x] Tiket digital `/kad/[token]` tanpa KP/e-mel, dengan QR, No. Peserta dan **nombor meja rawak**; eksport PNG/PDF.
-- [x] Agihan meja: jumlah meja dan peserta semeja ditetapkan per sesi; kehadiran baharu ditolak apabila semua meja penuh.
+- [x] Tiket digital `/kad/[token]` tanpa KP/e-mel, dengan QR, No. Peserta dan meja (jika ditetapkan); eksport PNG/PDF.
+- [x] Susunan meja manual: urus setia mengisi `NO. MEJA` dalam Excel prapendaftaran; meja disalin ke tiket semasa hadir dan edit admin selepas hadir mengemas kini tiket. Tiada agihan rawak atau had kapasiti; amaran (bukan sekatan) dipaparkan jika meja melebihi had peserta semeja yang ditetapkan urus setia (kod 8 Disember 2026, belum dikomit).
 - [x] Cabutan bertuah: admin tetapkan jumlah pemenang (1–10,000), seorang pemenang setiap klik, paparan projektor, sejarah pemenang dan pemulihan selepas refresh.
 - [x] Satu pilihan **Cabutan bertuah** untuk mengecualikan peserta tertentu; pemenang terdahulu tidak dipilih semula.
 - [x] Atur cara, tayangan dewan, laporan Excel tanpa KP dan jejak audit pentadbir.
-- [x] 278 ujian unit/database lulus, lint tanpa ralat dan semakan TypeScript bersih (8 Disember 2026).
+- [x] 289 ujian unit/database lulus, lint tanpa ralat, semakan TypeScript bersih dan `npm run build` berjaya (8 Disember 2026, termasuk perubahan meja manual).
 
 ## Sudah dibuat pada produksi (8 Disember 2026)
 
@@ -28,8 +28,9 @@ Dikemas kini: 8 Disember 2026. Senarai ini membezakan kod yang tersedia, perkara
 
 ## Sebelum majlis
 
-- [ ] Cipta sesi majlis sebenar: tajuk, tarikh, masa, lokasi, kod sesi, jumlah meja dan peserta semeja.
-- [ ] Pradaftar senarai jemputan sebenar dan semak jumlahnya.
+- [ ] Terapkan migrasi `20261208100000_manual_table_seating.sql` pada database hosted (selepas sandaran), kemudian deploy aplikasi sepadan. **Belum diterapkan.**
+- [ ] Cipta sesi majlis sebenar: tajuk, tarikh, masa, lokasi dan kod sesi.
+- [ ] Sediakan susunan meja dalam Excel (`NO. MEJA`), pradaftar senarai jemputan sebenar dan semak jumlah serta meja dalam pratonton.
 - [ ] Tetapkan jumlah pemenang cabutan dan tandakan pengecualian (contohnya VIP/urus setia) sebelum majlis.
 - [ ] Uji kamera pengimbas, PNG/PDF, paparan telefon dan skrin penuh projektor pada peranti sebenar di dewan.
 - [ ] Uji Wi-Fi/liputan data dewan dengan beberapa telefon serentak.

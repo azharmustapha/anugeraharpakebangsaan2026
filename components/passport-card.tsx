@@ -6,7 +6,7 @@ import { BrandLogo } from '@/components/brand-logo';
 import { MusicWave } from '@/components/concert-artwork';
 import { QRCodeSVG } from 'qrcode.react';
 import { CheckCircle2, Award } from 'lucide-react';
-import { passportNumber } from '@/lib/attendance';
+import { passportNumber, tableLabel } from '@/lib/attendance';
 import { formatDate, formatTime } from '@/lib/date';
 import type { PassportData } from '@/types/database';
 
@@ -16,6 +16,7 @@ export function PassportCard({ data, cardRef }: { data: PassportData; cardRef?: 
   const origin = useSyncExternalStore(subscribeOrigin, () => window.location.origin, () => '');
   const cardPath = `/kad/${encodeURIComponent(data.token_pasport)}`;
   const cardUrl = origin ? `${origin}${cardPath}` : '';
+  const table = tableLabel(data.no_meja);
 
   return (
     <div ref={cardRef} className="attendance-card" aria-label="Tiket kehadiran digital">
@@ -29,7 +30,7 @@ export function PassportCard({ data, cardRef }: { data: PassportData; cardRef?: 
         <p className="attendance-card-unit">{data.bahagian_unit}</p>
         <p className="session-code">{data.perhimpunan.kod_sesi}</p>
         <h2 className="attendance-card-event">{data.perhimpunan.tajuk}</h2>
-        <div className="attendance-card-table"><span>Meja anda</span><strong>{data.no_meja != null ? `Meja ${data.no_meja}` : 'Rujuk urus setia'}</strong><p>{data.no_meja != null ? 'Tempat anda telah ditetapkan.' : 'Penetapan meja belum tersedia.'}</p></div>
+        {table && <div className="attendance-card-table"><span>Meja anda</span><strong>{table}</strong><p>Tempat anda telah ditetapkan oleh urus setia.</p></div>}
         <dl className="attendance-card-meta">
           <div><dt>Tarikh majlis</dt><dd>{formatDate(data.perhimpunan.tarikh)}</dd></div>
           <div><dt>Waktu hadir</dt><dd>{formatTime(data.waktu_hadir)}</dd></div>

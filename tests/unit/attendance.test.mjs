@@ -47,3 +47,11 @@ test('an unavailable browser storage does not block the missing-passport screen'
   const storage = { get length() { throw new Error('Storage unavailable'); } };
   assert.equal(attendance.forgetMissingPassport(storage, 'PAS-11111111', { data: null, error: null }), false);
 });
+
+test('table labels appear only for assigned secretariat tables', () => {
+  assert.equal(attendance.tableLabel('12'), 'Meja 12');
+  assert.equal(attendance.tableLabel(' VIP 1 '), 'Meja VIP 1');
+  assert.equal(attendance.tableLabel('meja A3'), 'meja A3');
+  assert.equal(attendance.tableLabel('Mejar'), 'Meja Mejar');
+  for (const empty of [null, undefined, '', '   ']) assert.equal(attendance.tableLabel(empty), null);
+});

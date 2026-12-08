@@ -33,7 +33,6 @@ export function RegistrationForm({ session, fetching = false, sessionError = '',
       });
       if (checkInError) {
         if (checkInError.code === 'P0001') { setClosed(true); throw new Error('Pengesahan sesi ini telah ditutup. Semak sesi terkini.'); }
-        if (checkInError.code === 'P0003') throw new Error('Semua meja telah penuh. Sila hubungi urus setia di kaunter.');
         if (checkInError.code === 'P0002') throw new Error('Rekod prapendaftaran tidak ditemui. Sila hubungi urus setia di kaunter.');
         if (checkInError.code === '22023') throw new Error('Semak nombor kad pengenalan 12 digit anda.');
         throw new Error('Kehadiran belum dapat disahkan. Cuba lagi; pengesahan berulang tidak menghasilkan rekod baharu.');
@@ -49,7 +48,7 @@ export function RegistrationForm({ session, fetching = false, sessionError = '',
   return <section className="registration-panel" data-appearance={appearance} aria-labelledby={`${id}-title`}>
     <div className="checkin-heading"><p><TicketCheck aria-hidden="true" className="size-4" />Para jemputan yang dihormati <MusicWave /></p><h2 id={`${id}-title`}>Pengesahan<br />kehadiran anda.</h2></div>
     <div className="checkin-content">
-      <p className="mb-6 text-sm leading-relaxed text-slate-600">Masukkan nombor kad pengenalan yang telah dipradaftar. Tiket digital dengan nombor meja anda tersedia selepas kehadiran disahkan.</p>
+      <p className="mb-6 text-sm leading-relaxed text-slate-600">Masukkan nombor kad pengenalan yang telah dipradaftar. Tiket digital anda, termasuk nombor meja jika telah ditetapkan oleh urus setia, tersedia selepas kehadiran disahkan.</p>
       {fetching && <p className="mb-4 flex items-center gap-2 text-sm" role="status"><Loader2 className="size-4 animate-spin" />Memuatkan sesi…</p>}
       {(error || sessionError) && <p role="alert" id={`${id}-error`} className="mb-5 flex items-start gap-2 rounded-lg bg-red-50 p-4 text-sm leading-relaxed text-red-700"><AlertCircle className="size-5 shrink-0" />{error || sessionError}</p>}
       {!fetching && !session && !sessionError && <p className="mb-5 rounded-md border border-[#ddd3b9] bg-[#eee8d9] p-3 text-xs leading-relaxed text-[#63542f]" role="status">Pengesahan belum dibuka. Sila tunggu makluman rasmi daripada urus setia.</p>}

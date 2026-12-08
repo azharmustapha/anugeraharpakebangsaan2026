@@ -5,9 +5,9 @@ import * as XLSX from 'xlsx';
 test('participant report produces a real XLSX with intact text and all report rows', async () => {
   const { createParticipantReportExcel } = await import('../../lib/participant-report.ts');
   const rows = [
-    ['ALI, "AHMAD"', 'Unit A\nIbu Pejabat', 'ali@example.com', 'Hadir', '12', '31 October 2026 08:15:00 AM'],
-    ['=1+1', '+Unit', '@example.com', 'Belum hadir', '', ''],
-    ...Array.from({ length: 1100 }, (_, index) => [`Peserta ${index}`, 'Unit é', '', 'Hadir', String(index + 13), '']),
+    ['ALI, "AHMAD"', 'Unit A\nIbu Pejabat', 'ali@example.com', 'Hadir', '12', 'VIP 1', '31 October 2026 08:15:00 AM'],
+    ['=1+1', '+Unit', '@example.com', 'Belum hadir', '', '', ''],
+    ...Array.from({ length: 1100 }, (_, index) => [`Peserta ${index}`, 'Unit é', '', 'Hadir', String(index + 13), String(index % 50 + 1), '']),
   ];
   const data = await createParticipantReportExcel(rows, true);
   assert.ok(data instanceof ArrayBuffer);
@@ -16,7 +16,7 @@ test('participant report produces a real XLSX with intact text and all report ro
   assert.deepEqual(book.SheetNames, ['Kehadiran']);
   const sheet = book.Sheets.Kehadiran;
   assert.deepEqual(XLSX.utils.sheet_to_json(sheet, { header: 1 }), [
-    ['NAMA PEGAWAI', 'BAHAGIAN / UNIT', 'E-MEL', 'STATUS', 'NO. PESERTA', 'WAKTU HADIR'],
+    ['NAMA PEGAWAI', 'KEMENTERIAN/AGENSI', 'E-MEL', 'STATUS', 'NO. PESERTA', 'NO. MEJA', 'WAKTU HADIR'],
     ...rows,
   ]);
   for (const cell of ['A3', 'B3', 'C3']) {
@@ -27,9 +27,9 @@ test('participant report produces a real XLSX with intact text and all report ro
 
 test('participant status workbook preserves blank attendance fields', async () => {
   const { createParticipantReportExcel } = await import('../../lib/participant-report.ts');
-  const data = await createParticipantReportExcel([['AIN', 'Unit B', '', 'Belum hadir', '', '']]);
+  const data = await createParticipantReportExcel([['AIN', 'Unit B', '', 'Belum hadir', '', '', '']]);
   const book = XLSX.read(data, { type: 'array' });
   assert.deepEqual(book.SheetNames, ['Status Peserta']);
   const rows = XLSX.utils.sheet_to_json(book.Sheets['Status Peserta'], { header: 1 });
-  assert.deepEqual(rows[1], ['AIN', 'Unit B', '', 'Belum hadir', '', '']);
+  assert.deepEqual(rows[1], ['AIN', 'Unit B', '', 'Belum hadir', '', '', '']);
 });

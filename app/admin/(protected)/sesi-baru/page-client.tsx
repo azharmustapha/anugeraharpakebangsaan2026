@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { getBrowserSupabase } from '@/lib/supabaseClient';
 import { formatDate } from '@/lib/date';
-import { SeatingFields } from '@/components/seating-fields';
 import { TimeInput } from '@/components/time-input';
 import { EventTheme } from '@/components/event-theme';
 
@@ -22,8 +21,6 @@ export default function TambahSesiPage() {
     const [masaMula, setMasaMula] = useState('08:30:00');
     const [lokasi, setLokasi] = useState('');
     const [kodSesi, setKodSesi] = useState('');
-    const [tables, setTables] = useState('');
-    const [seats, setSeats] = useState('');
     const [saving, setSaving] = useState(false);
     const selectedTheme = tema;
 
@@ -33,9 +30,8 @@ export default function TambahSesiPage() {
         setMesej(null);
         try {
             setSaving(true);
-            const { error } = await getBrowserSupabase().rpc('create_event_with_seating', {
+            const { error } = await getBrowserSupabase().rpc('create_event', {
                 event_title: tajuk.trim(), event_theme: selectedTheme.trim() || null, event_date: tarikh,
-                table_count: Number(tables), seats_per_table: Number(seats),
                 start_time: masaMula, venue: lokasi.trim(), session_code: kodSesi.trim().toUpperCase(),
             });
             if (error) throw new Error(error.code === '23505' ? 'Kod sesi telah digunakan.' : 'Sesi tidak dapat disimpan. Semak maklumat dan akses pentadbir.');
@@ -109,7 +105,6 @@ export default function TambahSesiPage() {
                             </div>
                         </div>
 
-                        <SeatingFields tables={tables} seats={seats} onTablesChange={setTables} onSeatsChange={setSeats} disabled={saving} />
                         <div className="pt-4">
                             <button type="submit" disabled={saving} className="w-full flex items-center justify-center gap-2 py-4 rounded-full bg-[#101e35] text-white text-sm font-bold shadow-lg hover:bg-[#101e35]/90 transition-colors disabled:opacity-50">
                                 <PlusCircle className="w-5 h-5" />

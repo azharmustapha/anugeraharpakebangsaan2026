@@ -78,41 +78,26 @@ try {
   assert.deepEqual(numbers.map(row=>Number(row.no_pasport)),[1,2,3]);
   console.log('PASS: simultaneous check-ins allocate distinct consecutive participant numbers.');
 
-  await beginAdmin(first);
-  await first.query('SELECT public.set_event_seating($1,1,4)', [firstId]);
-  await first.query('COMMIT');
-  await owner.query(`INSERT INTO public.pendaftaran_peserta(perhimpunan_id,nama_pegawai,no_kp)
-    VALUES ($1,'FINAL SEAT A','001231140004'),($1,'FINAL SEAT B','001231140005')`, [firstId]);
+  const seated = (await owner.query(`INSERT INTO public.pendaftaran_peserta(perhimpunan_id,nama_pegawai,no_kp,no_meja)
+    VALUES ($1,'TABLE A','001231140004','VIP 1'),($1,'TABLE B','001231140005','VIP 1') RETURNING id,no_kp`, [firstId])).rows;
   await first.query('BEGIN; SET LOCAL ROLE anon');
   const accepted = (await first.query('SELECT public.check_in_participant($1,$2) AS token', [code,'001231140004'])).rows[0].token;
-  await second.query('BEGIN; SET LOCAL ROLE anon');
-  closePending = second.query('SELECT public.check_in_participant($1,$2)', [code,'001231140005'])
-    .then(result => ({result}), error => ({error}));
-  await waitForLock(secondPid);
-  await first.query('COMMIT');
-  const full = await closePending;
-  assert.equal(full.error?.code, 'P0003');
-  await second.query('ROLLBACK');
-  const occupied = (await owner.query('SELECT no_meja,count(*)::int AS n FROM public.kehadiran_peserta WHERE perhimpunan_id=$1 GROUP BY no_meja', [firstId])).rows;
-  assert.deepEqual(occupied, [{no_meja:1,n:4}]);
-  assert.equal((await first.query('SELECT public.check_in_participant($1,$2) AS token', [code,'001231140004'])).rows[0].token, accepted);
-  console.log('PASS: competing final-seat check-ins wait, admit exactly one and preserve retry assignment.');
-
-  await beginAdmin(first);
-  await first.query('SELECT public.set_event_seating($1,1,5)', [firstId]);
-  await first.query('COMMIT');
-  await first.query('BEGIN; SET LOCAL ROLE anon');
-  await first.query('SELECT public.check_in_participant($1,$2)', [code,'001231140005']);
   await beginAdmin(second);
-  closePending = second.query('SELECT public.set_event_seating($1,1,4)', [firstId])
-    .then(result => ({result}), error => ({error}));
+  closePending = second.query('SELECT public.update_preregistered_participant($1,$2,$3,$4,$5,$6,$7,$8)',
+    [seated[0].id,'TABLE A','001231140004',null,null,null,null,'B2']).then(result => ({result}), error => ({error}));
   await waitForLock(secondPid);
   await first.query('COMMIT');
-  const reduced = await closePending;
-  assert.equal(reduced.error?.code, '22023');
-  await second.query('ROLLBACK');
-  assert.equal((await owner.query('SELECT peserta_semeja FROM public.perhimpunan WHERE id=$1', [firstId])).rows[0].peserta_semeja, 5);
-  console.log('PASS: capacity reduction waits for check-in and rejects insufficient committed capacity.');
+  const moved = await closePending;
+  if (moved.error) throw moved.error;
+  await second.query('COMMIT');
+  assert.equal((await owner.query('SELECT no_meja FROM public.kehadiran_peserta WHERE token_pasport=$1', [accepted])).rows[0].no_meja, 'B2');
+  console.log('PASS: a table edit waits for the in-flight check-in and then moves the new ticket.');
+
+  await first.query('BEGIN; SET LOCAL ROLE anon');
+  const sameTable = (await first.query('SELECT public.check_in_participant($1,$2) AS token', [code,'001231140005'])).rows[0].token;
+  await first.query('COMMIT');
+  assert.equal((await owner.query('SELECT no_meja FROM public.kehadiran_peserta WHERE token_pasport=$1', [sameTable])).rows[0].no_meja, 'VIP 1');
+  console.log('PASS: check-in copies the secretariat table without any capacity rejection.');
 } finally {
   await first.query('ROLLBACK').catch(() => {});
   if (closePending) await closePending;

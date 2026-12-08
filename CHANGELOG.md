@@ -1,5 +1,15 @@
 # Log Perubahan (Changelog)
 
+## 8 Disember 2026 — Kementerian/Agensi dan susunan meja manual
+
+- Label **Bahagian / Unit** ditukar kepada **Kementerian/Agensi** pada templat Excel, borang dan jadual peserta, carian, kaunter, dashboard, tiket, laporan Excel dan mesej pengesahan. Nama lajur database `bahagian_unit` dikekalkan. Header Excel lama (`BAHAGIAN`, `BAHAGIAN / UNIT`, `UNIT`) masih diterima.
+- Susunan meja kini disediakan secara manual oleh urus setia: lajur pilihan `NO. MEJA` (teks 1–20 aksara, contohnya `12`, `VIP 1`, `A3`) pada templat Excel, import, borang pradaftar dan edit peserta.
+- Pengesahan kendiri dan kaunter menyalin meja daripada prapendaftaran. Agihan rawak dan penolakan "Semua meja telah penuh" dibuang. Edit meja selepas hadir mengemas kini tiket dan semakan QR serta-merta.
+- Tetapan **jumlah meja / peserta semeja** dibuang daripada daftar dan edit sesi; lajur lama dikekalkan tanpa digunakan.
+- Tiket, PNG/PDF dan `/admin/imbas` memaparkan meja hanya jika ada nilai. Laporan Excel menambah lajur `NO. MEJA`; jadual peserta menambah lajur No. meja.
+- Amaran meja terlebih penuh: medan **Had peserta semeja** (lalai 10) pada panel import; pratonton Excel dan borang tambah/edit memaparkan meja yang melebihi had, termasuk peserta sedia ada. Amaran sahaja, tanpa perubahan database.
+- Migrasi `20261208100000_manual_table_seating.sql` (migrasi 23) disediakan dan `schema.sql` dikemas kini; **belum diterapkan pada database hosted**.
+
 ## 8 Disember 2026 — Keselamatan dilaksanakan di produksi
 
 - Sesi admin dalam cookie HttpOnly, log keluar di server, gateway data `/api/data` dengan allowlist, semakan admin di server pada setiap halaman, penyegerakan cabutan melalui server, had kadar dikongsi dan RLS eksplisit (komit `5b3abc7`).

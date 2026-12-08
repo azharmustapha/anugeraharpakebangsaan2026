@@ -10,6 +10,8 @@ export interface ParticipantRow {
   emel: string | null;
   no_kp: string | null;
   no_pasport?: number;
+  /** The ticket's table once attended, otherwise the preregistered table. */
+  no_meja: string | null;
 }
 
 export function buildParticipantList(registrations: PendaftaranPeserta[], attendance: KehadiranPeserta[]): ParticipantRow[] {
@@ -18,12 +20,13 @@ export function buildParticipantList(registrations: PendaftaranPeserta[], attend
   const rows: ParticipantRow[] = registrations.map(registration => {
     const attended = byRegistration.get(registration.id) || null;
     return { id: registration.id, registration, attendance: attended, nama_pegawai: registration.nama_pegawai,
-      bahagian_unit: registration.bahagian_unit || '', emel: registration.emel, no_kp: registration.no_kp, no_pasport: attended?.no_pasport };
+      bahagian_unit: registration.bahagian_unit || '', emel: registration.emel, no_kp: registration.no_kp, no_pasport: attended?.no_pasport,
+      no_meja: (attended ? attended.no_meja : registration.no_meja) ?? null };
   });
   for (const attended of attendance) {
     if (attended.pendaftaran_id && registrationIds.has(attended.pendaftaran_id)) continue;
     rows.push({ id: attended.id, registration: null, attendance: attended, nama_pegawai: attended.nama_pegawai,
-      bahagian_unit: attended.bahagian_unit, emel: attended.emel || null, no_kp: null, no_pasport: attended.no_pasport });
+      bahagian_unit: attended.bahagian_unit, emel: attended.emel || null, no_kp: null, no_pasport: attended.no_pasport, no_meja: attended.no_meja ?? null });
   }
   return rows.sort((a, b) => a.nama_pegawai.localeCompare(b.nama_pegawai, 'ms'));
 }
@@ -33,7 +36,7 @@ export function buildAdminOverview(registrations: PendaftaranPeserta[], attendan
   const checkedIn = participants.filter(row => row.registration && row.attendance).length;
   const divisions = new Map<string, { name: string; registered: number; attended: number }>();
   for (const row of participants) {
-    const name = row.bahagian_unit.trim() || 'Tanpa bahagian';
+    const name = row.bahagian_unit.trim() || 'Tanpa kementerian/agensi';
     const group = divisions.get(name) || { name, registered: 0, attended: 0 };
     if (row.registration) group.registered++;
     if (row.attendance) group.attended++;

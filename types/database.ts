@@ -1,4 +1,5 @@
 export interface Perhimpunan {
+    /** Legacy random-seating settings; kept for history, no longer used. */
     jumlah_meja?: number | null;
     peserta_semeja?: number | null;
     jumlah_cabutan?: number | null;
@@ -39,10 +40,13 @@ export interface PendaftaranPeserta extends DrawExclusions {
     perhimpunan_id: string;
     nama_pegawai: string;
     no_kp: string;
+    /** Shown to users as "Kementerian/Agensi". */
     bahagian_unit: string | null;
     emel: string | null;
     jawatan?: string | null;
     no_telefon_bimbit?: string | null;
+    /** Secretariat-assigned table label from the Excel upload, e.g. '12' or 'VIP 1'. */
+    no_meja?: string | null;
     didaftar_oleh?: string | null;
     dicipta_pada: string;
 }
@@ -60,7 +64,8 @@ export interface KehadiranPeserta extends DrawExclusions {
     waktu_hadir: string;
     token_pasport: string;
     no_pasport?: number;
-    no_meja?: number | null;
+    /** Copied from the preregistration at check-in and kept in sync by admin edits. */
+    no_meja?: string | null;
     dicipta_pada?: string;
 }
 
@@ -102,6 +107,6 @@ export interface PassportData {
     waktu_hadir: string;
     token_pasport: string;
     no_pasport?: number;
-    no_meja?: number | null;
+    no_meja?: string | null;
     perhimpunan: Pick<Perhimpunan, 'tajuk' | 'tema' | 'tarikh' | 'lokasi' | 'kod_sesi'>;
 }

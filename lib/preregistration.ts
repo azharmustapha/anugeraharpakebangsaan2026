@@ -1,6 +1,7 @@
 import type { PendaftaranPeserta } from '../types/database';
 
-export type PreregistrationInput = Pick<PendaftaranPeserta, 'nama_pegawai' | 'no_kp' | 'bahagian_unit' | 'emel' | 'jawatan' | 'no_telefon_bimbit'>;
+// bahagian_unit is the technical column for the user-facing "Kementerian/Agensi" label.
+export type PreregistrationInput = Pick<PendaftaranPeserta, 'nama_pegawai' | 'no_kp' | 'bahagian_unit' | 'emel' | 'jawatan' | 'no_telefon_bimbit' | 'no_meja'>;
 
 export function normalizeIdentity(value: string): string {
   if (!/^[\d\s-]+$/.test(value)) throw new Error('Nombor KP mesti mengandungi 12 digit sahaja.');
@@ -13,17 +14,24 @@ export function maskIdentity(value: string): string {
   return `******-**-${normalizeIdentity(value).slice(-4)}`;
 }
 
-export function preparePreregistration(input: { nama_pegawai: string; no_kp: string; bahagian_unit?: string | null; emel?: string | null; jawatan?: string | null; no_telefon_bimbit?: string | null }): PreregistrationInput {
+export function prepareTableNumber(value: string | null | undefined): string | null {
+  const table = value?.trim().replace(/\s+/g, ' ') || null;
+  if (table && table.length > 20) throw new Error('No. meja maksimum 20 aksara.');
+  return table;
+}
+
+export function preparePreregistration(input: { nama_pegawai: string; no_kp: string; bahagian_unit?: string | null; emel?: string | null; jawatan?: string | null; no_telefon_bimbit?: string | null; no_meja?: string | null }): PreregistrationInput {
   const name = input.nama_pegawai.trim().toUpperCase();
   const division = input.bahagian_unit?.trim() || null;
   const job = input.jawatan?.trim() || null;
   const phone = input.no_telefon_bimbit?.trim() || null;
   const email = input.emel?.trim().toLowerCase() || null;
   if (!name || name.length > 200) throw new Error('Nama diperlukan (maksimum 200 aksara).');
-  if ((division && division.length > 200) || (job && job.length > 200)) throw new Error('Jawatan dan bahagian/unit maksimum 200 aksara.');
+  if ((division && division.length > 200) || (job && job.length > 200)) throw new Error('Jawatan dan kementerian/agensi maksimum 200 aksara.');
   if (phone && (phone.length > 30 || !/^\+?[0-9][0-9\s()-]*$/.test(phone) || phone.replace(/\D/g, '').length < 7)) throw new Error('Nombor telefon bimbit tidak sah.');
   if (email && (email.length > 254 || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i.test(email))) throw new Error('Alamat e-mel tidak sah.');
-  return { nama_pegawai: name, no_kp: normalizeIdentity(input.no_kp), bahagian_unit: division, emel: email, jawatan: job, no_telefon_bimbit: phone };
+  const table = prepareTableNumber(input.no_meja);
+  return { nama_pegawai: name, no_kp: normalizeIdentity(input.no_kp), bahagian_unit: division, emel: email, jawatan: job, no_telefon_bimbit: phone, no_meja: table };
 }
 
 function importHeader(value: string): string {
@@ -31,7 +39,10 @@ function importHeader(value: string): string {
   const aliases: Record<string, string> = {
     namapegawai: 'nama_pegawai', namapenuh: 'nama_pegawai', nama: 'nama_pegawai',
     nokp: 'no_kp', nomborkp: 'no_kp', nokadpengenalan: 'no_kp', nomborkadpengenalan: 'no_kp',
+    kementerianagensi: 'bahagian_unit', kementerian: 'bahagian_unit', agensi: 'bahagian_unit',
+    // Older templates used BAHAGIAN / BAHAGIAN / UNIT for the same column.
     bahagianunit: 'bahagian_unit', bahagian: 'bahagian_unit', unit: 'bahagian_unit',
+    nomeja: 'no_meja', nombormeja: 'no_meja', meja: 'no_meja',
     emel: 'emel', email: 'emel',
     jawatan: 'jawatan', notelefonbimbit: 'no_telefon_bimbit',
   };
@@ -41,7 +52,7 @@ function importHeader(value: string): string {
 function isImportHeader(header: string[]): boolean {
   const headers = header.map(importHeader);
   return ['nama_pegawai', 'no_kp'].every(key => headers.includes(key)) && new Set(headers).size === headers.length
-    && headers.every(key => ['nama_pegawai', 'no_kp', 'jawatan', 'bahagian_unit', 'no_telefon_bimbit', 'emel'].includes(key));
+    && headers.every(key => ['nama_pegawai', 'no_kp', 'jawatan', 'bahagian_unit', 'no_telefon_bimbit', 'emel', 'no_meja'].includes(key));
 }
 
 // RFC4180 quoting, plus the separators and display headers used by Excel.
@@ -85,7 +96,7 @@ export function parsePreregistrationCsv(source: string): PreregistrationInput[] 
 function parsePreregistrationTable(table: string[][], format: string, rowNumbers?: number[]): PreregistrationInput[] {
   const [header, ...rows] = table;
   const headers = header?.map(importHeader);
-  if (!headers || !isImportHeader(header)) throw new Error(`Lajur ${format} tidak sepadan. Nama penuh dan nombor kad pengenalan diperlukan. Jawatan, bahagian, telefon bimbit dan e-mel ialah pilihan.`);
+  if (!headers || !isImportHeader(header)) throw new Error(`Lajur ${format} tidak sepadan. Nama penuh dan nombor kad pengenalan diperlukan. Jawatan, kementerian/agensi, telefon bimbit, e-mel dan no. meja ialah pilihan.`);
   if (!rows.length || rows.length > 1000) throw new Error('Import mesti mengandungi 1 hingga 1,000 peserta.');
   const seen = new Set<string>();
   return rows.map((cells, index) => {
@@ -94,7 +105,7 @@ function parsePreregistrationTable(table: string[][], format: string, rowNumbers
     const record = Object.fromEntries(headers.map((key, i) => [key, cells[i]]));
     let parsed: PreregistrationInput;
     try {
-      parsed = preparePreregistration({nama_pegawai:record.nama_pegawai,no_kp:record.no_kp,bahagian_unit:record.bahagian_unit,emel:record.emel,jawatan:record.jawatan,no_telefon_bimbit:record.no_telefon_bimbit});
+      parsed = preparePreregistration({nama_pegawai:record.nama_pegawai,no_kp:record.no_kp,bahagian_unit:record.bahagian_unit,emel:record.emel,jawatan:record.jawatan,no_telefon_bimbit:record.no_telefon_bimbit,no_meja:record.no_meja});
     }
     catch (error) { throw new Error(`Baris ${rowNumber}: ${error instanceof Error ? error.message : 'Maklumat tidak sah.'}`); }
     if (seen.has(parsed.no_kp)) throw new Error(`Nombor KP berulang pada baris ${rowNumber}.`);
@@ -157,7 +168,7 @@ export async function parsePreregistrationExcel(data: ArrayBuffer, filename: str
     firstColumn = Math.min(firstColumn, c); lastColumn = Math.max(lastColumn, c);
     if (populated.size > 1001) throw new Error('Import mesti mengandungi 1 hingga 1,000 peserta.');
   }
-  if (lastColumn - firstColumn > 5) throw new Error('Lajur Excel tidak sepadan. Gunakan templat Excel.');
+  if (lastColumn - firstColumn > 6) throw new Error('Lajur Excel tidak sepadan. Gunakan templat Excel.');
   const orderedRows = [...populated].sort(([a], [b]) => a - b);
   const headerCells = orderedRows[0]?.[1];
   const identityColumn = headerCells && [...headerCells].find(([, cell]) => importHeader(String(cell.v)) === 'no_kp')?.[0];
@@ -182,16 +193,17 @@ export async function parsePreregistrationExcel(data: ArrayBuffer, filename: str
 export async function createPreregistrationExcelTemplate(): Promise<ArrayBuffer> {
   const XLSX = await import('xlsx');
   const sheet = XLSX.utils.aoa_to_sheet([
-    ['NAMA PENUH', 'JAWATAN', 'BAHAGIAN', 'NO. KAD PENGENALAN', 'NO. TELEFON BIMBIT'],
-    ['PESERTA CONTOH', 'PEGAWAI CONTOH', 'BAHAGIAN CONTOH', '001231140001', '0123456789'],
+    ['NAMA PENUH', 'JAWATAN', 'KEMENTERIAN/AGENSI', 'NO. KAD PENGENALAN', 'NO. TELEFON BIMBIT', 'NO. MEJA'],
+    ['PESERTA CONTOH', 'PEGAWAI CONTOH', 'KEMENTERIAN CONTOH', '001231140001', '0123456789', '1'],
   ]);
-  // Preserve leading zeros in both identifiers and mobile numbers.
+  // Preserve leading zeros in identifiers and mobile numbers; table labels stay as typed (e.g. 'VIP 1').
   for (let row = 2; row <= 1001; row++) {
     sheet[`D${row}`] = { t: 's', v: row === 2 ? '001231140001' : '', z: '@' };
     sheet[`E${row}`] = { t: 's', v: row === 2 ? '0123456789' : '', z: '@' };
+    sheet[`F${row}`] = { t: 's', v: row === 2 ? '1' : '', z: '@' };
   }
-  sheet['!ref'] = 'A1:E1001';
-  sheet['!cols'] = [{ wch: 32 }, { wch: 32 }, { wch: 32 }, { wch: 24 }, { wch: 24 }];
+  sheet['!ref'] = 'A1:F1001';
+  sheet['!cols'] = [{ wch: 32 }, { wch: 32 }, { wch: 32 }, { wch: 24 }, { wch: 24 }, { wch: 14 }];
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, sheet, 'Peserta');
   return XLSX.write(workbook, { type: 'array', bookType: 'xlsx' });

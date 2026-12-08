@@ -6,7 +6,7 @@ Panduan untuk pegawai pendaftar dan urus setia. Semua urus setia menggunakan aka
 
 1. Log masuk di `/admin/login`. Sesi log masuk disimpan dalam cookie selamat selama tujuh hari dan diperbaharui secara automatik.
 2. Buka **Daftar sesi** (`/admin/sesi-baru`) dan isi tajuk, tema, tarikh, masa mula, lokasi dan kod sesi yang unik dan pendek. Penganjur ditetapkan sebagai Urus Setia Anugerah ARPA dan tema lalai ialah Anugerah ARPA Kebangsaan 2026.
-3. Isi **Tetapan meja peserta**: jumlah meja dan bilangan peserta setiap meja. Pratonton kapasiti dipaparkan. Kosongkan kedua-duanya jika majlis tidak menggunakan agihan meja.
+3. Tiada tetapan meja pada sesi. Susunan meja disediakan secara manual oleh urus setia dalam Excel prapendaftaran (lajur `NO. MEJA`); lihat **Susunan meja manual** di bawah.
 4. Pemasangan baharu tidak mempunyai sesi demo. Semak semula tajuk, tarikh dan lokasi sebelum mengedarkan QR.
 5. Buka `/admin/peserta`, pilih sesi dan pradaftar jemputan. Jumlah dipradaftar ialah senarai jemputan, bukan jumlah hadir.
 6. Sediakan atur cara di `/admin/tentatif`.
@@ -14,36 +14,43 @@ Panduan untuk pegawai pendaftar dan urus setia. Semua urus setia menggunakan aka
 
 ## Pradaftar individu dan Excel
 
-Nama penuh dan nombor KP diperlukan. Jawatan, bahagian/unit, telefon bimbit dan e-mel adalah pilihan. KP disimpan sebagai teks 12 digit; ruang atau tanda sempang dibenarkan semasa input. Dua nama sama dibenarkan jika KP berbeza. KP sama dalam sesi yang sama ditolak.
+Nama penuh dan nombor KP diperlukan. Jawatan, kementerian/agensi, telefon bimbit, e-mel dan no. meja adalah pilihan. KP disimpan sebagai teks 12 digit; ruang atau tanda sempang dibenarkan semasa input. Dua nama sama dibenarkan jika KP berbeza. KP sama dalam sesi yang sama ditolak.
 
-Muat turun **templat Excel** pada skrin Peserta. Lajurnya ialah `NAMA PENUH`, `JAWATAN`, `BAHAGIAN`, `NO. KAD PENGENALAN` dan `NO. TELEFON BIMBIT`, dan lajur KP serta telefon sudah berformat teks supaya sifar di hadapan tidak hilang. **Padam baris contoh `PESERTA CONTOH` sebelum import.** Lajur `E-mel` boleh ditambah. Lajur yang tidak dikenali atau berulang ditolak.
+Muat turun **templat Excel** pada skrin Peserta. Lajurnya ialah `NAMA PENUH`, `JAWATAN`, `KEMENTERIAN/AGENSI`, `NO. KAD PENGENALAN`, `NO. TELEFON BIMBIT` dan `NO. MEJA`; lajur KP, telefon dan meja sudah berformat teks supaya sifar di hadapan tidak hilang. **Padam baris contoh `PESERTA CONTOH` sebelum import.** Lajur `E-mel` boleh ditambah. Fail lama dengan header `BAHAGIAN` atau `BAHAGIAN / UNIT` masih diterima sebagai Kementerian/Agensi, dan fail tanpa `NO. MEJA` diimport tanpa meja. Lajur yang tidak dikenali atau berulang ditolak.
+
+### Susunan meja manual
+
+1. Urus setia menyusun meja dalam Excel dan mengisi `NO. MEJA` bagi setiap peserta. Nilai ialah teks 1–20 aksara, contohnya `12`, `VIP 1` atau `A3`. Biarkan kosong jika peserta tiada meja.
+2. Import Excel semasa prapendaftaran. Pratonton memaparkan meja setiap peserta. Tetapkan **Had peserta semeja (untuk amaran)** pada panel import (lalai 10, diingati pada pelayar). Jika sesuatu meja melebihi had, termasuk peserta yang sudah dipradaftar dalam sesi, pratonton menyenaraikan amaran seperti `Meja 5: 12 peserta (had 10)`. Amaran yang sama dipaparkan semasa tambah/edit peserta. Ini amaran sahaja; import dan simpanan tidak disekat.
+3. Semasa pengesahan kehadiran (kendiri atau kaunter), meja disalin daripada prapendaftaran ke tiket. Tiada agihan rawak dan tiada had kapasiti meja; aplikasi tidak menyemak bilangan peserta semeja, jadi pastikan susunan dalam Excel betul.
+4. Untuk menukar meja, termasuk pada hari majlis, edit peserta di `/admin/peserta` dan kemas kini **No. meja**. Jika peserta sudah hadir, tiket dan semakan QR memaparkan meja baharu serta-merta. Kosongkan medan untuk membuang meja.
+5. Tiket, PNG/PDF dan `/admin/imbas` memaparkan meja hanya jika ada nilai.
 
 Format yang diterima termasuk `.xlsx`, `.xls`, `.xlsm` dan `.xlsb`. CSV tidak diterima. Had satu fail ialah 2 MB dan 1–1,000 peserta. Fail berkata laluan perlu disimpan semula tanpa kata laluan. Formula mesti ditampal sebagai nilai; makro tidak dijalankan.
 
 Semak pratonton bertopeng sebelum import. Satu baris tidak sah atau pendua menyebabkan seluruh kelompok ditolak. Jika sambungan terputus selepas import dihantar, muat semula senarai dan semak hasilnya sebelum mengimport semula, kerana import berulang akan ditolak sebagai pendua.
 
-Jadual memaparkan KP bertopeng. Laporan **Excel status (tanpa KP)** dan **Laporan Excel kehadiran** tidak mengandungi KP, tetapi masih mengandungi nama, unit dan e-mel. Simpan dan edar secara terkawal.
+Jadual memaparkan KP bertopeng. Laporan **Excel status (tanpa KP)** dan **Laporan Excel kehadiran** tidak mengandungi KP, tetapi masih mengandungi nama, kementerian/agensi, e-mel dan no. meja. Simpan dan edar secara terkawal.
 
 ## Hari majlis: pengesahan sendiri
 
 1. Buka `/tayangan` pada skrin dewan dan semak sesi yang betul. QR umum membuka `/daftar?sesi=KOD`. Gunakan skrin penuh.
 2. Peserta mengimbas QR dan memasukkan KP yang dipradaftar. Tiada borang awam untuk mendaftar nama baharu.
-3. Pengesahan berjaya membuka **tiket digital** dengan No. Peserta, waktu hadir dan nombor meja (jika agihan meja digunakan). Meja dipilih secara rawak oleh database. Cubaan berulang membuka tiket sama dengan meja yang sama.
-4. Jika semua meja penuh, pengesahan baharu ditolak dengan mesej supaya peserta ke kaunter. Urus setia boleh menambah jumlah meja melalui edit sesi; meja sedia ada tidak berubah.
-5. Peserta boleh menyimpan tiket sebagai PNG/PDF atau berkongsi melalui telefon.
-6. Jika rekod tidak ditemui, peserta ke kaunter. Jangan mengesahkan KP orang lain atau menyalin KP sebenar ke chat/log.
+3. Pengesahan berjaya membuka **tiket digital** dengan No. Peserta, waktu hadir dan meja yang ditetapkan urus setia dalam Excel (jika ada). Cubaan berulang membuka tiket yang sama.
+4. Peserta boleh menyimpan tiket sebagai PNG/PDF atau berkongsi melalui telefon.
+5. Jika rekod tidak ditemui, peserta ke kaunter. Jangan mengesahkan KP orang lain atau menyalin KP sebenar ke chat/log.
 
 KP ialah mekanisme padanan rekod, bukan OTP atau bukti lokasi. QR umum boleh dikongsi.
 
 ## Kaunter urus setia
 
-Buka `/admin/imbas`. Masukkan KP, semak nama dan unit bagi sesi aktif, kemudian sahkan. Database merekod identiti admin bagi pengesahan di kaunter. Pengesahan semula tidak menukar waktu, nombor atau meja asal.
+Buka `/admin/imbas`. Masukkan KP, semak nama, kementerian/agensi dan meja bagi sesi aktif, kemudian sahkan. Database merekod identiti admin bagi pengesahan di kaunter. Pengesahan semula tidak menukar waktu atau nombor asal.
 
-**Semakan QR kad** menerima URL tiket pada hos aplikasi (`/kad/TOKEN` atau `/pasport/TOKEN`) dan memaparkan No. Peserta, meja serta waktu hadir. Kamera memerlukan kebenaran pelayar dan HTTPS. Jika kamera gagal, gunakan input KP.
+**Semakan QR kad** menerima URL tiket pada hos aplikasi (`/kad/TOKEN` atau `/pasport/TOKEN`) dan memaparkan No. Peserta, meja (jika ada) serta waktu hadir. Kamera memerlukan kebenaran pelayar dan HTTPS. Jika kamera gagal, gunakan input KP.
 
 ## Pembetulan rekod
 
-Sebelum hadir, KP boleh dibetulkan melalui borang edit. Selepas hadir, KP dikunci oleh UI dan database. Edit nama/unit tidak menulis semula maklumat kehadiran yang sudah disahkan. Pembetulan identiti selepas hadir perlu melalui pentadbir database dengan sandaran dan jejak perubahan; tiada butang gabung atau tukar identiti.
+Sebelum hadir, KP boleh dibetulkan melalui borang edit. Selepas hadir, KP dikunci oleh UI dan database. Edit nama atau kementerian/agensi tidak menulis semula maklumat kehadiran yang sudah disahkan; hanya **No. meja** dikemas kini pada tiket. Pembetulan identiti selepas hadir perlu melalui pentadbir database dengan sandaran dan jejak perubahan; tiada butang gabung atau tukar identiti.
 
 ## Cabutan bertuah
 

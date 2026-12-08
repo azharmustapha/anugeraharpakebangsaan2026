@@ -23,7 +23,7 @@ for (const source of ['clean','upgrade']) test(`${source}: one lucky draw exclus
     await db.query('INSERT INTO public.admin_users(user_id) VALUES ($1)',[admin]);
     await db.exec('SET ROLE authenticated');
     await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)",[admin]);
-    const event=(await db.query(`SELECT public.create_event_with_seating('Draw',null,current_date,'20:00','Hall','UNIFIED',2,10) AS result`)).rows[0].result;
+    const event=(await db.query(`SELECT public.create_event('Draw',null,current_date,'20:00','Hall','UNIFIED') AS result`)).rows[0].result;
     await db.query('SELECT public.preregister_participants($1,$2::jsonb)',[event.id,JSON.stringify([
       {nama_pegawai:'Excluded',no_kp:'001122334455',bahagian_unit:'Unit'},
       {nama_pegawai:'Eligible',no_kp:'001122334456',bahagian_unit:'Unit'},

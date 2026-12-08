@@ -1,9 +1,9 @@
 const privateTables = new Set(['admin_users', 'kehadiran_peserta', 'pendaftaran_peserta', 'cabutan_pemenang', 'audit_trail']);
 const privateFunctions = new Set([
-  'admin_check_in_participant', 'create_event', 'create_event_with_seating', 'draw_cabutan_winner',
+  'admin_check_in_participant', 'create_event', 'draw_cabutan_winner',
   'draw_main_prize', 'draw_simple_winner', 'preregister_participants', 'resolve_main_prize',
-  'set_active_event', 'set_draw_total', 'set_event_seating', 'set_lucky_draw_exclusion',
-  'set_participant_draw_exclusion', 'update_event_details', 'update_event_with_seating',
+  'set_active_event', 'set_draw_total', 'set_lucky_draw_exclusion',
+  'set_participant_draw_exclusion', 'update_event_details',
   'update_preregistered_participant', 'is_admin',
 ]);
 
