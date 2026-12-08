@@ -47,7 +47,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .session-code { color: var(--denim-mid); font-size: 0.6875rem; font-weight: 600; }
 .attendance-card { background: white; border: 1px solid #b9cddd; border-radius: 0.875rem; overflow: hidden; box-shadow: 0 20px 55px #101e3512; color: #18263b; }
 .attendance-card-brand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 1rem 1.5rem; background: white; }
-.attendance-card-brand strong { font-size: 0.6875rem; color: #101e35; line-height: 1.4; white-space: nowrap; }
+.attendance-card-brand strong { font-size: 0.6875rem; color: #101e35; line-height: 1.4; white-space: normal; }
 .attendance-card-brand > span { display: flex; flex-direction: column; align-items: end; gap: 0.4rem; margin-left: auto; color: #626878; font-size: 0.625rem; }
 .attendance-card-brand > span svg { width: 1rem; height: 1rem; color: #101e35; }
 .attendance-card-brand .brand-mark { width: 3.5rem; height: 2.8rem; }
@@ -219,6 +219,10 @@ body:has(.ceremony-home) > .site-content { max-width: none; }
   .site-navbar .navbar-wordmark small { font-size: .5625rem; }
   .site-navbar .brand-mark { width: 2.75rem; height: 2.75rem; }
 }
+@media (max-width: 400px) {
+  .site-navbar .navbar-wordmark { max-width: 11rem; }
+  .site-navbar .navbar-wordmark > span { font-size: .9375rem; line-height: 1.2; }
+}
 
 .attendance-card-table { margin: 1.25rem 0; padding: 1rem 1.25rem; border: 1px solid #b99a57; border-radius: 12px; background: #f6f0df; color: #101e35; }
 .attendance-card-table span { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; }
@@ -227,3 +231,43 @@ body:has(.ceremony-home) > .site-content { max-width: none; }
 
 /* Preserve the full proportions of the national coat of arms in every brand slot. */
 img.brand-mark.arpa-brand-mark { object-fit: contain; border: 0; border-radius: 0; background: transparent; }
+
+/* Hall plan (components/hall-plan.tsx): navy floor, gold accents, highlighted participant table. */
+.hall-plan { margin: 0; }
+.hall-plan-scroll { overflow-x: auto; border-radius: 18px; border: 1px solid #b89a56; background: #101e35; -webkit-overflow-scrolling: touch; }
+.hall-plan-scroll:focus-visible { outline: 2px solid #b89a56; outline-offset: 2px; }
+.hall-plan-scroll svg { display: block; width: 100%; height: auto; min-width: 560px; font-family: "Segoe UI", Arial, sans-serif; }
+.hall-plan-floor { fill: #101e35; }
+.hall-plan-stage { fill: #c9aa63; }
+.hall-plan-stage-label { fill: #101e35; font-family: Georgia, 'Times New Roman', serif; font-size: 32px; letter-spacing: 8px; text-anchor: middle; }
+.hall-plan-path { fill: #1b2d4d; }
+.hall-plan-path-line { stroke: rgba(229, 213, 174, .25); stroke-width: 3; stroke-dasharray: 10 12; }
+.hall-plan-area-label { fill: #c5af7d; font-size: 24px; letter-spacing: 2px; }
+.hall-plan-door { fill: #e5d5ae; }
+.hall-plan-entry-dot { fill: #e5d5ae; stroke: #101e35; stroke-width: 5; }
+.hall-plan-entry text { fill: #faf8f1; font-size: 26px; font-weight: 700; }
+.hall-plan-entry .hall-plan-entry-sub { fill: #c5af7d; font-size: 22px; font-weight: 400; }
+.hall-plan-entry .hall-plan-area-label { font-size: 22px; font-weight: 400; fill: #c5af7d; }
+.hall-plan-table circle { fill: rgba(250, 248, 241, .05); stroke: rgba(229, 213, 174, .35); stroke-width: 2; }
+.hall-plan-table.is-vip circle { stroke: #c9aa63; stroke-width: 4; fill: rgba(201, 170, 99, .12); }
+.hall-plan-table-label { fill: rgba(250, 248, 241, .75); font-size: 26px; font-weight: 600; text-anchor: middle; }
+.hall-plan-table.is-vip .hall-plan-table-label { font-size: 21px; fill: #e5d5ae; }
+.hall-plan-table-caption { fill: #c5af7d; font-size: 16px; text-anchor: middle; }
+.hall-plan-table.is-active circle { fill: #d4b46a; stroke: #faf8f1; stroke-width: 5; }
+.hall-plan-table.is-active .hall-plan-table-label { fill: #101e35; font-weight: 800; }
+.hall-plan-table.is-active .hall-plan-pulse { fill: none; stroke: #e5c97f; stroke-width: 4; transform-box: fill-box; transform-origin: center; animation: hall-plan-pulse 1.8s ease-out infinite; }
+.hall-plan-route { fill: none; stroke: #e5c97f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 12; animation: hall-plan-route 1.4s linear infinite; }
+.hall-plan-callout rect { fill: #faf8f1; stroke: #c9aa63; stroke-width: 3; }
+.hall-plan-callout text { fill: #101e35; font-size: 20px; font-weight: 800; text-anchor: middle; }
+.hall-plan-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .75rem; color: #475066; font-size: .75rem; }
+.hall-plan-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.hall-plan-legend i { display: inline-block; width: .85rem; height: .85rem; border-radius: 999px; border: 1.5px solid #8d97ab; }
+.hall-plan-legend i.is-vip { border: 2.5px solid #b89a56; }
+.hall-plan-legend i.is-active { border-color: #faf8f1; background: #d4b46a; box-shadow: 0 0 0 1.5px #b89a56; }
+.hall-plan-legend .hall-plan-note { width: 100%; color: #7a8295; }
+@keyframes hall-plan-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes hall-plan-route { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) {
+  .hall-plan-table.is-active .hall-plan-pulse, .hall-plan-route { animation: none; }
+  .hall-plan-table.is-active .hall-plan-pulse { transform: scale(1.35); opacity: .6; }
+}

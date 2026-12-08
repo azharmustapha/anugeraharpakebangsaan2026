@@ -20,9 +20,9 @@ test('new ARPA database starts without a fictional active event and retains prot
     await db.query('INSERT INTO public.admin_users(user_id) VALUES ($1)', [admin]);
     await db.exec('SET ROLE authenticated');
     await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [admin]);
-    const row = (await db.query("SELECT public.create_event('Anugerah ARPA Kebangsaan 2026','','2026-12-03','20:00','Dewan Ujian','ARPA-TEST') AS event")).rows[0].event;
-    assert.equal(row.tema, 'Anugerah ARPA Kebangsaan 2026');
-    assert.equal(row.penganjur, 'Urus Setia Anugerah ARPA');
+    const row = (await db.query("SELECT public.create_event('Majlis Pengiktirafan ARPA 2026','','2026-12-03','20:00','Dewan Ujian','ARPA-TEST') AS event")).rows[0].event;
+    assert.equal(row.tema, 'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026');
+    assert.equal(row.penganjur, 'Urus Setia Majlis Pengiktirafan ARPA');
     await db.exec('RESET ROLE; SET ROLE anon');
     await db.query("SELECT set_config('request.jwt.claim.sub','',false)");
     await assert.rejects(db.query('SELECT * FROM public.admin_users'), { code: '42501' });

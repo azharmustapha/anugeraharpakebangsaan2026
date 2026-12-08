@@ -20,9 +20,9 @@ export function PassportCard({ data, cardRef }: { data: PassportData; cardRef?: 
 
   return (
     <div ref={cardRef} className="attendance-card" aria-label="Tiket kehadiran digital">
-      <div className="attendance-card-brand"><div data-passport-logo className="flex items-center gap-3"><BrandLogo /><strong>Urus Setia Anugerah ARPA</strong></div><span>Tiket digital<Award aria-hidden="true" /></span></div>
+      <div className="attendance-card-brand"><div data-passport-logo className="flex items-center gap-3"><BrandLogo /><strong>Urus Setia Majlis Pengiktirafan ARPA</strong></div><span>Tiket digital<Award aria-hidden="true" /></span></div>
       <div className="attendance-card-top" data-passport-theme>
-        <Image src="/arpa-invitation.svg" alt="Anugerah ARPA Kebangsaan 2026" width={2400} height={889} unoptimized className="attendance-card-header-image" />
+        <Image src="/arpa-invitation.svg" alt="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026" width={2400} height={889} unoptimized className="attendance-card-header-image" />
       </div>
       <div className="attendance-card-main">
         <p className="attendance-verified"><CheckCircle2 aria-hidden="true" className="size-4" />Kehadiran disahkan</p>

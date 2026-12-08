@@ -38,7 +38,7 @@ export function SiteNavbar() {
         <div className="flex min-h-20 items-center justify-between gap-3">
           <Link href="/" onClick={() => setOpenPath(null)} className="flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-[#101e35]">
             <BrandLogo />
-            <span className="navbar-wordmark"><span>Anugerah ARPA</span><small>Kebangsaan 2026</small></span>
+            <span className="navbar-wordmark" title="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026"><span>Majlis Pengiktirafan ARPA</span><small>Tahun 2026</small></span>
           </Link>
           <div className="hidden items-center gap-1 lg:flex">{navigationLinks()}</div>
           <button type="button" aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}

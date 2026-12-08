@@ -84,7 +84,7 @@ export function SimpleDrawView({ draw, projector = false }: { draw: DrawState; p
       </div>
     </header>
 
-    <div className="lucky-heading"><div className="lucky-event"><span className="lucky-event-mark" aria-hidden="true">ARPA<span>2026</span></span><div><p>Anugerah ARPA Kebangsaan 2026</p><h1>Cabutan bertuah</h1></div></div><p className="lucky-session">{session?.tajuk ?? 'Anugerah ARPA Kebangsaan 2026'}</p></div>
+    <div className="lucky-heading"><div className="lucky-event"><span className="lucky-event-mark" aria-hidden="true">ARPA<span>2026</span></span><div><p>Majlis Pengiktirafan ARPA 2026</p><h1>Cabutan bertuah</h1></div></div><p className="lucky-session">{session?.tajuk ?? 'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026'}</p></div>
 
     {draw.error && <div className="lucky-alert" role="alert">{draw.error}{!session && !draw.loading && <button type="button" onClick={()=>window.location.reload()}>Cuba semula</button>}</div>}
     {draw.notice && !projector && <p className="lucky-notice" role="status"><Check aria-hidden="true" />{draw.notice}</p>}
@@ -101,7 +101,7 @@ export function SimpleDrawView({ draw, projector = false }: { draw: DrawState; p
             idleMessage={projector ? 'Nantikan nombor bertuah anda' : 'Mulakan cabutan untuk melihat pemenang'} />
           {onStage && !playback && <p className="lucky-winner-caption"><Trophy aria-hidden="true" />{onStage.status_pemenang === 'menunggu' ? 'Menunggu pengesahan admin' : 'Pemenang cabutan bertuah'}</p>}
         </div>
-        <div className="lucky-stage-bottom"><span>{playback ? 'Nombor sedang bergilir…' : finished ? 'Terima kasih atas penyertaan anda' : 'Semoga berjaya kepada semua hadirin'}</span><span>Anugerah ARPA 2026</span></div>
+        <div className="lucky-stage-bottom"><span>{playback ? 'Nombor sedang bergilir…' : finished ? 'Terima kasih atas penyertaan anda' : 'Semoga berjaya kepada semua hadirin'}</span><span>Majlis Pengiktirafan ARPA 2026</span></div>
       </section>
 
       {!projector && <aside className="lucky-console" aria-label="Kawalan cabutan">
@@ -130,7 +130,7 @@ export function SimpleDrawView({ draw, projector = false }: { draw: DrawState; p
     </div>
 
     {projector && <section className="lucky-recent" aria-label="Pemenang terkini"><div className="lucky-recent-title"><Trophy aria-hidden="true" /><span>Pemenang<br />terkini</span></div>{recent.length ? recent.map(row=><div className="lucky-recent-person" key={row.id}><strong>{formatDrawNumber(row.no_pasport)}</strong><span>{row.nama_pegawai}</span></div>) : <p>Siapakah pemenang pertama kita?</p>}</section>}
-    <footer className="lucky-footer"><span>{projector ? 'Nombor dan nama pemenang dipaparkan selepas setiap cabutan.' : 'Peserta yang sudah hadir layak kecuali yang ditandakan dalam Pengecualian cabutan bertuah. Pemenang terdahulu dikecualikan.'}</span><span>Urus Setia Anugerah ARPA</span></footer>
+    <footer className="lucky-footer"><span>{projector ? 'Nombor dan nama pemenang dipaparkan selepas setiap cabutan.' : 'Peserta yang sudah hadir layak kecuali yang ditandakan dalam Pengecualian cabutan bertuah. Pemenang terdahulu dikecualikan.'}</span><span>Urus Setia Majlis Pengiktirafan ARPA</span></footer>
 
     {showHistory && <div className="lucky-history-backdrop" onClick={closeHistory}><section id="lucky-history" className="lucky-history" role="dialog" aria-modal="true" aria-labelledby="lucky-history-title" onClick={event=>event.stopPropagation()}><HistoryDialog draw={draw} onClose={closeHistory} /></section></div>}
   </main>;

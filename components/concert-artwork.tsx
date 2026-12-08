@@ -9,5 +9,5 @@ export function ConcertArtwork() {
 }
 
 export function ConcertRibbon() {
-  return <div className="concert-ribbon"><span><Award aria-hidden="true" />Anugerah ARPA Kebangsaan 2026</span><MusicWave /><span>Mengiktiraf kecemerlangan.</span></div>;
+  return <div className="concert-ribbon"><span><Award aria-hidden="true" />Majlis Pengiktirafan ARPA 2026</span><MusicWave /><span>Mengiktiraf kecemerlangan.</span></div>;
 }

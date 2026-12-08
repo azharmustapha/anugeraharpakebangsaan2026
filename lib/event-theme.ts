@@ -1,4 +1,4 @@
-export const DEFAULT_EVENT_THEME = 'Anugerah ARPA Kebangsaan 2026';
+export const DEFAULT_EVENT_THEME = 'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026';
 
 // Kept for historical session metadata and existing saved cards.
 export const METAMORFOSIS_THEME_IMAGE = '/metamorfosis.png';

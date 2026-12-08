@@ -14,7 +14,7 @@ export async function passportToPdf(card: HTMLElement): Promise<Uint8Array> {
   const margin = 12;
 
   const pdf = await PDFDocument.create();
-  pdf.setTitle('Kad Kehadiran ARPA | Anugerah ARPA Kebangsaan 2026');
+  pdf.setTitle('Kad Kehadiran ARPA | Majlis Pengiktirafan ARPA 2026');
   const image = await pdf.embedPng(png);
   const page = pdf.addPage([width + margin * 2, height + margin * 2]);
   page.drawImage(image, { x: margin, y: margin, width, height });

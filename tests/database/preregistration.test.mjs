@@ -57,8 +57,8 @@ test('opt-in demo seeds an explicitly labeled ARPA example without historical br
   try {
     const seeded = (await db.query('SELECT * FROM public.perhimpunan WHERE id=$1', [event])).rows[0];
     assert.equal(seeded.kod_sesi, 'ARPA-DEMO');
-    assert.equal(seeded.penganjur, 'Urus Setia Anugerah ARPA');
-    assert.equal(seeded.tema, 'Anugerah ARPA Kebangsaan 2026');
+    assert.equal(seeded.penganjur, 'Urus Setia Majlis Pengiktirafan ARPA');
+    assert.equal(seeded.tema, 'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026');
     assert.match(seeded.tajuk, /contoh/i);
     const agenda = (await db.query('SELECT * FROM public.atur_cara WHERE perhimpunan_id=$1', [event])).rows;
     assert.equal(agenda.length, 6);
@@ -209,11 +209,11 @@ for (const clean of [false, true]) {
       assert.equal(after.kod_sesi, before.kod_sesi);
       assert.equal(after.status_aktif, before.status_aktif);
       assert.equal(after.tajuk, 'Updated');
-      assert.equal(after.penganjur, clean ? 'Urus Setia Anugerah ARPA' : 'Kelab JPA');
+      assert.equal(after.penganjur, 'Urus Setia Majlis Pengiktirafan ARPA');
       await role(db, 'authenticated', member, () => assert.rejects(db.query("SELECT public.update_event_details($1,'Forged',null,current_date,'08:00','Hall')", [event]), { code: '42501' }));
       const created = await role(db, 'authenticated', admin, async () => (await db.query("SELECT public.create_event('New',null,current_date,'08:00','Hall','NEW') AS event")).rows[0].event);
-      assert.equal(created.penganjur, clean ? 'Urus Setia Anugerah ARPA' : 'Kelab JPA');
-      assert.equal(created.tema, clean ? 'Anugerah ARPA Kebangsaan 2026' : 'White & Denim');
+      assert.equal(created.penganjur, 'Urus Setia Majlis Pengiktirafan ARPA');
+      assert.equal(created.tema, 'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026');
     } finally { await db.close(); }
   });
 

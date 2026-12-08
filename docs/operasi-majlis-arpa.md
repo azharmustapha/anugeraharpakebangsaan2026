@@ -1,11 +1,11 @@
-# Operasi majlis Anugerah ARPA Kebangsaan 2026
+# Operasi Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026
 
 Panduan untuk pegawai pendaftar dan urus setia. Semua urus setia menggunakan akaun Supabase Auth yang disahkan e-mel dan berada dalam allowlist `admin_users`. Tiada peranan berasingan atau akaun awam untuk peserta.
 
 ## Sebelum majlis
 
 1. Log masuk di `/admin/login`. Sesi log masuk disimpan dalam cookie selamat selama tujuh hari dan diperbaharui secara automatik.
-2. Buka **Daftar sesi** (`/admin/sesi-baru`) dan isi tajuk, tema, tarikh, masa mula, lokasi dan kod sesi yang unik dan pendek. Penganjur ditetapkan sebagai Urus Setia Anugerah ARPA dan tema lalai ialah Anugerah ARPA Kebangsaan 2026.
+2. Buka **Daftar sesi** (`/admin/sesi-baru`) dan isi tajuk, tema, tarikh, masa mula, lokasi dan kod sesi yang unik dan pendek. Penganjur ditetapkan sebagai Urus Setia Majlis Pengiktirafan ARPA dan tema lalai ialah Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026.
 3. Tiada tetapan meja pada sesi. Susunan meja disediakan secara manual oleh urus setia dalam Excel prapendaftaran (lajur `NO. MEJA`); lihat **Susunan meja manual** di bawah.
 4. Pemasangan baharu tidak mempunyai sesi demo. Semak semula tajuk, tarikh dan lokasi sebelum mengedarkan QR.
 5. Buka `/admin/peserta`, pilih sesi dan pradaftar jemputan. Jumlah dipradaftar ialah senarai jemputan, bukan jumlah hadir.
@@ -25,6 +25,16 @@ Muat turun **templat Excel** pada skrin Peserta. Lajurnya ialah `NAMA PENUH`, `J
 3. Semasa pengesahan kehadiran (kendiri atau kaunter), meja disalin daripada prapendaftaran ke tiket. Tiada agihan rawak dan tiada had kapasiti meja; aplikasi tidak menyemak bilangan peserta semeja, jadi pastikan susunan dalam Excel betul.
 4. Untuk menukar meja, termasuk pada hari majlis, edit peserta di `/admin/peserta` dan kemas kini **No. meja**. Jika peserta sudah hadir, tiket dan semakan QR memaparkan meja baharu serta-merta. Kosongkan medan untuk membuang meja.
 5. Tiket, PNG/PDF dan `/admin/imbas` memaparkan meja hanya jika ada nilai.
+
+### Pelan dewan (lokasi meja)
+
+Jika no. meja peserta sepadan dengan meja dalam pelan dewan, tiket `/kad/[token]` memaparkan butang **Lihat lokasi meja**. Butang ini membuka pelan dengan meja peserta bercahaya emas dan laluan dari pintu masuk. Pelan tidak dimasukkan ke dalam PNG/PDF. Jika tiada padanan, tiket hanya memaparkan no. meja seperti biasa.
+
+1. Pelan semasa ialah **sementara**, berdasarkan lakaran tangan: pentas di hadapan, laluan tengah, Laluan Masuk dan Pintu Masuk di bawah kiri, 60 meja bulat.
+2. Penomboran sementara (menunggu pengesahan urus setia): **VIP 1–8** dari kiri ke kanan, barisan hadapan dahulu (VIP 1–4 hadapan, VIP 5–8 belakang); **blok kiri 1–24** dan **blok kanan 25–52**, setiap blok dari hadapan ke belakang, kiri ke kanan.
+3. Isi `NO. MEJA` dalam Excel dengan label yang sama, contohnya `12` atau `VIP 3`. Padanan tidak mengira huruf besar/kecil, ruang atau awalan "Meja" (`meja 12`, `VIP3` juga sepadan).
+4. Buka **Pelan dewan** (`/admin/pelan`) untuk melihat pelan penuh, bilangan peserta dipradaftar setiap meja dan senarai no. meja yang **tidak sepadan** dengan pelan (biasanya salah ejaan). Medan **Pratonton meja peserta** menunjukkan paparan yang dilihat peserta.
+5. Untuk mengubah susun atur atau penomboran, edit senarai `tables` (label, x, y, jenis) serta kedudukan pentas, laluan dan pintu dalam `lib/hall-layout.ts`; panduan ada dalam komen fail tersebut. Jalankan `npm test` (ujian label unik dan tiada pertindihan), semak `/admin/pelan`, kemudian deploy. Tiada perubahan database diperlukan.
 
 Format yang diterima termasuk `.xlsx`, `.xls`, `.xlsm` dan `.xlsb`. CSV tidak diterima. Had satu fail ialah 2 MB dan 1–1,000 peserta. Fail berkata laluan perlu disimpan semula tanpa kata laluan. Formula mesti ditampal sebagai nilai; makro tidak dijalankan.
 

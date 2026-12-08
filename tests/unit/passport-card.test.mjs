@@ -57,6 +57,6 @@ test('ticket shows the secretariat table only when one is assigned', async () =>
 test('attendance card does not expose private identity fields or retired folder content', async () => {
   const html = await renderCard();
   for (const text of ['001231101234', 'private@example.com', 'drive.google', 'BRSA', 'META AIRLINES', 'Boarding Pass']) assert.ok(!html.includes(text), text);
-  assert.match(html, /<strong>Urus Setia Anugerah ARPA<\/strong>/);
+  assert.match(html, /<strong>Urus Setia Majlis Pengiktirafan ARPA<\/strong>/);
   assert.match(html, /Tiket Kehadiran/);
 });

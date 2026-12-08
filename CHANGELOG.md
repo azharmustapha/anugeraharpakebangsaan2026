@@ -1,5 +1,18 @@
 # Log Perubahan (Changelog)
 
+## 8 Disember 2026 — Pelan dewan: lokasi meja peserta
+
+- Butang **Lihat lokasi meja** pada tiket `/kad/[token]` (hanya jika no. meja sepadan dengan pelan) membuka pelan dewan SVG: meja peserta bercahaya emas, label "Meja anda" dan laluan dari pintu masuk. Animasi dimatikan jika pengguna memilih kurang gerakan. Pelan tidak dimasukkan ke PNG/PDF.
+- Halaman baharu `/admin/pelan` (modul **Pelan dewan**): pelan penuh dengan bilangan peserta dipradaftar setiap meja, pratonton meja peserta dan senarai no. meja prapendaftaran yang tidak sepadan dengan pelan.
+- Susun atur sementara daripada lakaran tangan disimpan dalam `lib/hall-layout.ts` (60 meja: VIP 1–8, blok kiri 1–24, blok kanan 25–52; penomboran menunggu pengesahan). Tiada perubahan database.
+
+## 8 Disember 2026 — Nama majlis: Majlis Pengiktirafan ARPA
+
+- Nama majlis ditukar daripada "Anugerah ARPA Kebangsaan 2026" kepada **Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026** pada metadata, laman utama, navbar, footer, log masuk, pentadbiran, kaunter, tiket, PNG/PDF, tayangan, cabutan bertuah dan karya seni (`arpa-invitation.svg`, `arpa-banner.svg`). Bentuk ringkas **Majlis Pengiktirafan ARPA 2026** digunakan di ruang sempit (tajuk PDF/kongsi, reben, skrin cabutan).
+- Penganjur kini **Urus Setia Majlis Pengiktirafan ARPA**. Nama pada tiket dibenarkan berbalut ke baris kedua; wordmark navbar dikecilkan pada skrin ≤400px.
+- Migrasi 23 juga menukar nilai lalai penganjur dan tema `create_event`/`update_event_details` serta lalai lajur `perhimpunan.penganjur`. Sesi sedia ada tidak dikemas kini secara pukal.
+- Nama repositori, pakej, projek Vercel, cookie dan pengecam teknikal tidak berubah.
+
 ## 8 Disember 2026 — Kementerian/Agensi dan susunan meja manual
 
 - Label **Bahagian / Unit** ditukar kepada **Kementerian/Agensi** pada templat Excel, borang dan jadual peserta, carian, kaunter, dashboard, tiket, laporan Excel dan mesej pengesahan. Nama lajur database `bahagian_unit` dikekalkan. Header Excel lama (`BAHAGIAN`, `BAHAGIAN / UNIT`, `UNIT`) masih diterima.

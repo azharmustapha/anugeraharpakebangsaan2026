@@ -75,7 +75,7 @@ function AdminLoginForm() {
       <div className="mb-6"><ConcertRibbon /></div>
       <header className="mb-6">
         <h1 className="text-3xl font-bold tracking-tight text-[#101e35]">Log masuk pentadbir</h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">Urus sesi majlis, atur cara dan rekod kehadiran Anugerah ARPA Kebangsaan 2026 menggunakan akaun urus setia anda.</p>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">Urus sesi majlis, atur cara dan rekod kehadiran Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026 menggunakan akaun urus setia anda.</p>
       </header>
       <div className="denim-panel p-6 sm:p-8">
         {reason && <div id="login-error" role="alert" className="mb-6 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm leading-relaxed text-red-700">

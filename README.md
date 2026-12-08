@@ -1,6 +1,6 @@
 # anugeraharpakebangsaan2026
 
-Aplikasi kehadiran dan urus setia **Anugerah ARPA Kebangsaan 2026**, majlis anugerah rasmi untuk jemputan, VIP dan VVIP.
+Aplikasi kehadiran dan urus setia **Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026**, majlis pengiktirafan rasmi untuk jemputan, VIP dan VVIP. Nama repositori, pakej dan projek Vercel kekal `anugeraharpakebangsaan2026`.
 
 ## Fungsi
 

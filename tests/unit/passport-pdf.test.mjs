@@ -44,7 +44,7 @@ test('downloaded passport PDF contains its image and a clickable link exactly ov
   assert.equal(typeof exportPdf, 'function', 'PDF export is available');
   const bytes = await exportPdf(cardFixture());
   const pdf = await pdfLib.PDFDocument.load(bytes);
-  assert.equal(pdf.getTitle(), 'Kad Kehadiran ARPA | Anugerah ARPA Kebangsaan 2026');
+  assert.equal(pdf.getTitle(), 'Kad Kehadiran ARPA | Majlis Pengiktirafan ARPA 2026');
   assert.equal(pdf.getPageCount(), 1);
   const page = pdf.getPage(0);
   assert.deepEqual(page.getSize(), { width: 384, height: 744 });

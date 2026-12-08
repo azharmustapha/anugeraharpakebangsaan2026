@@ -1,5 +1,5 @@
 -- ==============================================================================
--- Skema Pangkalan Data: Anugerah ARPA Kebangsaan 2026 (PostgreSQL / Supabase)
+-- Skema Pangkalan Data: Majlis Pengiktirafan ARPA Tahun 2026 (PostgreSQL / Supabase)
 -- Fail: supabase/schema.sql
 -- ==============================================================================
 
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS perhimpunan (
     tarikh DATE NOT NULL,
     masa_mula TEXT NOT NULL,
     lokasi TEXT NOT NULL,
-    penganjur TEXT NOT NULL DEFAULT 'Urus Setia Anugerah ARPA',
+    penganjur TEXT NOT NULL DEFAULT 'Urus Setia Majlis Pengiktirafan ARPA',
     kod_sesi TEXT UNIQUE NOT NULL,
     status_aktif BOOLEAN DEFAULT true,
     dicipta_pada TIMESTAMPTZ DEFAULT now()
@@ -268,8 +268,8 @@ IF current_setting('app.seed_demo', true) = 'true' AND NOT EXISTS (SELECT 1 FROM
 INSERT INTO perhimpunan (id, tajuk, tema, tarikh, masa_mula, lokasi, kod_sesi, status_aktif)
 VALUES (
     'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d',
-    'Contoh Anugerah ARPA Kebangsaan 2026',
-    'Anugerah ARPA Kebangsaan 2026',
+    'Contoh Majlis Pengiktirafan ARPA Tahun 2026',
+    'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026',
     '2026-10-27',
     '08:30:00',
     'Contoh Dewan Majlis',
@@ -312,7 +312,7 @@ VALUES
     '09:00',
     '09:45',
     'Ucapan Penganjur',
-    'Contoh ucapan wakil Urus Setia Anugerah ARPA',
+    'Contoh ucapan wakil Urus Setia Majlis Pengiktirafan ARPA',
     4,
     false
 ),
@@ -1983,5 +1983,49 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
 $$;
 REVOKE ALL ON FUNCTION public.get_passport(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_passport(text) TO anon,authenticated;
+
+-- Event renamed to Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026.
+-- New defaults only: existing event rows keep their saved title, theme and organiser.
+ALTER TABLE public.perhimpunan ALTER COLUMN penganjur SET DEFAULT 'Urus Setia Majlis Pengiktirafan ARPA';
+
+CREATE OR REPLACE FUNCTION public.update_event_details(event_id uuid,event_title text,event_theme text,event_date date,start_time text,venue text)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  IF NOT public.is_admin() THEN RAISE EXCEPTION 'Akses pentadbir diperlukan.' USING ERRCODE='42501'; END IF;
+  IF event_title IS NULL OR char_length(btrim(event_title)) NOT BETWEEN 1 AND 200
+    OR event_date IS NULL OR venue IS NULL OR char_length(btrim(venue)) NOT BETWEEN 1 AND 200
+    OR char_length(coalesce(event_theme,''))>500
+    OR start_time IS NULL OR start_time !~ '^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' THEN
+    RAISE EXCEPTION 'Maklumat sesi tidak sah.' USING ERRCODE='22023';
+  END IF;
+  UPDATE public.perhimpunan SET tajuk=btrim(event_title),
+    tema=coalesce(nullif(btrim(event_theme),''),'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026'),
+    tarikh=event_date,masa_mula=start_time::time,lokasi=btrim(venue),penganjur='Urus Setia Majlis Pengiktirafan ARPA' WHERE id=event_id;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Sesi tidak ditemui.' USING ERRCODE='P0002'; END IF;
+END $$;
+
+CREATE OR REPLACE FUNCTION public.create_event(event_title text,event_theme text,event_date date,start_time text,venue text,session_code text)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE created_event public.perhimpunan;
+BEGIN
+  IF NOT public.is_admin() THEN RAISE EXCEPTION 'Akses pentadbir diperlukan.' USING ERRCODE='42501'; END IF;
+  IF event_title IS NULL OR char_length(btrim(event_title)) NOT BETWEEN 1 AND 200
+    OR event_date IS NULL OR venue IS NULL OR char_length(btrim(venue)) NOT BETWEEN 1 AND 200
+    OR session_code IS NULL OR char_length(btrim(session_code)) NOT BETWEEN 1 AND 80
+    OR char_length(coalesce(event_theme,''))>500
+    OR start_time IS NULL OR start_time !~ '^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$' THEN
+    RAISE EXCEPTION 'Maklumat sesi tidak sah.' USING ERRCODE='22023';
+  END IF;
+  PERFORM pg_advisory_xact_lock(20261007,1);
+  UPDATE public.perhimpunan SET status_aktif=false WHERE status_aktif;
+  INSERT INTO public.perhimpunan(tajuk,tema,tarikh,masa_mula,lokasi,kod_sesi,status_aktif,penganjur)
+    VALUES (btrim(event_title),coalesce(nullif(btrim(event_theme),''),'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026'),
+      event_date,start_time::time,btrim(venue),upper(btrim(session_code)),true,'Urus Setia Majlis Pengiktirafan ARPA') RETURNING * INTO created_event;
+  RETURN to_jsonb(created_event);
+END $$;
+REVOKE ALL ON FUNCTION public.update_event_details(uuid,text,text,date,text,text),
+  public.create_event(text,text,date,text,text,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.update_event_details(uuid,text,text,date,text,text),
+  public.create_event(text,text,date,text,text,text) TO authenticated;
 NOTIFY pgrst,'reload schema';
 COMMIT;

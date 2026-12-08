@@ -15,5 +15,5 @@ test('text themes, including METAMORFOSIS, retain their text representation', ()
 });
 
 test('optional blank themes use the ARPA awards default', () => {
-  for (const value of [null, undefined, '', ' \n ']) assert.deepEqual(resolveEventTheme(value), { kind: 'text', text: 'Anugerah ARPA Kebangsaan 2026' });
+  for (const value of [null, undefined, '', ' \n ']) assert.deepEqual(resolveEventTheme(value), { kind: 'text', text: 'Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026' });
 });

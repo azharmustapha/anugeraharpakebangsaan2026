@@ -68,7 +68,7 @@ export default function CheckInDeskPage() {
     setScanning(false); setBusy(true); setError(''); setPreview(null); setVerified(null);
     try {
       const token = extractCardToken(value, window.location.origin);
-      if (!token) throw new Error('QR tidak sah. Gunakan QR Tiket Kehadiran Urus Setia Anugerah ARPA atau token kad asal.');
+      if (!token) throw new Error('QR tidak sah. Gunakan QR Tiket Kehadiran Majlis Pengiktirafan ARPA 2026 atau token kad asal.');
       const client = getBrowserSupabase();
       const event = await findRegistrationSession(client, null);
       if (!event) throw new Error('Tiada sesi aktif untuk semakan kad.');

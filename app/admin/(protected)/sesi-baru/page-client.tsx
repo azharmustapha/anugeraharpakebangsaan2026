@@ -14,8 +14,8 @@ export default function TambahSesiPage() {
     const router = useRouter();
     const [mesej, setMesej] = useState<{ jenis: 'sukses' | 'ralat'; teks: string } | null>(null);
 
-    const [tajuk, setTajuk] = useState('Anugerah ARPA Kebangsaan 2026');
-    const [tema, setTema] = useState('Anugerah ARPA Kebangsaan 2026');
+    const [tajuk, setTajuk] = useState('Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026');
+    const [tema, setTema] = useState('Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026');
 
     const [tarikh, setTarikh] = useState(() => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }));
     const [masaMula, setMasaMula] = useState('08:30:00');
@@ -66,14 +66,14 @@ export default function TambahSesiPage() {
                     <form onSubmit={handleTambahSesi} className="space-y-6">
                         <div>
                             <label className="block text-xs font-bold text-slate-500 mb-2 ml-1">Tajuk Majlis</label>
-                            <input type="text" required maxLength={200} placeholder="Cth: Anugerah ARPA Kebangsaan 2026" value={tajuk} onChange={(e) => setTajuk(e.target.value)}
+                            <input type="text" required maxLength={200} placeholder="Cth: Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026" value={tajuk} onChange={(e) => setTajuk(e.target.value)}
                                 className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus:outline-none focus:border-black transition-all" />
                         </div>
                         <fieldset disabled={saving} className="min-w-0">
                             <legend className="mb-3 text-sm font-semibold">Tema majlis</legend>
                             <label htmlFor="session-theme" className="sr-only">Tema</label>
                             <textarea id="session-theme" rows={2} maxLength={500} value={tema} onChange={e => setTema(e.target.value)} className="registration-input min-h-24" />
-                            <p className="mt-2 text-xs text-slate-500">Anjuran Urus Setia Anugerah ARPA. Tema lalai: Anugerah ARPA Kebangsaan 2026.</p>
+                            <p className="mt-2 text-xs text-slate-500">Anjuran Urus Setia Majlis Pengiktirafan ARPA. Tema lalai: Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026.</p>
                             <EventTheme tema={selectedTheme} label="Pratonton tema" />
                         </fieldset>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

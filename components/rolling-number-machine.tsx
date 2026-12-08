@@ -40,7 +40,7 @@ export default function RollingNumberMachine({ drawId, candidates, winner, onCom
       <div className="rolling-machine-digits" aria-label={`Nombor peserta ${number}`}>
         {Array.from(number).map((digit, index) => <span className="rolling-machine-reel" key={index}><strong key={`${drawId}-${digit}`}>{digit}</strong></span>)}
       </div>
-      <div className="rolling-machine-person" aria-live="off"><h3>{person?.nama_pegawai || (preparing ? 'Menyediakan cabutan…' : rolling ? 'Cabutan sedang berlangsung…' : idleMessage)}</h3><p>{person?.bahagian_unit || 'Anugerah ARPA Kebangsaan 2026'}</p></div>
+      <div className="rolling-machine-person" aria-live="off"><h3>{person?.nama_pegawai || (preparing ? 'Menyediakan cabutan…' : rolling ? 'Cabutan sedang berlangsung…' : idleMessage)}</h3><p>{person?.bahagian_unit || 'Majlis Pengiktirafan ARPA 2026'}</p></div>
     </div>
     <p className="rolling-machine-duration">{rolling ? 'Rolling selama 2 saat' : winner ? 'No. Peserta dan nama pemenang' : 'Nombor dan nama hadirin akan dipaparkan di sini'}</p>
     <span className="rolling-machine-announcement" role="status" aria-live="polite" aria-atomic="true">{rolling ? 'Cabutan sedang berlangsung selama dua saat.' : winner ? `Pemenang nombor ${number}, ${winner.nama_pegawai}, ${winner.bahagian_unit}.` : label}</span>

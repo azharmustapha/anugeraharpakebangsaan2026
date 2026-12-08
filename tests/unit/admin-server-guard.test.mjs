@@ -45,7 +45,7 @@ test('every protected page verifies admin access before returning its UI', async
   const root = new URL('../../app/admin/(protected)/', import.meta.url);
   const files = await readdir(root, { recursive: true });
   const pages = files.filter(file => /(^|[/\\])page\.tsx$/.test(file));
-  assert.equal(pages.length, 8);
+  assert.equal(pages.length, 9);
   const require = createRequire(import.meta.url);
   for (const file of pages) {
     const source = await readFile(new URL(file.replaceAll('\\', '/'), root), 'utf8');

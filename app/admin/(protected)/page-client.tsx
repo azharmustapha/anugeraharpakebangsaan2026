@@ -73,7 +73,7 @@ export default function AdminPage() {
   return <main className="min-h-[calc(100svh-8rem)] px-4 py-7 text-[#101e35] sm:px-6 lg:px-10 lg:py-10">
     <div className="mx-auto max-w-7xl space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-5">
-        <div><p className="mb-1.5 text-sm font-medium text-slate-500">Urus Setia Anugerah ARPA Kebangsaan 2026</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Dashboard Admin</h1><p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-500">Pantau jemputan, pengesahan kehadiran dan perjalanan sesi majlis.</p></div>
+        <div><p className="mb-1.5 text-sm font-medium text-slate-500">Urus Setia Majlis Pengiktirafan ARPA</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Dashboard Admin</h1><p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-500">Pantau jemputan, pengesahan kehadiran dan perjalanan sesi majlis.</p></div>
         <div className="flex flex-wrap items-center gap-2"><Link href="/admin/sesi-baru" className="primary-action"><PlusCircle className="size-4" />Daftar sesi</Link></div>
       </header>
       <AdminModuleNav onLogout={logout} loggingOut={saving} />

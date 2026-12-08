@@ -7,8 +7,8 @@ import { SiteFooter } from '@/components/site-footer';
 
 
 export const metadata: Metadata = {
-  title: "Anugerah ARPA Kebangsaan 2026 | Urus Setia Anugerah ARPA",
-  description: "Sahkan kehadiran dan dapatkan kad digital bagi Anugerah ARPA Kebangsaan 2026.",
+  title: "Majlis Pengiktirafan ARPA 2026 | Agenda Reformasi Perkhidmatan Awam",
+  description: "Sahkan kehadiran dan dapatkan kad digital bagi Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026.",
   referrer: 'no-referrer',
 };
 

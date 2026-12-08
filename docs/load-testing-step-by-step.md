@@ -1,4 +1,4 @@
-# Langkah ujian beban pada Windows — Anugerah ARPA Kebangsaan 2026
+# Langkah ujian beban pada Windows — Majlis Pengiktirafan ARPA 2026
 
 Panduan semasa: 27 Oktober 2026. Contoh ini ialah baseline HTTP yang **belum menjadi bukti kapasiti staging**. Ia menyediakan prapendaftaran melalui admin sekali, kemudian membuat pengesahan awam, retry, bacaan kad dan polling. Gunakan [pelan lengkap 100–400](load-testing-100-400.md) untuk campuran trafik, ketahanan, cabutan dan ambang penerimaan penuh.
 

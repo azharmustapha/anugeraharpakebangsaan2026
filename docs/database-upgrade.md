@@ -1,4 +1,4 @@
-# Naik taraf database Anugerah ARPA Kebangsaan 2026
+# Naik taraf database Majlis Pengiktirafan ARPA 2026
 
 > **Status hosted (8 Disember 2026):** semua migrasi hingga `20261204021421_shared_rate_limits.sql` telah wujud pada database produksi ARPA, digest `APP_SECURITY_SECRET` telah didaftarkan dan `enable-rate-limit-gateway.sql` telah diaktifkan. Catatan "belum diterapkan pada hosted" di bawah ialah sejarah. Jadual `supabase_migrations.schema_migrations` tidak lengkap kerana database dipasang daripada `schema.sql`; semak kewujudan objek, bukan sejarah migrasi sahaja.
 
@@ -72,7 +72,7 @@ Database baharu menggunakan `supabase/schema.sql`, yang mengandungi kontrak akhi
 20. `20261203090000_ticket_seating.sql`
 21. `20261204020149_explicit_table_rls.sql`
 22. `20261204021421_shared_rate_limits.sql`
-23. `20261208100000_manual_table_seating.sql` (belum diterapkan pada hosted)
+23. `20261208100000_manual_table_seating.sql` (belum diterapkan pada hosted; juga menukar penganjur dan tema lalai `create_event`/`update_event_details` kepada nama majlis baharu tanpa mengubah sesi sedia ada)
 
 Selepas migrasi 22, daftar digest `APP_SECURITY_SECRET` (`node scripts/provision-app-security.mjs`), tetapkan pemboleh ubah itu pada semua instans deployment, deploy aplikasi, kemudian barulah jalankan `supabase/enable-rate-limit-gateway.sql`.
 
@@ -103,7 +103,7 @@ Jika beberapa sesi aktif pada skema lama, migrasi keselamatan mengekalkan satu s
 | `pendaftaran_peserta` | Nama, KP teks 12 digit, kementerian/agensi (`bahagian_unit`), jawatan, telefon, e-mel dan `no_meja` teks pilihan, sesi, masa/identiti pendaftar; unik `(perhimpunan_id,no_kp)` |
 | `kehadiran_peserta` | Rekod hadir, `pendaftaran_id` unik bagi rekod baharu, `kaedah_pengesahan`, `disahkan_oleh`, masa/token/No. Peserta, `no_meja` teks disalin daripada prapendaftaran |
 | `cabutan_permohonan` | Snapshot keputusan/calon per ID cabutan; tiada akses jadual bagi role API |
-| `perhimpunan.penganjur` | Sesi lama tanpa metadata ditandakan `BRSA (sejarah)`; sesi baharu `Urus Setia Anugerah ARPA` |
+| `perhimpunan.penganjur` | Sesi lama tanpa metadata ditandakan `BRSA (sejarah)`; sesi baharu `Urus Setia Majlis Pengiktirafan ARPA` |
 | `preregister_participants(event_id,participants)` | Admin, JSON array 1–1000 objek; sahkan seluruh kelompok, pulangkan jumlah import; gagal seluruh transaksi jika tidak sah/pendua |
 | `update_preregistered_participant(registration_id,officer_name,identity_number,division,email_address,job_title,mobile_number,table_number)` | Admin; KP tidak boleh berubah selepas hadir; `table_number` NULL kekal, `''` buang, dan meja disegerakkan ke rekod kehadiran |
 | `check_in_participant(session_code,identity_number)` | Awam/admin; padan KP dipradaftar dan sesi aktif, pulangkan token sahaja |
@@ -111,8 +111,8 @@ Jika beberapa sesi aktif pada skema lama, migrasi keselamatan mengekalkan satu s
 | `get_passport(passport_token)` | Awam melalui token; objek kad tanpa KP/e-mel atau null |
 | `get_attendance_count(event_id)` | Kiraan rekod hadir sahaja |
 | `draw_cabutan_winner(draw_id,event_id)` | Admin; pilih/simpan pemenang dan snapshot dalam satu transaksi, pulangkan `{winner,candidates}` |
-| `update_event_details(event_id,event_title,event_theme,event_date,start_time,venue)` | Admin; edit metadata, tetapkan penganjur Urus Setia Anugerah ARPA; tidak mengubah status aktif |
-| `create_event(event_title,event_theme,event_date,start_time,venue,session_code)` | Admin; sesi baharu Urus Setia Anugerah ARPA, tema kosong menjadi Anugerah ARPA Kebangsaan 2026, pertukaran sesi atomik |
+| `update_event_details(event_id,event_title,event_theme,event_date,start_time,venue)` | Admin; edit metadata, tetapkan penganjur Urus Setia Majlis Pengiktirafan ARPA; tidak mengubah status aktif |
+| `create_event(event_title,event_theme,event_date,start_time,venue,session_code)` | Admin; sesi baharu Urus Setia Majlis Pengiktirafan ARPA, tema kosong menjadi Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026, pertukaran sesi atomik |
 | `set_active_event(event_id)` | Admin; aktifkan satu sesi; null menutup semua sesi |
 
 Objek import menggunakan `{nama_pegawai,no_kp,bahagian_unit,emel}`. KP mesti JSON string; ruang/tanda sempang dibuang dan huruf ditolak. Nama ditrim/ditukar kepada huruf besar, unit ditrim dan e-mel pilihan dinormalisasi kepada huruf kecil. Nama/unit 1–200 aksara; e-mel sah maksimum 254; tema maksimum 500. Had import Excel UI ialah 2 MB dan 1–1,000 peserta daripada helaian pertama.
@@ -123,7 +123,7 @@ Objek import menggunakan `{nama_pegawai,no_kp,bahagian_unit,emel}`. KP mesti JSO
 
 Migrasi baharu tidak memadam atau menomborkan semula rekod/token/pemenang lama, dan tidak mereka KP, e-mel atau persetujuan. Rekod hadir lama kekal tanpa `pendaftaran_id`, dengan kaedah `legasi`. Ia tetap dikira hadir dan tertakluk kepada syarat cabutan biasa. Jangan mempradaftar semula peserta lama yang sudah hadir dalam sesi sama tanpa rekonsiliasi oleh pemilik data; tiada padanan automatik nama kepada KP.
 
-Tajuk, kod, tarikh, tema dan agenda sejarah tidak ditulis semula secara pukal. Menyimpan edit maklumat sesi melalui dashboard sengaja menetapkan penganjur Urus Setia Anugerah ARPA. `supabase/seeds/20261019_brsa2026_agenda.sql` ialah import sejarah khusus BRSA2026, bukan seed untuk majlis ARPA.
+Tajuk, kod, tarikh, tema dan agenda sejarah tidak ditulis semula secara pukal. Menyimpan edit maklumat sesi melalui dashboard sengaja menetapkan penganjur Urus Setia Majlis Pengiktirafan ARPA. `supabase/seeds/20261019_brsa2026_agenda.sql` ialah import sejarah khusus BRSA2026, bukan seed untuk majlis ARPA.
 
 Migrasi `202610270001` boleh dijalankan semula: jadual/lajur/indeks sedia ada digunakan, fungsi/polisi diganti, dan metadata sejarah hanya diisi apabila penganjur null. Uji ulang pada staging dan bandingkan snapshot; jangan anggap keselamatan ulangan menggantikan sandaran. Jika SQL Editor kekal dalam transaksi dibatalkan, jalankan `ROLLBACK;`, siasat punca dan cuba semula selepas dibetulkan.
 

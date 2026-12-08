@@ -34,8 +34,8 @@ export function AssemblyDisplay({
                 <div className={styles.brand}>
                     <span className={styles.brandMark}><BrandLogo /></span>
                     <div>
-                        <p>Anugerah ARPA</p>
-                        <span>Kebangsaan 2026</span>
+                        <p>Majlis Pengiktirafan ARPA</p>
+                        <span>Tahun 2026</span>
                     </div>
                 </div>
                 <div className={styles.controls}>
@@ -119,7 +119,7 @@ export function AssemblyDisplay({
             </main>
 
             <footer className={styles.footer}>
-                <span>Urus Setia Anugerah ARPA</span>
+                <span>Urus Setia Majlis Pengiktirafan ARPA</span>
                 <span>{error ? 'Mencuba semula secara automatik' : 'Meraikan kecemerlangan bersama'}</span>
             </footer>
         </div>

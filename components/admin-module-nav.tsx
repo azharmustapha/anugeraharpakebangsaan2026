@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Gift, LayoutDashboard, ListOrdered, LogOut, ScanLine, ShieldCheck, Tv, Users } from 'lucide-react';
+import { ArrowUpRight, Gift, LayoutDashboard, ListOrdered, LogOut, Map as MapIcon, ScanLine, ShieldCheck, Tv, Users } from 'lucide-react';
 
 const modules = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/peserta', label: 'Peserta', icon: Users },
   { href: '/admin/imbas', label: 'Sahkan kehadiran', icon: ScanLine },
   { href: '/admin/tentatif', label: 'Urus tentatif', icon: ListOrdered },
+  { href: '/admin/pelan', label: 'Pelan dewan', icon: MapIcon },
   { href: '/admin/cabutan', label: 'Cabutan bertuah', icon: Gift },
   { href: '/admin/audit', label: 'Jejak audit', icon: ShieldCheck },
   { href: '/tayangan', label: 'Skrin projektor', icon: Tv },

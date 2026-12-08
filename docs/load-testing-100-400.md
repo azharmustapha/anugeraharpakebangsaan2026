@@ -1,6 +1,6 @@
 # Pelan ujian beban: 100–400 pengguna serentak
 
-Dikemas kini: 8 Disember 2026 untuk Anugerah ARPA Kebangsaan 2026. Panggilan database kini melalui gateway `/api/data` dan had kadar dikongsi; jalankan ujian beban terhadap URL aplikasi, bukan terus ke Supabase REST. **Kapasiti belum diukur.** Angka di bawah ialah sasaran ujian, bukan keputusan atau jaminan hosting.
+Dikemas kini: 8 Disember 2026 untuk Majlis Pengiktirafan ARPA 2026. Panggilan database kini melalui gateway `/api/data` dan had kadar dikongsi; jalankan ujian beban terhadap URL aplikasi, bukan terus ke Supabase REST. **Kapasiti belum diukur.** Angka di bawah ialah sasaran ujian, bukan keputusan atau jaminan hosting.
 
 ## Model trafik
 

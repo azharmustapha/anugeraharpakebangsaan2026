@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { getBrowserSupabase } from '@/lib/supabaseClient';
 import { passportToPng } from '@/lib/passport-image';
 import { isPassportToken, forgetMissingPassport } from '@/lib/attendance';
+import { findHallTable } from '@/lib/hall-layout';
+import { HallPlan } from '@/components/hall-plan';
 import type { PassportData } from '@/types/database';
 import {
     ArrowLeft,
@@ -13,7 +15,8 @@ import {
     Share2,
     Download,
     FileDown,
-    ArrowRight
+    ArrowRight,
+    MapPin
 } from 'lucide-react';
 
 export default function PasportPage({ params }: { params: Promise<{ token: string }> }) {
@@ -28,6 +31,7 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
     const [actionError, setActionError] = useState('');
     const [savingImage, setSavingImage] = useState(false);
     const [savingPdf, setSavingPdf] = useState(false);
+    const [showPlan, setShowPlan] = useState(false);
     const [copied, setCopied] = useState(false);
 
     const passportCardRef = useRef<HTMLDivElement>(null);
@@ -85,7 +89,7 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 await navigator.share({
                     files: [file],
-                    title: 'Kad Kehadiran ARPA | Anugerah ARPA Kebangsaan 2026',
+                    title: 'Kad Kehadiran ARPA | Majlis Pengiktirafan ARPA 2026',
                     text: `Tiket Kehadiran - ${data.nama_pegawai}`,
                 });
             } else {
@@ -119,7 +123,7 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
         setActionError('');
         try {
             if (navigator.share) {
-                await navigator.share({ title: 'Kad Kehadiran ARPA | Anugerah ARPA Kebangsaan 2026', url: window.location.href });
+                await navigator.share({ title: 'Kad Kehadiran ARPA | Majlis Pengiktirafan ARPA 2026', url: window.location.href });
             } else {
                 await navigator.clipboard.writeText(window.location.href);
                 setCopied(true);
@@ -175,6 +179,17 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
                 <div className="ticket-page-intro"><p>Kehadiran anda telah disahkan</p><h2>Ini tiket anda.</h2><span>Simpan tiket digital dan rujuk maklumat majlis rasmi.</span></div>
                 {/* This complete ticket is shared by the PNG and PDF exporters. */}
                 <div className="mb-8"><PassportCard data={data} cardRef={passportCardRef} /></div>
+
+                {/* Hall plan stays outside the card so PNG/PDF exports are unchanged. */}
+                {findHallTable(data.no_meja) && <div className="mb-8">
+                    <button type="button" onClick={() => setShowPlan(value => !value)} aria-expanded={showPlan} aria-controls="hall-plan-panel" className="secondary-action w-full">
+                        <MapPin className="w-4 h-4" /><span>{showPlan ? 'Tutup pelan dewan' : 'Lihat lokasi meja'}</span>
+                    </button>
+                    {showPlan && <section id="hall-plan-panel" className="mt-4" aria-label="Lokasi meja anda">
+                        <p className="mb-3 text-sm text-slate-600">Masuk melalui pintu di bawah kiri, ikut laluan tengah ke meja yang bercahaya. Seret pelan ke kiri/kanan jika perlu.</p>
+                        <HallPlan highlight={data.no_meja} title="Pelan dewan majlis" />
+                    </section>}
+                </div>}
 
                 {/* Butang Tindakan */}
                 <div className="space-y-3">
