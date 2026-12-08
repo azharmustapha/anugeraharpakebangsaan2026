@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Calendar, Clock, MapPin, PlusCircle, RefreshCw, Users, ArrowUpRight } from 'lucide-react';
+import { Calendar, Clock, MapPin, RefreshCw, Users, ArrowUpRight } from 'lucide-react';
 import { getBrowserSupabase } from '@/lib/supabaseClient';
 import type { Perhimpunan, KehadiranPeserta, PendaftaranPeserta, PassportData } from '@/types/database';
 import { AdminModuleNav } from '@/components/admin-module-nav';
@@ -17,7 +16,6 @@ import { loadAdminSessions, loadAttendance, loadPreregistrations } from '@/lib/a
 import { formatDate, formatTime } from '@/lib/date';
 
 export default function AdminPage() {
-  const router = useRouter();
   const [sessions, setSessions] = useState<Perhimpunan[]>([]);
   const [selected, setSelected] = useState('');
   const [snapshot, setSnapshot] = useState<{ session: string; attendance: KehadiranPeserta[]; registrations: PendaftaranPeserta[] } | null>(null);
@@ -45,14 +43,6 @@ export default function AdminPage() {
     });
   }, [selected]);
 
-  async function logout() {
-    setSaving(true); setError('');
-    try {
-      const response = await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
-      if (!response.ok && response.headers.get('x-local-logout') !== 'complete') throw new Error('Logout failed');
-      setSnapshot(null); router.replace('/admin/login'); router.refresh();
-    } catch { setError('Log keluar gagal. Sila cuba lagi.'); setSaving(false); }
-  }
   async function setActive(eventId: string | null) {
     setSaving(true); setError('');
     try {
@@ -74,9 +64,8 @@ export default function AdminPage() {
     <div className="mx-auto max-w-7xl space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div><p className="mb-1.5 text-sm font-medium text-slate-500">Urus Setia Majlis Pengiktirafan ARPA</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Dashboard Admin</h1><p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-500">Pantau jemputan, pengesahan kehadiran dan perjalanan sesi majlis.</p></div>
-        <div className="flex flex-wrap items-center gap-2"><Link href="/admin/sesi-baru" className="primary-action"><PlusCircle className="size-4" />Daftar sesi</Link></div>
       </header>
-      <AdminModuleNav onLogout={logout} loggingOut={saving} />
+      <AdminModuleNav />
       {(error || sessionError || snapshotError) && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error || sessionError || snapshotError}</p>}
       <section aria-label="Sesi perhimpunan" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-5">
