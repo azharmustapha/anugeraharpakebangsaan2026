@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { useActiveAssembly } from '@/hooks/use-active-assembly';
 import { startPolling } from '@/lib/polling';
@@ -19,7 +20,8 @@ import {
     Loader2,
     QrCode,
     Maximize,
-    Smartphone
+    Smartphone,
+    RectangleVertical
 } from 'lucide-react';
 
 export default function TayanganDewanPage() {
@@ -89,6 +91,11 @@ export default function TayanganDewanPage() {
                         <Clock aria-hidden="true" />
                         <time aria-label="Waktu Malaysia">{waktuSemasa || '--:--:--'}</time>
                     </div>
+                    <Link href="/tayangan/potret" target="_blank" rel="noopener" className={styles.portraitLink}
+                        title="Buka paparan potret 256×512 untuk skrin LED dalam tab baharu">
+                        <RectangleVertical aria-hidden="true" />
+                        <span>Paparan potret LED</span>
+                    </Link>
                     <button ref={enterButtonRef} type="button" onClick={toggleFullscreen}
                         aria-label="Skrin penuh" aria-pressed={false} title="Skrin penuh"
                         className={styles.fullscreen}>
