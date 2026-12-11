@@ -92,7 +92,7 @@ export default function TayanganDewanPage() {
                         <time aria-label="Waktu Malaysia">{waktuSemasa || '--:--:--'}</time>
                     </div>
                     <Link href="/tayangan/potret" target="_blank" rel="noopener" className={styles.portraitLink}
-                        title="Buka paparan potret 256×512 untuk skrin LED dalam tab baharu">
+                        title="Buka paparan potret 256×768 untuk standing LED dalam tab baharu">
                         <RectangleVertical aria-hidden="true" />
                         <span>Paparan potret LED</span>
                     </Link>
