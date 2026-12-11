@@ -232,39 +232,51 @@ body:has(.ceremony-home) > .site-content { max-width: none; }
 /* Preserve the full proportions of the national coat of arms in every brand slot. */
 img.brand-mark.arpa-brand-mark { object-fit: contain; border: 0; border-radius: 0; background: transparent; }
 
-/* Hall plan (components/hall-plan.tsx): formal navy hall, muted gold accents, one glowing participant table. */
-.hall-plan { margin: 0; }
+/* Hall plan (components/hall-plan.tsx): site font, formal navy hall with muted gold accents, one glowing participant table. */
+.hall-plan { margin: 0; font-family: inherit; }
 .hall-plan-locator { display: flex; align-items: center; gap: 1rem; margin-bottom: .875rem; padding: .875rem 1rem; border: 1px solid #d9c79c; border-radius: 1rem; background: linear-gradient(135deg, #fffdf7, #f7f0de); color: #1d2840; }
-.hall-plan-locator-number { display: grid; place-items: center; flex: none; min-width: 4.75rem; height: 4.75rem; padding: 0 .5rem; border-radius: .875rem; background: #101e35; color: #f3e3b6; box-shadow: inset 0 0 0 1.5px #b89a56; }
-.hall-plan-locator-number span { margin-top: .5rem; font-size: .6875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #c9b27c; }
-.hall-plan-locator-number strong { margin-top: -.35rem; font-family: Georgia, 'Times New Roman', serif; font-size: 1.875rem; font-weight: 400; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hall-plan-locator-number { display: grid; place-items: center; flex: none; min-width: 4.5rem; height: 4.5rem; padding: 0 .5rem; border-radius: .875rem; background: #101e35; color: #f3e3b6; box-shadow: inset 0 0 0 1.5px #b89a56; }
+.hall-plan-locator-number span { margin-top: .5rem; font-size: .6875rem; font-weight: 600; color: #c9b27c; }
+.hall-plan-locator-number strong { margin-top: -.3rem; font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .hall-plan-locator-text { min-width: 0; font-size: .875rem; line-height: 1.55; color: #3a4459; }
-.hall-plan-locator-text .hall-plan-locator-area { margin-bottom: .15rem; font-family: Georgia, 'Times New Roman', serif; font-size: 1.0625rem; color: #101e35; }
-.hall-plan-scroll { overflow-x: auto; border-radius: 20px; border: 1px solid #b89a56; background: #0b1628; box-shadow: 0 18px 40px -24px rgba(16, 30, 53, .55); -webkit-overflow-scrolling: touch; }
-.hall-plan-scroll:focus-visible { outline: 3px solid #b89a56; outline-offset: 3px; }
-.hall-plan-scroll svg { display: block; width: 100%; height: auto; min-width: 900px; font-family: "Segoe UI", Arial, sans-serif; }
+.hall-plan-locator-text .hall-plan-locator-area { margin-bottom: .125rem; font-size: 1rem; font-weight: 700; color: #101e35; }
+.hall-plan-frame { overflow: hidden; border: 1px solid #b89a56; border-radius: 1.25rem; background: #0b1628; box-shadow: 0 18px 40px -24px rgba(16, 30, 53, .55); }
+.hall-plan-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .5rem .5rem 1rem; border-bottom: 1px solid rgba(201, 170, 99, .3); background: #101e35; }
+.hall-plan-toolbar > p { min-width: 0; font-size: .875rem; font-weight: 600; color: #f3e3b6; }
+.hall-plan-zoom { display: flex; align-items: center; gap: .25rem; }
+.hall-plan-zoom span { min-width: 3rem; font-size: .8125rem; font-weight: 600; color: #d6c28f; text-align: center; font-variant-numeric: tabular-nums; }
+.hall-plan-zoom button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(201, 170, 99, .55); border-radius: .5rem; background: #182b4d; color: #f3e3b6; cursor: pointer; }
+.hall-plan-zoom button:hover:not(:disabled) { background: #22396a; }
+.hall-plan-zoom button:focus-visible { outline: 2px solid #e5c97f; outline-offset: 2px; }
+.hall-plan-zoom button:disabled { opacity: .4; cursor: default; }
+.hall-plan-zoom svg { width: 1.125rem; height: 1.125rem; }
+.hall-plan-scroll { overflow: auto; background: #0b1628; cursor: grab; -webkit-overflow-scrolling: touch; }
+.hall-plan-scroll.is-zoomed { max-height: min(75svh, 48rem); }
+.hall-plan-scroll:active { cursor: grabbing; }
+.hall-plan-scroll:focus-visible { outline: 2px solid #e5c97f; outline-offset: -4px; }
+.hall-plan-scroll svg { display: block; width: calc(100% * var(--hall-zoom, 1)); min-width: calc(56rem * var(--hall-zoom, 1)); height: auto; font-family: inherit; user-select: none; }
 .hall-plan-wall { fill: none; stroke: rgba(201, 170, 99, .35); stroke-width: 2; }
 .hall-plan-area rect { fill: #1a2c4c; stroke: rgba(229, 213, 174, .28); stroke-width: 1.5; }
-.hall-plan-area text { fill: #d6c28f; font-size: 18px; font-weight: 600; letter-spacing: 2px; text-anchor: middle; text-transform: uppercase; }
+.hall-plan-area text { fill: #d6c28f; font-size: 18px; font-weight: 600; text-anchor: middle; }
 .hall-plan-area.is-stage rect { stroke: rgba(255, 244, 214, .6); stroke-width: 2; }
-.hall-plan-area.is-stage text { fill: #101e35; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 400; letter-spacing: 3px; }
+.hall-plan-area.is-stage text { fill: #101e35; font-size: 24px; font-weight: 700; }
 .hall-plan-area.is-screen rect { stroke: #a9c8f5; stroke-width: 1.5; }
-.hall-plan-area.is-screen text { fill: #f1f6ff; font-size: 16px; font-weight: 700; letter-spacing: 6px; }
+.hall-plan-area.is-screen text { fill: #f1f6ff; font-size: 16px; font-weight: 700; letter-spacing: 2px; }
 .hall-plan-area.is-band rect, .hall-plan-area.is-tech rect { fill: #14243f; stroke-dasharray: 8 6; }
 .hall-plan-carpet-edge { fill: none; stroke: #d9b86a; stroke-width: 2.5; stroke-opacity: .8; }
 .hall-plan-door { fill: #e5d5ae; }
 .hall-plan-pin { fill: #e5d5ae; stroke: #0b1628; stroke-width: 3; }
 .hall-plan-pin-dot { fill: #8a1b29; }
 .hall-plan-entry text { fill: #faf8f1; font-size: 24px; font-weight: 700; }
-.hall-plan-entry .hall-plan-entry-sub { fill: #d6c28f; font-size: 18px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+.hall-plan-entry .hall-plan-entry-sub { fill: #d6c28f; font-size: 18px; font-weight: 600; }
 .hall-plan-chair { fill: rgba(229, 213, 174, .3); }
 .hall-plan-top { fill: #1d3156; stroke: rgba(229, 213, 174, .5); stroke-width: 2; }
 .hall-plan-table-label { fill: #f2ecdc; font-size: 20px; font-weight: 600; text-anchor: middle; font-variant-numeric: tabular-nums; }
 .hall-plan-table-caption { fill: #e0c98f; font-size: 13px; font-weight: 600; text-anchor: middle; }
 .hall-plan-table.is-vip .hall-plan-top { fill: #2b2a2a; stroke: #d4b46a; stroke-width: 3.5; }
 .hall-plan-table.is-vip .hall-plan-chair { fill: rgba(212, 180, 106, .7); }
-.hall-plan-table.is-vip .hall-plan-table-label { font-size: 15px; fill: #f0d999; letter-spacing: 1px; }
-.has-target .hall-plan-table:not(.is-active) { opacity: .42; }
+.hall-plan-table.is-vip .hall-plan-table-label { font-size: 15px; font-weight: 700; fill: #f0d999; }
+.has-target .hall-plan-table:not(.is-active) { opacity: .5; }
 .hall-plan-table.is-active .hall-plan-top { stroke: #fffaf0; stroke-width: 3; }
 .hall-plan-table.is-active .hall-plan-chair { fill: #e8cd88; }
 .hall-plan-table.is-active .hall-plan-table-label { fill: #101e35; font-weight: 800; }
@@ -272,16 +284,17 @@ img.brand-mark.arpa-brand-mark { object-fit: contain; border: 0; border-radius: 
 .hall-plan-route-casing { fill: none; stroke: #0b1628; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .85; }
 .hall-plan-route-line { fill: none; stroke: #f0d58f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 10; animation: hall-plan-route 1.4s linear infinite; }
 .hall-plan-callout rect, .hall-plan-callout path { fill: #fffaf0; stroke: #c9aa63; stroke-width: 2.5; }
-.hall-plan-callout text { fill: #101e35; font-size: 21px; font-weight: 800; text-anchor: middle; }
+.hall-plan-callout text { fill: #101e35; font-size: 21px; font-weight: 700; text-anchor: middle; }
 .hall-plan-legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; color: #3a4459; font-size: .8125rem; }
 .hall-plan-legend > span:not(.hall-plan-note) { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border: 1px solid #e3dccb; border-radius: 999px; background: #fffdf8; }
 .hall-plan-legend i { display: inline-block; width: .875rem; height: .875rem; border-radius: 999px; background: #1d3156; border: 1.5px solid #8d97ab; }
 .hall-plan-legend i.is-vip { background: #2b2a2a; border: 2.5px solid #b89a56; }
 .hall-plan-legend i.is-carpet { border-radius: 3px; background: #a5283a; border-color: #d9b86a; }
 .hall-plan-legend i.is-active { border-color: #fffaf0; background: #d4b46a; box-shadow: 0 0 0 1.5px #b89a56; }
-.hall-plan-legend .hall-plan-note { width: 100%; padding-top: .15rem; color: #5f6880; font-size: .75rem; }
+.hall-plan-legend .hall-plan-note { width: 100%; padding-top: .125rem; color: #5f6880; font-size: .75rem; }
 @keyframes hall-plan-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
 @keyframes hall-plan-route { to { stroke-dashoffset: -24; } }
+@media (max-width: 480px) { .hall-plan-locator { align-items: flex-start; } .hall-plan-toolbar > p { font-size: .8125rem; } .hall-plan-zoom span { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hall-plan-table.is-active .hall-plan-pulse, .hall-plan-route-line { animation: none; }
   .hall-plan-table.is-active .hall-plan-pulse { transform: scale(1.35); opacity: .6; }
