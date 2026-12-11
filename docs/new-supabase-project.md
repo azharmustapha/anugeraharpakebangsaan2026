@@ -41,7 +41,7 @@ Sebelum disambungkan, halaman awam tetap memaparkan identiti majlis dan menyatak
 
 ## 5. Sediakan majlis sebenar
 
-Log masuk `/admin/login`, cipta sesi dengan tarikh, masa, lokasi dan kod sesi yang disahkan, tambah atur cara dan pradaftar jemputan. Kod pakaian pada laman ialah **Batik**. Semak peserta ujian, pengesahan, QR/PNG/PDF, paparan dewan, pengimbas kamera, audit serta cabutan sebelum operasi sebenar. Padam data ujian mengikut prosedur urus setia sebelum kemasukan jemputan sebenar.
+Log masuk `/admin/login`, cipta sesi dengan tarikh, masa, lokasi dan kod sesi yang disahkan, tambah atur cara dan pradaftar jemputan. Kod pakaian pada laman ialah **Batik Malaysia**. Semak peserta ujian, pengesahan, QR/PNG/PDF, paparan dewan, pengimbas kamera, audit serta cabutan sebelum operasi sebenar. Padam data ujian mengikut prosedur urus setia sebelum kemasukan jemputan sebenar.
 
 Maklumat yang diperlukan untuk sambungan seterusnya: **Project URL, publishable key, dan e-mel admin yang telah dicipta**. Jangan hantar database password atau secret key ke dalam kod frontend.
 

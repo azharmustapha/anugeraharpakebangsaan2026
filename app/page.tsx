@@ -38,10 +38,10 @@ export default function HomePage() {
             <p className={styles.invitation}>Agenda Reformasi Perkhidmatan Awam (ARPA)</p>
             <h1 id="home-title" aria-label="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026">Majlis Pengiktirafan<br />ARPA Tahun 2026</h1>
             <div className={styles.goldRule} aria-hidden="true"><span />✦<span /></div>
-            <p className={styles.lead}>Mengiktiraf pencapaian.<br />Meraikan kecemerlangan.</p>
+            <p className={styles.lead}>Mempercepat Pelaksanaan,<br />Menyemarak Reformasi.</p>
             <p className={styles.welcome}>Selamat datang ke Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026. Kehadiran dan kebersamaan para jemputan menyerikan majlis.</p>
             <a href="#pengesahan" className={styles.heroAction}>{token ? 'Buka kad kehadiran' : 'Pengesahan kehadiran'}<ArrowDown aria-hidden="true" /></a>
-            <div className={styles.dressCode}><LongSleeveShirt aria-hidden="true" /><span>Kod pakaian<strong>Batik</strong></span><span className={styles.dressNote}>Identiti warisan.<br />Keanggunan majlis.</span></div>
+            <div className={styles.dressCode}><LongSleeveShirt aria-hidden="true" /><span>Kod pakaian<strong>Batik Malaysia</strong></span><span className={styles.dressNote}>Identiti warisan.<br />Keanggunan majlis.</span></div>
           </div>
 
           <div className={styles.actions} id="pengesahan">
@@ -60,7 +60,7 @@ export default function HomePage() {
           <div><CalendarDays aria-hidden="true" /><dt>Tarikh</dt><dd>{session ? formatDate(session.tarikh) : 'Akan dimaklumkan'}</dd></div>
           <div><Clock3 aria-hidden="true" /><dt>Masa</dt><dd>{session ? formatTime(session.masa_mula) : 'Akan dimaklumkan'}</dd></div>
           <div><MapPin aria-hidden="true" /><dt>Tempat</dt><dd>{session?.lokasi || 'Akan dimaklumkan'}</dd></div>
-          <div><LongSleeveShirt aria-hidden="true" /><dt>Kod pakaian</dt><dd>Batik</dd></div>
+          <div><LongSleeveShirt aria-hidden="true" /><dt>Kod pakaian</dt><dd>Batik Malaysia</dd></div>
         </dl>
         <div className={styles.detailsFooter}><p><Users aria-hidden="true" /><strong>{session && !error && !loading ? count : '—'}</strong> peserta telah hadir</p><span>{session?.kod_sesi || 'Maklumat rasmi akan dikemas kini oleh urus setia.'}</span></div>
       </section>

@@ -4,7 +4,7 @@ Dikemas kini: 8 Disember 2026. Senarai ini membezakan kod yang tersedia, perkara
 
 ## Kod tersedia
 
-- [x] Identiti rasmi ARPA (navy, emas, latar batik, Jata Negara) pada halaman awam, pentadbiran, tiket dan tayangan dewan. Kod pakaian: Batik.
+- [x] Identiti rasmi ARPA (navy, emas, latar batik, Jata Negara) pada halaman awam, pentadbiran, tiket dan tayangan dewan. Kod pakaian: Batik Malaysia.
 - [x] Supabase Auth dengan allowlist `admin_users`, semakan admin di server pada setiap halaman `/admin`, RLS eksplisit dan maksimum satu sesi aktif.
 - [x] Sesi log masuk admin dalam cookie HttpOnly, log keluar di server dan gateway data `/api/data` dengan allowlist jadual/RPC.
 - [x] Had kadar permintaan dikongsi dalam database (meliputi semua instans Vercel).
