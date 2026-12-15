@@ -88,3 +88,9 @@
 }
 /* The form sits beside the title on wide screens, so the jump-to-form button only shows when it stacks below. */
 @media (min-width: 961px) { .buttonPrimary { display: none; } }
+/* Poster finish: bolder chrome-silver title and the poster's light beams and sparkle strings. */
+.hero::before { opacity: .85; mix-blend-mode: normal; background: linear-gradient(180deg, #061a5a00 40%, #061a5acc 100%), url('/arpa-kv-bg.webp') center top / cover; }
+.hero .introduction h1 { background: linear-gradient(180deg, #ffffff 0%, #eef2fb 30%, #a7b4d2 48%, #ffffff 58%, #cdd6ea 78%, #f4f7ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: .028em #e8edf8; paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 #0a1f6a) drop-shadow(0 10px 22px #00113fcc); }
+.hero::before { background: radial-gradient(42% 75% at 2% -5%, #d6ebffd9 0%, #6fb4ff66 30%, transparent 68%), radial-gradient(42% 75% at 98% -5%, #d6ebffd9 0%, #6fb4ff66 30%, transparent 68%), linear-gradient(180deg, #061a5a00 45%, #061a5acc 100%), url('/arpa-kv-bg.webp') center top / cover; opacity: 1; }
