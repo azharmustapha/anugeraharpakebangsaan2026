@@ -346,3 +346,47 @@ img.brand-mark.arpa-brand-mark { object-fit: contain; border: 0; border-radius: 
 
 /* Tagline / theme lines use the poster's Century Gothic Bold Italic. */
 .event-theme-text { font-family: var(--font-tagline); font-weight: 700; font-style: italic; letter-spacing: 0; }
+
+/* Navigation bar (components/site-navbar.tsx): a lit stage strip from the poster, glass link pill,
+   chrome active state and a red logo-accent call to action. */
+.site-navbar.kv-nav { position: sticky; top: 0; z-index: 40; color: #fff; border-top: 0; border-bottom: 0;
+  background: linear-gradient(90deg, #040f3bf2 0%, #0b2a86e6 50%, #040f3bf2 100%), url('/arpa-kv-bg.webp') center 20% / cover, #061a5a;
+  box-shadow: 0 12px 30px -18px #00113f; }
+.kv-nav::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--kv-gold) 20%, #f3dc9b 50%, var(--kv-gold) 80%, transparent); }
+.kv-nav::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, #4cb6f2 25%, #9fe0ff 50%, #4cb6f2 75%, transparent); box-shadow: 0 0 12px 1px #4cb6f280; }
+.kv-nav-inner { max-width: 80rem; margin: 0 auto; padding: .7rem clamp(1rem, 3vw, 2rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5.25rem; }
+.kv-nav-brand { display: flex; align-items: center; gap: .8rem; min-width: 0; border-radius: .75rem; }
+.kv-nav-brand:focus-visible { outline: 2px solid #9fe0ff; outline-offset: 4px; }
+.site-navbar.kv-nav .brand-mark { width: 3.1rem; height: 3.1rem; filter: drop-shadow(0 2px 6px #0006); }
+.kv-nav-divider { width: 1px; height: 2.5rem; background: linear-gradient(transparent, #c9a45acc, transparent); flex-shrink: 0; }
+.kv-nav-r { width: 2.7rem; height: auto; flex-shrink: 0; filter: drop-shadow(0 4px 10px #00113fcc) drop-shadow(0 0 10px #4cb6f255); transition: transform .3s ease; }
+.kv-nav-brand:hover .kv-nav-r { transform: rotate(-6deg) scale(1.06); }
+.site-navbar .kv-nav-wordmark { max-width: none; }
+.site-navbar .kv-nav-wordmark > span { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1; letter-spacing: .01em; white-space: nowrap; }
+.site-navbar .kv-nav-wordmark small { margin-top: .35rem; font-family: var(--font-tagline); font-weight: 700; font-style: italic; font-size: .8rem; letter-spacing: .02em; color: #8fd3fb; }
+.kv-nav-desktop { display: none; align-items: center; gap: .75rem; }
+.kv-nav-pill { display: flex; align-items: center; gap: .2rem; padding: .3rem; border-radius: 999px; background: #ffffff0f; border: 1px solid #ffffff24; box-shadow: inset 0 1px 0 #ffffff1f; backdrop-filter: blur(8px); }
+.site-navbar.kv-nav .kv-nav-link { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 1.05rem; border-radius: 999px; color: #dce7fb; font-size: .875rem; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s; }
+.site-navbar.kv-nav .kv-nav-link:hover { background: #ffffff1a; color: #fff; }
+.site-navbar.kv-nav .kv-nav-link[aria-current="page"] { background: linear-gradient(180deg, #ffffff, #dfe7f6 55%, #c3cfe8); color: #0b2f8f; box-shadow: 0 4px 14px -4px #4cb6f2aa, inset 0 -1px 0 #9aa8c8; }
+.site-navbar.kv-nav .kv-nav-cta { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: 0 1.35rem; border-radius: 999px; color: #fff; font-size: .875rem; font-weight: 700; text-decoration: none;
+  background: linear-gradient(180deg, #f2604e, #e2372b 45%, #b8241a); box-shadow: 0 0 0 1px #f3dc9b99, 0 8px 22px -8px #e2372bcc, inset 0 1px 0 #ffffff55; transition: transform .2s, box-shadow .2s; }
+.site-navbar.kv-nav .kv-nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px #f3dc9b, 0 12px 26px -8px #e2372b, inset 0 1px 0 #ffffff66; }
+.site-navbar.kv-nav .kv-nav-cta[aria-current="page"] { box-shadow: 0 0 0 2px #fff, 0 8px 22px -8px #e2372bcc; }
+.site-navbar.kv-nav :is(.kv-nav-link, .kv-nav-cta):focus-visible { outline: 2px solid #9fe0ff; outline-offset: 3px; }
+.site-navbar.kv-nav .kv-nav-toggle { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex-shrink: 0; border-radius: 999px; color: #fff; background: #ffffff14; border: 1px solid #ffffff33; cursor: pointer; }
+.site-navbar.kv-nav .kv-nav-toggle:hover { background: #ffffff24; }
+.kv-nav-mobile { display: grid; gap: .35rem; padding: .75rem clamp(1rem, 3vw, 2rem) 1.1rem; border-top: 1px solid #ffffff1f; background: #040f3be6; }
+.site-navbar.kv-nav .kv-nav-mobile .kv-nav-link { min-height: 3rem; padding: 0 1.1rem; font-size: .95rem; }
+.site-navbar.kv-nav .kv-nav-mobile .kv-nav-cta { justify-content: center; min-height: 3.1rem; margin-top: .4rem; order: 9; }
+@media (min-width: 1024px) { .kv-nav-desktop { display: flex; } .site-navbar.kv-nav .kv-nav-toggle, .kv-nav-mobile { display: none; } }
+@media (max-width: 640px) {
+  .kv-nav-inner { min-height: 4.5rem; gap: .6rem; }
+  .site-navbar.kv-nav .brand-mark { width: 2.5rem; height: 2.5rem; }
+  .kv-nav-divider { height: 2rem; }
+  .kv-nav-r { width: 2.1rem; }
+  .site-navbar .kv-nav-wordmark > span { font-size: 1.15rem; }
+  .site-navbar .kv-nav-wordmark small { font-size: .7rem; }
+}
+@media (max-width: 380px) { .kv-nav-divider, .site-navbar.kv-nav .brand-mark { display: none; } }
+@media (prefers-reduced-motion: reduce) { .kv-nav-r, .site-navbar.kv-nav .kv-nav-cta { transition: none; } }
