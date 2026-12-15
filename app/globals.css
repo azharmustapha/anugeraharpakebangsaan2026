@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Poster KV typefaces. Licensed web font files go in public/fonts; installed copies are used first. */
+@font-face { font-family: "ARPA Operetta"; src: local("Operetta 12"), local("Operetta12-Regular"), local("Operetta 12 Regular"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "ARPA Century Gothic"; src: local("Century Gothic Bold Italic"), local("CenturyGothic-BoldItalic"), local("Century Gothic Pro Bold Italic"), local("CenturyGothicPro-BoldIt"); font-weight: 700; font-style: italic; font-display: swap; }
+:root { --font-display: "ARPA Operetta", var(--font-display-fallback), Georgia, serif; --font-tagline: "ARPA Century Gothic", var(--font-tagline-fallback), "Century Gothic", sans-serif; }
+
 :root {
   --background: #edf2f9;
   --foreground: #0e2259;
@@ -338,3 +343,6 @@ img.brand-mark.arpa-brand-mark { object-fit: contain; border: 0; border-radius: 
 .attendance-card-number strong { color: var(--kv-royal); }
 .attendance-card-table { border-color: var(--kv-sky); background: #eaf4fd; color: var(--kv-ink); }
 .attendance-card-event, .ticket-page-intro h2 { font-family: var(--font-display), Georgia, serif; }
+
+/* Tagline / theme lines use the poster's Century Gothic Bold Italic. */
+.event-theme-text { font-family: var(--font-tagline); font-weight: 700; font-style: italic; letter-spacing: 0; }
