@@ -49,7 +49,7 @@ export default function HomePage() {
             <img src="/arpa-logo-r.webp" alt="" aria-hidden="true" className={styles.kvLogo} width={640} height={666} />
             <p className={styles.eyebrow}>Agenda Reformasi Perkhidmatan Awam</p>
             <h1 id="home-title" aria-label="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026">Majlis Pengiktirafan<br />ARPA Tahun 2026</h1>
-            <p className={styles.lead}>Mempercepat Pelaksanaan, Menyemarak Reformasi</p>
+            <p className={styles.lead}>Mempercepat Pelaksanaan, Memperhebat Reformasi</p>
             <dl className={styles.facts}>
               {facts.map(({ icon: Icon, label, value }) => <div key={label}><Icon aria-hidden="true" /><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>
