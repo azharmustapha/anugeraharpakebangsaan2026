@@ -45,7 +45,7 @@ export function SiteNavbar() {
           <span className="kv-nav-divider" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/arpa-logo-r.webp" alt="" aria-hidden="true" className="kv-nav-r" width={640} height={666} />
-          <span className="navbar-wordmark kv-nav-wordmark"><span>Majlis Pengiktirafan</span><small>ARPA Tahun 2026</small></span>
+          <span className="navbar-wordmark kv-nav-wordmark"><span>Majlis Pengiktirafan ARPA</span><small><span className="kv-nav-long">Agenda Reformasi Perkhidmatan Awam · </span><span className="kv-nav-short">Tahun </span>2026</small></span>
         </Link>
         <div className="kv-nav-desktop">
           <div className="kv-nav-pill">{desktopLinks.filter(link => link.key !== '/daftar')}</div>
