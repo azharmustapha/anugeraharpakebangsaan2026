@@ -46,7 +46,7 @@ export function RegistrationForm({ session, fetching = false, sessionError = '',
   }
 
   return <section className="registration-panel" data-appearance={appearance} aria-labelledby={`${id}-title`}>
-    <div className="checkin-heading"><p><TicketCheck aria-hidden="true" className="size-4" />Para jemputan yang dihormati <MusicWave /></p><h2 id={`${id}-title`}>Pengesahan<br />kehadiran anda.</h2></div>
+    <div className="checkin-heading"><p><TicketCheck aria-hidden="true" className="size-4" />Para jemputan yang dihormati <MusicWave /></p><h2 id={`${id}-title`}>Pengesahan<br />{' '}kehadiran anda.</h2></div>
     <div className="checkin-content">
       <p className="mb-6 text-sm leading-relaxed text-slate-600">Masukkan nombor kad pengenalan yang telah dipradaftar. Tiket digital anda, termasuk nombor meja jika telah ditetapkan oleh urus setia, tersedia selepas kehadiran disahkan.</p>
       {fetching && <p className="mb-4 flex items-center gap-2 text-sm" role="status"><Loader2 className="size-4 animate-spin" />Memuatkan sesi…</p>}

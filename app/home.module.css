@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .home { --navy: #091435; --gold: #438ccb; --champagne: #a5ccee; --ivory: #f0f4fb; color: #0e2156; }
 .hero { position: relative; isolation: isolate; background: var(--navy); color: var(--ivory); overflow: hidden; }
 .backdrop { z-index: -2; object-fit: cover; object-position: center; }
@@ -68,8 +69,97 @@
   .heroInner { grid-template-columns: minmax(0,1fr) minmax(19rem,.9fr); gap: 2rem; padding-inline: 1.5rem; }
   .introduction h1 { font-size: 2.75rem; }
   .dressCode .dressNote { display: none; }
-  .actions :global(.checkin-heading), .actions :global(.checkin-content) { padding-inline: 1.25rem; }
+=======
+/* Home: one calm royal stage, clear hierarchy (title, key facts, two actions), the check-in card
+   beside it, then a status band and a three-step guide. Display face only for headings. */
+.home { color: var(--kv-ink); }
+.hero { position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  background: radial-gradient(70% 90% at 15% 0%, #1a4fd066 0%, transparent 60%), linear-gradient(180deg, #0a2577 0%, #061a5a 100%); }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/arpa-kv-bg.webp') center top / cover; opacity: .22; mix-blend-mode: screen; pointer-events: none; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, #c9a45a 30%, #c9a45a 70%, transparent); }
+.heroInner { max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(3rem, 5vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 26rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.introduction { min-width: 0; }
+.kvLogo { display: block; width: clamp(4.5rem, 7vw, 6rem); height: auto; margin-bottom: 1.75rem; filter: drop-shadow(0 10px 20px #00113f99); }
+.eyebrow { color: #a9c8f0; font-size: .875rem; font-weight: 500; margin-bottom: .9rem; }
+.hero .introduction h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance;
+  background: none; color: #fff; filter: none; }
+.lead { margin-top: 1.25rem; font-family: var(--font-tagline); font-weight: 700; font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: #8fd3fb; }
+.facts { margin-top: 2.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; gap: 0; border-top: 1px solid #ffffff26; border-bottom: 1px solid #ffffff26; }
+.facts > div { display: grid; grid-template-columns: auto 1fr; column-gap: .65rem; align-items: start; align-content: start; padding: 1rem 1.75rem 1rem 0; min-width: 0; }
+.facts > div + div { padding-left: 1.75rem; border-left: 1px solid #ffffff26; }
+.facts svg { grid-row: span 2; width: 1.125rem; height: 1.125rem; margin-top: .15rem; color: #c9a45a; }
+.facts dt { font-size: .75rem; color: #a9bde3; }
+.facts dd { margin-top: .15rem; font-size: .9375rem; font-weight: 600; line-height: 1.4; color: #fff; overflow-wrap: anywhere; max-width: 22ch; }
+.heroButtons { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.buttonPrimary, .buttonSecondary { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: 0 1.4rem; border-radius: .375rem; font-size: .9375rem; font-weight: 600; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.buttonPrimary { background: #fff; color: #0b2f8f; }
+.buttonPrimary:hover { background: #e6f1fc; }
+.buttonSecondary { border: 1px solid #ffffff59; color: #fff; }
+.buttonSecondary:hover { border-color: #fff; background: #ffffff12; }
+.buttonPrimary svg, .buttonSecondary svg { width: 1.05rem; height: 1.05rem; }
+.buttonPrimary:focus-visible, .buttonSecondary:focus-visible { outline: 2px solid #9fd6f7; outline-offset: 3px; }
+
+.actions { min-width: 0; scroll-margin-top: 6rem; }
+.actions :global(.registration-panel) { border: 0; border-radius: .75rem; background: #fff; box-shadow: 0 30px 60px -20px #000c, 0 0 0 1px #ffffff1a; color: var(--kv-ink); overflow: hidden; padding: 0; }
+.actions :global(.registration-panel)::before { content: ''; display: block; height: 4px; background: linear-gradient(90deg, #4cb6f2 0 62%, #e2372b 62% 100%); }
+.actions :global(.checkin-heading) { background: transparent; padding: 1.75rem 1.75rem 0; color: var(--kv-ink); }
+.actions :global(.checkin-heading)::before { display: none; }
+.actions :global(.checkin-heading) > p { color: #1d5fb0; font-size: .8125rem; font-weight: 500; margin-bottom: .5rem; }
+.actions :global(.checkin-heading) > p :global(.music-wave) { display: none; }
+.actions :global(.checkin-heading) h2 { background: none; color: var(--kv-ink); filter: none; font-family: inherit; font-weight: 700; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
+.actions :global(.checkin-heading) h2 br { display: none; }
+.actions :global(.checkin-content) { padding: 1rem 1.75rem 1.75rem; }
+.actions :global(.registration-input) { min-height: 3.25rem; border: 1px solid #c3d2ea; border-radius: .375rem; font-size: 1.0625rem; }
+.actions :global(.registration-input):focus { outline: 2px solid #1747c4; outline-offset: 0; border-color: #1747c4; }
+.actions :global(.primary-action) { min-height: 3.25rem; border-radius: .375rem; background: #0b2f8f; border-color: #0b2f8f; box-shadow: none; font-size: .9375rem; }
+.actions :global(.primary-action):hover:not(:disabled) { background: #1747c4; }
+.privacy { display: flex; justify-content: center; align-items: center; gap: .5rem; margin-top: 1rem; color: #bcd0ee; font-size: .75rem; }
+.privacy svg { width: .9rem; height: .9rem; flex-shrink: 0; }
+.savedCard, .loading { background: #fff; color: var(--kv-ink); padding: 2rem; border-radius: .75rem; box-shadow: 0 30px 60px -20px #000c; }
+.savedCard h2 { margin-block: .75rem 1rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+.savedCard p { font-size: .875rem; line-height: 1.7; margin-bottom: 1.25rem; color: #4b5b80; }
+.successIcon { width: 2rem; height: 2rem; color: #2f7d55; margin-bottom: .75rem; }
+.loading { min-height: 24rem; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; font-size: .875rem; }
+
+.statusBand { background: #fff; border-bottom: 1px solid #d9e3f3; }
+.statusBand > div { max-width: 76rem; margin: 0 auto; padding: 1.1rem clamp(1.25rem, 4vw, 2.5rem); display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.5rem; font-size: .875rem; color: #4b5b80; }
+.statusBand p { display: inline-flex; align-items: center; gap: .55rem; }
+.statusBand svg { width: 1.1rem; height: 1.1rem; color: #1747c4; }
+.statusBand strong { color: var(--kv-ink); font-weight: 700; }
+.status { font-weight: 600; color: var(--kv-ink); }
+.status i { width: .5rem; height: .5rem; border-radius: 50%; background: #c9a45a; box-shadow: 0 0 0 3px #c9a45a33; }
+.status[data-active=true] i { background: #2f9e62; box-shadow: 0 0 0 3px #2f9e6233; }
+.count strong { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.dress { margin-left: auto; }
+
+.guide { max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2.5rem); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 4rem); }
+.guideHeading h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; color: var(--kv-ink); }
+.guideHeading p { margin-top: 1rem; font-size: .9375rem; line-height: 1.7; color: #4b5b80; max-width: 34ch; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; counter-reset: step; }
+.steps li { position: relative; padding: 1.5rem; background: #fff; border: 1px solid #d9e3f3; border-radius: .75rem; }
+.steps li > span { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .5rem; background: #eaf2fd; color: #1747c4; margin-bottom: 1.1rem; }
+.steps li > span svg { width: 1.3rem; height: 1.3rem; }
+.steps h3 { font-size: 1rem; font-weight: 700; color: var(--kv-ink); margin-bottom: .4rem; }
+.steps p { font-size: .875rem; line-height: 1.65; color: #4b5b80; }
+
+@media (max-width: 960px) {
+  .heroInner { grid-template-columns: minmax(0, 1fr); }
+  .actions { max-width: 32rem; }
+  .guide { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 640px) {
+  .heroInner { padding-top: 2.25rem; gap: 2.25rem; }
+  .kvLogo { width: 4rem; margin-bottom: 1.25rem; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts > div { padding: .85rem 0; }
+  .facts > div + div { padding-left: 0; border-left: 0; border-top: 1px solid #ffffff1f; }
+  .heroButtons > * { flex: 1 1 100%; }
+>>>>>>> 86c0fb6c462543fe2e279b56663956f41f37615f
+  .actions :global(.checkin-heading), .actions :global(.checkin-content) { padding-inline: 1.25rem; }
+  .dress { margin-left: 0; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+<<<<<<< HEAD
 @media (max-width: 700px) {
   .heroInner { grid-template-columns: minmax(0,1fr); padding: 3rem 1.25rem 2rem; gap: 1rem; }
   .backdrop { object-position: 85% top; height: 42rem !important; opacity: .7; }
@@ -111,3 +201,13 @@
 @media (max-width: 700px) { .hero::after { background: linear-gradient(180deg, #061a5a00, #061a5a44 25rem, #061a5a 42rem); } .kvLogo { width: 7rem; margin-bottom: 1.25rem; } }
 .actions :global(.checkin-heading) h2 { background: none; color: #0c1d4b; filter: none; }
 .actions :global(.checkin-heading) > p { color: #1d5fb0; }
+=======
+/* The form sits beside the title on wide screens, so the jump-to-form button only shows when it stacks below. */
+@media (min-width: 961px) { .buttonPrimary { display: none; } }
+/* Poster finish: bolder chrome-silver title and the poster's light beams and sparkle strings. */
+.hero::before { opacity: .85; mix-blend-mode: normal; background: linear-gradient(180deg, #061a5a00 40%, #061a5acc 100%), url('/arpa-kv-bg.webp') center top / cover; }
+.hero .introduction h1 { background: linear-gradient(180deg, #ffffff 0%, #eef2fb 30%, #a7b4d2 48%, #ffffff 58%, #cdd6ea 78%, #f4f7ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: .028em #e8edf8; paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 #0a1f6a) drop-shadow(0 10px 22px #00113fcc); }
+.hero::before { background: radial-gradient(42% 75% at 2% -5%, #d6ebffd9 0%, #6fb4ff66 30%, transparent 68%), radial-gradient(42% 75% at 98% -5%, #d6ebffd9 0%, #6fb4ff66 30%, transparent 68%), linear-gradient(180deg, #061a5a00 45%, #061a5acc 100%), url('/arpa-kv-bg.webp') center top / cover; opacity: 1; }
+>>>>>>> 86c0fb6c462543fe2e279b56663956f41f37615f
