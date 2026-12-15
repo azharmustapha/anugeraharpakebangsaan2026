@@ -137,7 +137,7 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
     if (loading) {
         return (
             <div className="min-h-[calc(100svh-8rem)] bg-slate-50 flex flex-col items-center justify-center text-slate-500 gap-3">
-                <Loader2 className="w-8 h-8 animate-spin text-[#101e35]" />
+                <Loader2 className="w-8 h-8 animate-spin text-[#0c1d4b]" />
                 <p className="text-sm font-bold tracking-tight">Menyediakan tiket anda…</p>
             </div>
         );
@@ -146,10 +146,10 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
     if (errorMsg || !data) {
         return (
             <div className="min-h-[calc(100svh-8rem)] bg-slate-50 flex flex-col items-center justify-center p-6 text-center">
-                <h1 className="text-xl font-bold text-[#101e35] mb-2">{notFound ? 'Kad Tidak Ditemui' : 'Kad Belum Dapat Dimuatkan'}</h1>
+                <h1 className="text-xl font-bold text-[#0c1d4b] mb-2">{notFound ? 'Kad Tidak Ditemui' : 'Kad Belum Dapat Dimuatkan'}</h1>
                 <p role="alert" className="text-sm text-slate-500 max-w-xs mb-8">{errorMsg}</p>
                 {!notFound && <button type="button" onClick={() => setRetryAttempt(value => value + 1)} className="primary-action mb-4">Cuba Lagi</button>}
-                <Link href="/daftar" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#101e35] text-white text-sm font-bold hover:bg-[#101e35]/90 transition-colors">
+                <Link href="/daftar" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0c1d4b] text-white text-sm font-bold hover:bg-[#0c1d4b]/90 transition-colors">
                     <ArrowLeft className="w-4 h-4" />
                     <span>Kembali ke Pengesahan</span>
                 </Link>
@@ -163,13 +163,13 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
 
                 {/* Bar Navigasi Atas */}
                 <div className="flex items-center justify-between mb-6 px-2">
-                    <Link href="/" className="flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-[#101e35] transition-colors">
+                    <Link href="/" className="flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-[#0c1d4b] transition-colors">
                         <ArrowLeft className="w-5 h-5" />
                         <span>Utama</span>
                     </Link>
                     <button
                         onClick={handleKongsi}
-                        className="flex items-center gap-1.5 text-xs font-bold bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-full text-[#101e35] hover:bg-slate-50 transition-colors"
+                        className="flex items-center gap-1.5 text-xs font-bold bg-white shadow-sm border border-slate-200 px-4 py-2 rounded-full text-[#0c1d4b] hover:bg-slate-50 transition-colors"
                     >
                         <Share2 className="w-4 h-4" />
                         <span>{copied ? 'Disalin!' : 'Kongsi'}</span>
@@ -223,7 +223,7 @@ export default function PasportPage({ params }: { params: Promise<{ token: strin
                     <div className="pt-4 flex justify-center">
                         <Link
                             href="/atur-cara"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#101e35] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0c1d4b] transition-colors"
                         >
                             <span>Lihat Tentatif Majlis</span>
                             <ArrowRight className="w-3.5 h-3.5" />

@@ -51,7 +51,7 @@ export function RegistrationForm({ session, fetching = false, sessionError = '',
       <p className="mb-6 text-sm leading-relaxed text-slate-600">Masukkan nombor kad pengenalan yang telah dipradaftar. Tiket digital anda, termasuk nombor meja jika telah ditetapkan oleh urus setia, tersedia selepas kehadiran disahkan.</p>
       {fetching && <p className="mb-4 flex items-center gap-2 text-sm" role="status"><Loader2 className="size-4 animate-spin" />Memuatkan sesi…</p>}
       {(error || sessionError) && <p role="alert" id={`${id}-error`} className="mb-5 flex items-start gap-2 rounded-lg bg-red-50 p-4 text-sm leading-relaxed text-red-700"><AlertCircle className="size-5 shrink-0" />{error || sessionError}</p>}
-      {!fetching && !session && !sessionError && <p className="mb-5 rounded-md border border-[#ddd3b9] bg-[#eee8d9] p-3 text-xs leading-relaxed text-[#63542f]" role="status">Pengesahan belum dibuka. Sila tunggu makluman rasmi daripada urus setia.</p>}
+      {!fetching && !session && !sessionError && <p className="mb-5 rounded-md border border-[#b1cde5] bg-[#d5e1f2] p-3 text-xs leading-relaxed text-[#244b6e]" role="status">Pengesahan belum dibuka. Sila tunggu makluman rasmi daripada urus setia.</p>}
       <form onSubmit={submit} aria-busy={loading}>
         <label htmlFor={`${id}-identity`} className="mb-2 block text-sm font-semibold">Nombor kad pengenalan</label>
         <input id={`${id}-identity`} name="identity" type="text" inputMode="numeric" autoComplete="off" maxLength={20} required

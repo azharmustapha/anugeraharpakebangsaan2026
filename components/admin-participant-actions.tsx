@@ -9,7 +9,7 @@ export function AdminParticipantActions({ participant, onPreview }: { participan
   const [copying, setCopying] = useState(false);
   const [feedback, setFeedback] = useState<{ copied: boolean; url: string } | null>(null);
   const cardPath = `/kad/${encodeURIComponent(participant.token_pasport)}`;
-  const actionClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-[#987b3c] hover:bg-[#f6f3eb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101e35] disabled:opacity-50';
+  const actionClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-[#2a6eaa] hover:bg-[#e9eff8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c1d4b] disabled:opacity-50';
 
   async function copyLink() {
     setCopying(true); setFeedback(null);

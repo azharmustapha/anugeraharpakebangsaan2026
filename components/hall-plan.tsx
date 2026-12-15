@@ -89,22 +89,22 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
           {location && <desc id={descId}>{location.directions}</desc>}
           <defs>
             <radialGradient id={id('floor')} cx="50%" cy="45%" r="75%">
-              <stop offset="0" stopColor="#182b4d" /><stop offset="1" stopColor="#0b1628" />
+              <stop offset="0" stopColor="#11296a" /><stop offset="1" stopColor="#09163a" />
             </radialGradient>
             <pattern id={id('grid')} width="60" height="60" patternUnits="userSpaceOnUse">
-              <path d="M60 0H0V60" fill="none" stroke="rgba(229,213,174,.05)" strokeWidth="2" />
+              <path d="M60 0H0V60" fill="none" stroke="rgba(165,204,238,.05)" strokeWidth="2" />
             </pattern>
             <linearGradient id={id('stage')} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#e8d096" /><stop offset=".55" stopColor="#c9aa63" /><stop offset="1" stopColor="#a8873f" />
+              <stop offset="0" stopColor="#8bc2f3" /><stop offset=".55" stopColor="#519bdb" /><stop offset="1" stopColor="#2c78bb" />
             </linearGradient>
             <linearGradient id={id('screen')} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#4a86e0" /><stop offset="1" stopColor="#1c4592" />
+              <stop offset="0" stopColor="#4279e8" /><stop offset="1" stopColor="#1d44b0" />
             </linearGradient>
             <linearGradient id={id('carpet')} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#8a1b29" /><stop offset=".5" stopColor="#ad2c3f" /><stop offset="1" stopColor="#8a1b29" />
+              <stop offset="0" stopColor="#8c2019" /><stop offset=".5" stopColor="#b82b21" /><stop offset="1" stopColor="#8c2019" />
             </linearGradient>
             <radialGradient id={id('active')} cx="40%" cy="35%" r="70%">
-              <stop offset="0" stopColor="#f6e4b0" /><stop offset="1" stopColor="#c9a24e" />
+              <stop offset="0" stopColor="#afd5f7" /><stop offset="1" stopColor="#3991de" />
             </radialGradient>
             <filter id={id('glow')} x="-60%" y="-60%" width="220%" height="220%">
               <feGaussianBlur stdDeviation="7" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>

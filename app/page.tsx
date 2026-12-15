@@ -32,9 +32,11 @@ export default function HomePage() {
   return (
     <main className={`${styles.home} ceremony-home`}>
       <section className={styles.hero} aria-labelledby="home-title">
-        <Image src="/arpa-batik.webp" alt="" fill preload sizes="100vw" className={styles.backdrop} />
+        <Image src="/arpa-kv-bg.webp" alt="" fill preload sizes="100vw" className={styles.backdrop} />
         <div className={styles.heroInner}>
           <div className={styles.introduction}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/arpa-logo-r.webp" alt="" aria-hidden="true" className={styles.kvLogo} width={640} height={666} />
             <p className={styles.invitation}>Agenda Reformasi Perkhidmatan Awam (ARPA)</p>
             <h1 id="home-title" aria-label="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026">Majlis Pengiktirafan<br />ARPA Tahun 2026</h1>
             <div className={styles.goldRule} aria-hidden="true"><span />✦<span /></div>

@@ -88,19 +88,19 @@ export default function AturCaraPage() {
     }, []);
 
     return (
-        <div className="min-h-[calc(100svh-8rem)] bg-[#f6f3eb] flex flex-col items-center p-4 py-8 font-sans selection:bg-slate-200">
+        <div className="min-h-[calc(100svh-8rem)] bg-[#e9eff8] flex flex-col items-center p-4 py-8 font-sans selection:bg-slate-200">
             <div className="w-full max-w-2xl">
 
                 {/* Bar Navigasi Atas */}
                 <div className="flex items-center justify-between mb-8 px-2">
                     <Link
                         href="/"
-                        className="flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-[#101e35] transition-colors"
+                        className="flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-[#0c1d4b] transition-colors"
                     >
                         <ArrowLeft className="w-5 h-5" />
                         <span>Utama</span>
                     </Link>
-                    <div className="inline-flex items-center gap-1 bg-[#101e35] text-white px-3 py-1.5 rounded-full text-[10px] font-bold ">
+                    <div className="inline-flex items-center gap-1 bg-[#0c1d4b] text-white px-3 py-1.5 rounded-full text-[10px] font-bold ">
                         Atur cara majlis
                     </div>
                 </div>
@@ -112,7 +112,7 @@ export default function AturCaraPage() {
                     {perhimpunan && (
                         <div className="registration-panel p-5 space-y-3">
                             <p className="session-code">{perhimpunan.kod_sesi}</p>
-                            <h2 className="font-bold text-[#101e35] text-base leading-snug">
+                            <h2 className="font-bold text-[#0c1d4b] text-base leading-snug">
                                 {perhimpunan.tajuk}
                             </h2>
                             {showTheme && <EventTheme tema={perhimpunan.tema} />}
@@ -133,7 +133,7 @@ export default function AturCaraPage() {
                 {/* Kandungan Garis Masa (Timeline) */}
                 {loading ? (
                     <div className="flex flex-col items-center justify-center py-12 text-slate-500 gap-3">
-                        <Loader2 className="w-8 h-8 animate-spin text-[#101e35]" />
+                        <Loader2 className="w-8 h-8 animate-spin text-[#0c1d4b]" />
                         <span className="text-sm font-bold">Memuatkan atur cara...</span>
                     </div>
                 ) : errorMsg ? (
@@ -152,12 +152,12 @@ export default function AturCaraPage() {
                                     {/* Penunjuk Garis Masa */}
                                     <div className="absolute -left-8 top-1.5 flex items-center justify-center bg-slate-50 py-1">
                                         {isDone ? (
-                                            <div className="h-6 w-6 rounded-full bg-[#101e35] text-white flex items-center justify-center shadow-md">
+                                            <div className="h-6 w-6 rounded-full bg-[#0c1d4b] text-white flex items-center justify-center shadow-md">
                                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                             </div>
                                         ) : isCurrent ? (
-                                            <div className="h-6 w-6 rounded-full bg-white border-2 border-[#987b3c] flex items-center justify-center shadow-md">
-                                                <div className="h-2 w-2 rounded-full bg-[#101e35] animate-pulse motion-reduce:animate-none"></div>
+                                            <div className="h-6 w-6 rounded-full bg-white border-2 border-[#2a6eaa] flex items-center justify-center shadow-md">
+                                                <div className="h-2 w-2 rounded-full bg-[#0c1d4b] animate-pulse motion-reduce:animate-none"></div>
                                             </div>
                                         ) : (
                                             <div className="h-6 w-6 rounded-full bg-white border-2 border-slate-200 flex items-center justify-center">
@@ -174,8 +174,8 @@ export default function AturCaraPage() {
 
                                         <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
                                             <h2 id={`agenda-group-${group.id}`} className="inline-flex items-center gap-1.5 text-xs font-bold font-mono tracking-wider">
-                                                <Clock className={`w-3.5 h-3.5 ${isDone ? 'text-slate-500' : 'text-[#101e35]'}`} />
-                                                <span className={isDone ? 'text-slate-500' : 'text-[#101e35]'}>
+                                                <Clock className={`w-3.5 h-3.5 ${isDone ? 'text-slate-500' : 'text-[#0c1d4b]'}`} />
+                                                <span className={isDone ? 'text-slate-500' : 'text-[#0c1d4b]'}>
                                                     {group.masa_mula ? `${formatTime(group.masa_mula)}${endTime ? ` - ${formatTime(endTime)}` : ''}` : 'Mengikut turutan'}
                                                 </span>
                                             </h2>
@@ -186,7 +186,7 @@ export default function AturCaraPage() {
                                                 </span>
                                             )}
                                             {isCurrent && (
-                                                <span className="text-[10px] font-bold  text-[#101e35]">
+                                                <span className="text-[10px] font-bold  text-[#0c1d4b]">
                                                     Blok masa semasa
                                                 </span>
                                             )}
@@ -197,7 +197,7 @@ export default function AturCaraPage() {
                                                 const description = getAgendaDescription(item, group.items);
                                                 return (
                                                 <li key={item.id} className="py-3 first:pt-0 last:pb-0">
-                                                    <h3 className={`text-base font-bold leading-snug ${item.status_selesai ? 'text-slate-500 line-through decoration-slate-300 decoration-2' : 'text-[#101e35]'}`}>
+                                                    <h3 className={`text-base font-bold leading-snug ${item.status_selesai ? 'text-slate-500 line-through decoration-slate-300 decoration-2' : 'text-[#0c1d4b]'}`}>
                                                         {item.tajuk_agenda}
                                                     </h3>
                                                     {description && <p className="mt-2 text-sm leading-relaxed text-slate-500 whitespace-pre-line">{description}</p>}

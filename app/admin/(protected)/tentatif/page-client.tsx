@@ -127,9 +127,9 @@ export default function UrusTentatifPage() {
 
                 <div className="flex items-center gap-4 mb-8">
                     <Link href="/admin" className="p-3 bg-white border border-slate-200 rounded-full hover:bg-slate-50 transition-colors">
-                        <ArrowLeft className="w-5 h-5 text-[#101e35]" />
+                        <ArrowLeft className="w-5 h-5 text-[#0c1d4b]" />
                     </Link>
-                    <h1 className="text-2xl font-bold text-[#101e35] tracking-tight">Pengurusan Tentatif</h1>
+                    <h1 className="text-2xl font-bold text-[#0c1d4b] tracking-tight">Pengurusan Tentatif</h1>
                 </div>
 
                 <div className="mb-8 rounded-3xl bg-white border border-slate-100 p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
@@ -138,7 +138,7 @@ export default function UrusTentatifPage() {
                         disabled={saving}
                         value={sesiDipilih}
                         onChange={(e) => handlePilihSesi(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-[#101e35] focus:outline-none focus:border-black transition-all"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-[#0c1d4b] focus:outline-none focus:border-black transition-all"
                     >
                         {senaraiSesi.map((s) => (
                             <option key={s.id} value={s.id}>{s.tajuk} ({s.kod_sesi})</option>
@@ -157,13 +157,13 @@ export default function UrusTentatifPage() {
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
 
                     <div className="md:col-span-2 rounded-2xl bg-white border border-slate-100 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] h-fit">
-                        <h2 className="text-lg font-bold text-[#101e35] mb-6">{editingId ? 'Edit Agenda' : 'Borang Agenda'}</h2>
+                        <h2 className="text-lg font-bold text-[#0c1d4b] mb-6">{editingId ? 'Edit Agenda' : 'Borang Agenda'}</h2>
                         <form onSubmit={handleSimpanAgenda}>
                           <fieldset disabled={saving || agendaLoading || !sesiDipilih} className="space-y-5 disabled:opacity-50">
                             <div>
                                 <label htmlFor="agenda-title" className="block text-xs font-bold text-slate-500 mb-1.5 ml-1">Aktiviti / Tajuk</label>
                                 <input id="agenda-title" ref={titleInputRef} type="text" required placeholder="Cth: Ucapan Perasmian" value={agendaTajuk} onChange={(e) => setAgendaTajuk(e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus:outline-none focus:border-black transition-all" />
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#0c1d4b] focus:outline-none focus:border-black transition-all" />
                             </div>
                             <div className="grid grid-cols-1 gap-4">
                                 <div>
@@ -180,15 +180,15 @@ export default function UrusTentatifPage() {
                                 <div>
                                     <label htmlFor="agenda-order" className="block text-xs font-bold text-slate-500 mb-1.5 ml-1">Turutan</label>
                                     <input id="agenda-order" type="number" required value={agendaTurutan} onChange={(e) => setAgendaTurutan(Number(e.target.value))}
-                                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus:outline-none focus:border-black transition-all" />
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#0c1d4b] focus:outline-none focus:border-black transition-all" />
                                 </div>
                             </div>
                             <div>
                                 <label htmlFor="agenda-description" className="block text-xs font-bold text-slate-500 mb-1.5 ml-1">Keterangan (Pilihan)</label>
                                 <textarea id="agenda-description" rows={2} placeholder="Butiran tambahan..." value={agendaKeterangan} onChange={(e) => setAgendaKeterangan(e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus:outline-none focus:border-black transition-all" />
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#0c1d4b] focus:outline-none focus:border-black transition-all" />
                             </div>
-                            <button type="submit" disabled={saving || agendaLoading || !sesiDipilih} className="w-full py-4 rounded-full bg-[#101e35] text-white text-sm font-bold shadow-lg hover:bg-[#101e35]/90 transition-colors mt-2 disabled:opacity-50">
+                            <button type="submit" disabled={saving || agendaLoading || !sesiDipilih} className="w-full py-4 rounded-full bg-[#0c1d4b] text-white text-sm font-bold shadow-lg hover:bg-[#0c1d4b]/90 transition-colors mt-2 disabled:opacity-50">
                                 {saving ? 'Menyimpan...' : editingId ? 'Simpan Perubahan' : 'Tambah Agenda'}
                             </button>
                             {editingId && <button type="button" onClick={() => resetForm(senaraiAturCara)} className="w-full py-3 text-sm font-bold text-slate-500">Batal Edit</button>}
@@ -197,7 +197,7 @@ export default function UrusTentatifPage() {
                     </div>
 
                     <div className="md:col-span-3 rounded-2xl bg-white border border-slate-100 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-                        <div className="flex items-center gap-2 mb-6 text-lg font-bold text-[#101e35]">
+                        <div className="flex items-center gap-2 mb-6 text-lg font-bold text-[#0c1d4b]">
                             <ListOrdered className="w-5 h-5" />
                             <h2>Senarai Tentatif Semasa</h2>
                         </div>
@@ -215,11 +215,11 @@ export default function UrusTentatifPage() {
                                         </div>
                                         <div className="flex-1 min-w-0 basis-40">
                                             <div className="text-slate-500 font-bold text-sm mb-1">{item.masa_mula ? `${formatTime(item.masa_mula)}${item.masa_tamat ? ` - ${formatTime(item.masa_tamat)}` : ''}` : 'Mengikut turutan'}</div>
-                                            <div className="font-bold text-[#101e35] text-base break-words">{item.tajuk_agenda}</div>
+                                            <div className="font-bold text-[#0c1d4b] text-base break-words">{item.tajuk_agenda}</div>
                                             {item.keterangan && <div className="text-sm text-slate-500 mt-1 break-words">{item.keterangan}</div>}
                                         </div>
                                         <div className="flex gap-1 shrink-0 ml-auto">
-                                            <button type="button" onClick={() => handleEditAgenda(item)} disabled={saving || agendaLoading} aria-label={`Edit agenda: ${item.tajuk_agenda}`} title="Edit agenda" className="p-2 rounded-lg text-[#101e35] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#101e35] disabled:opacity-50">
+                                            <button type="button" onClick={() => handleEditAgenda(item)} disabled={saving || agendaLoading} aria-label={`Edit agenda: ${item.tajuk_agenda}`} title="Edit agenda" className="p-2 rounded-lg text-[#0c1d4b] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#0c1d4b] disabled:opacity-50">
                                                 <Pencil aria-hidden="true" className="w-4 h-4" />
                                             </button>
                                             <button type="button" onClick={() => handlePadamAgenda(item)} disabled={saving || agendaLoading} aria-label={`Padam agenda: ${item.tajuk_agenda}`} title="Padam agenda" className="p-2 rounded-lg text-red-600 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-600 disabled:opacity-50">

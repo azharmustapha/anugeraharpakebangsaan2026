@@ -74,7 +74,7 @@ export default function TayanganDewanPage() {
 
     return (
         <div ref={screenRef}
-            style={isFullscreen ? { backgroundColor: '#091727', padding: 0 } : undefined}
+            style={isFullscreen ? { backgroundColor: '#091537', padding: 0 } : undefined}
             className={isFullscreen ? 'h-dvh w-full overflow-y-auto font-sans' : styles.page}>
 
             {isFullscreen ? <AssemblyDisplay event={perhimpunan} count={jumlahHadir} loading={loading}
@@ -109,7 +109,7 @@ export default function TayanganDewanPage() {
 
             <main>
                 <div className={styles.poster}>
-                    <Image src="/arpa-invitation.svg" alt="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026" width={4094} height={1516} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1216px) calc(100vw - 4rem), 1152px" preload className={styles.banner} />
+                    <Image src="/arpa-kv-card.webp" alt="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026" width={1600} height={593} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1216px) calc(100vw - 4rem), 1152px" preload className={styles.banner} />
                 </div>
                 <div className={styles.stage}>
                     <section className={styles.invitation} aria-labelledby="event-title" aria-busy={loading}>
