@@ -36,7 +36,7 @@ export default function HomePage() {
         <div className={styles.heroInner}>
           <div className={styles.introduction}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/arpa-kv-logo.webp" alt="" aria-hidden="true" className={styles.kvLogo} width={325} height={340} />
+            <img src="/arpa-logo-r.webp" alt="" aria-hidden="true" className={styles.kvLogo} width={640} height={666} />
             <p className={styles.invitation}>Agenda Reformasi Perkhidmatan Awam (ARPA)</p>
             <h1 id="home-title" aria-label="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026">Majlis Pengiktirafan<br />ARPA Tahun 2026</h1>
             <div className={styles.goldRule} aria-hidden="true"><span />✦<span /></div>

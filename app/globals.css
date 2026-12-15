@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* Poster KV typefaces. Licensed web font files go in public/fonts; installed copies are used first. */
-@font-face { font-family: "ARPA Operetta"; src: local("Operetta 12"), local("Operetta12-Regular"), local("Operetta 12 Regular"); font-weight: 400 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "ARPA Century Gothic"; src: local("Century Gothic Bold Italic"), local("CenturyGothic-BoldItalic"), local("Century Gothic Pro Bold Italic"), local("CenturyGothicPro-BoldIt"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "ARPA Operetta"; src: local("Operetta 12"), local("Operetta12-Regular"), url("/fonts/operetta-12-regular.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "ARPA Century Gothic"; src: local("Century Gothic Bold Italic"), local("CenturyGothic-BoldItalic"), url("/fonts/century-gothic-bold-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
 :root { --font-display: "ARPA Operetta", var(--font-display-fallback), Georgia, serif; --font-tagline: "ARPA Century Gothic", var(--font-tagline-fallback), "Century Gothic", sans-serif; }
 
 :root {

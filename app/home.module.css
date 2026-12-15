@@ -99,7 +99,7 @@
 /* Poster KV: logo mark above the title, chrome title, gold rule, royal stage. */
 .hero { background: radial-gradient(120% 90% at 50% 35%, #123aa8 0%, #0b2a86 45%, #061a5a 100%); }
 .hero::after { background: linear-gradient(90deg, #061a5a55, #061a5a00 55%, #061a5a44); }
-.kvLogo { display: block; width: clamp(5.5rem, 9vw, 8.5rem); height: auto; margin: -1rem 0 .75rem -.75rem; filter: drop-shadow(0 10px 24px #00113f88); }
+.kvLogo { display: block; width: clamp(7.5rem, 13vw, 11.5rem); height: auto; margin: 0 0 1.5rem; filter: drop-shadow(0 14px 28px #00113fb3) drop-shadow(0 0 18px #4cb6f240); }
 .introduction h1 { font-weight: 500; letter-spacing: -.01em; }
 .goldRule { color: #c9a45a; }
 .lead { color: #9fd6f7; font-family: var(--font-tagline); font-weight: 700; font-style: italic; }
@@ -108,6 +108,6 @@
 .actions :global(.primary-action) { background: linear-gradient(180deg, #1d56d6, #0b2f8f); border-color: #0b2f8f; }
 .savedCard, .loading { background: #fff; border-color: #4cb6f2; }
 .status i { background: #e2372b; }
-@media (max-width: 700px) { .hero::after { background: linear-gradient(180deg, #061a5a00, #061a5a44 25rem, #061a5a 42rem); } .kvLogo { margin-top: 0; } }
+@media (max-width: 700px) { .hero::after { background: linear-gradient(180deg, #061a5a00, #061a5a44 25rem, #061a5a 42rem); } .kvLogo { width: 7rem; margin-bottom: 1.25rem; } }
 .actions :global(.checkin-heading) h2 { background: none; color: #0c1d4b; filter: none; }
 .actions :global(.checkin-heading) > p { color: #1d5fb0; }
