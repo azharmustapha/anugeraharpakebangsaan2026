@@ -42,7 +42,7 @@ export default function HallPlanAdminPage() {
   const withTable = current.filter(row => row.no_meja && row.no_meja.trim()).length;
   const previewTable = findHallTable(preview);
 
-  return <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 text-[#101e35] sm:px-6">
+  return <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 text-[#0c1d4b] sm:px-6">
     <header>
       <Link href="/admin" className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm"><ArrowLeft className="size-4" />Dashboard</Link>
       <h1 className="flex items-center gap-3 text-3xl font-semibold tracking-tight"><MapIcon className="size-7" />Pelan dewan</h1>

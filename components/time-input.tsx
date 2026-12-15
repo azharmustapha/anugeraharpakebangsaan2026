@@ -11,7 +11,7 @@ export function TimeInput({ id, value, onChange, required = false, disabled = fa
   disabled?: boolean;
 }) {
   return (
-    <div className="relative w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus-within:border-black transition-all">
+    <div className="relative w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#0c1d4b] focus-within:border-black transition-all">
       <span aria-hidden="true">{value ? formatTime(value) : 'Pilih masa'}</span>
       <Clock aria-hidden="true" className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2" />
       <input

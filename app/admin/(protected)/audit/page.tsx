@@ -27,7 +27,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   } catch { failed = true; }
   if (nextCursor) filters.set('sebelum', nextCursor);
 
-  return <main className="min-h-[calc(100svh-8rem)] px-4 py-7 text-[#101e35] sm:px-6 lg:px-10 lg:py-10">
+  return <main className="min-h-[calc(100svh-8rem)] px-4 py-7 text-[#0c1d4b] sm:px-6 lg:px-10 lg:py-10">
     <div className="mx-auto max-w-7xl space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div><p className="mb-1.5 text-sm text-slate-500">Panel urus setia</p><h1 className="flex items-center gap-3 text-2xl font-bold sm:text-3xl"><ShieldCheck className="size-7" />Jejak Audit</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500">Sejarah perubahan sesi, peserta, kehadiran, tentatif, cabutan dan akses pentadbir.</p></div>

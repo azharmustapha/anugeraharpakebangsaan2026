@@ -74,7 +74,7 @@ function AdminLoginForm() {
     <main className="mx-auto flex min-h-[calc(100svh-8rem)] w-full max-w-md flex-col justify-center px-4 py-12 sm:py-16">
       <div className="mb-6"><ConcertRibbon /></div>
       <header className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight text-[#101e35]">Log masuk pentadbir</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-[#0c1d4b]">Log masuk pentadbir</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">Urus sesi majlis, atur cara dan rekod kehadiran Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026 menggunakan akaun urus setia anda.</p>
       </header>
       <div className="denim-panel p-6 sm:p-8">
@@ -86,13 +86,13 @@ function AdminLoginForm() {
           <fieldset disabled={loading} className="min-w-0 space-y-5">
             <legend className="sr-only">Maklumat akaun pentadbir</legend>
             <div>
-              <label htmlFor="admin-email" className="mb-2 block text-sm font-semibold text-[#101e35]">E-mel pentadbir</label>
+              <label htmlFor="admin-email" className="mb-2 block text-sm font-semibold text-[#0c1d4b]">E-mel pentadbir</label>
               <input id="admin-email" name="email" type="email" autoComplete="username" autoCapitalize="none" spellCheck={false}
                 required maxLength={254} placeholder="nama@organisasi.gov.my"
                 aria-invalid={reason === 'invalid_credentials'} aria-describedby={reason ? 'login-error' : undefined} className="registration-input" />
             </div>
             <div>
-              <label htmlFor="admin-password" className="mb-2 block text-sm font-semibold text-[#101e35]">Kata laluan</label>
+              <label htmlFor="admin-password" className="mb-2 block text-sm font-semibold text-[#0c1d4b]">Kata laluan</label>
               <div className="relative">
                 <input id="admin-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password"
                   required maxLength={1024} placeholder="Masukkan kata laluan"
@@ -101,7 +101,7 @@ function AdminLoginForm() {
                   aria-describedby={capsLock ? 'password-caps-lock' : reason ? 'login-error' : undefined} className="registration-input pr-12" />
                 <button type="button" aria-label={showPassword ? 'Sembunyikan kata laluan' : 'Tunjukkan kata laluan'} aria-pressed={showPassword}
                   aria-controls="admin-password" onClick={() => setShowPassword(value => !value)}
-                  className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-slate-600 hover:text-[#101e35] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101e35]">
+                  className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-slate-600 hover:text-[#0c1d4b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c1d4b]">
                   {showPassword ? <EyeOff aria-hidden="true" className="h-5 w-5" /> : <Eye aria-hidden="true" className="h-5 w-5" />}
                 </button>
               </div>
@@ -115,12 +115,12 @@ function AdminLoginForm() {
           {loading && <p role="status" className="mt-3 text-center text-sm text-slate-600">Mengesahkan akaun dan akses pentadbir. Sila tunggu.</p>}
         </form>
         <details className="mt-6 border-t border-slate-200 pt-5 text-sm leading-relaxed text-slate-600">
-          <summary className="cursor-pointer rounded-sm font-semibold text-[#101e35] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101e35]">Masih tidak dapat log masuk?</summary>
+          <summary className="cursor-pointer rounded-sm font-semibold text-[#0c1d4b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c1d4b]">Masih tidak dapat log masuk?</summary>
           <p className="mt-3">Pastikan e-mel akaun telah disahkan dan akses pentadbir diberikan oleh urus setia. Jika terlupa kata laluan, hubungi urus setia untuk menetapkan semula.</p>
         </details>
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
-        <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-[#101e35] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101e35]">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-[#0c1d4b] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c1d4b]">
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />Kembali ke halaman utama
         </Link>
         <span className="inline-flex items-center gap-1.5"><Lock aria-hidden="true" className="h-3.5 w-3.5" />Akses urus setia sahaja</span>

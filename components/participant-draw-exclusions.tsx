@@ -39,7 +39,7 @@ export function ParticipantDrawExclusions({ eventId, participant, disabled, onSa
   return <div className="min-w-40" aria-busy={saving}>
     <fieldset disabled={disabled || saving} aria-label={`Pengecualian cabutan bertuah ${participant.nama_pegawai}`}>
       <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm has-disabled:cursor-wait has-disabled:opacity-50">
-        <input type="checkbox" className="size-4 accent-[#101e35]" checked={isExcludedFromLuckyDraw(flags)} onChange={e => void save(e.target.checked)} />
+        <input type="checkbox" className="size-4 accent-[#0c1d4b]" checked={isExcludedFromLuckyDraw(flags)} onChange={e => void save(e.target.checked)} />
         Cabutan bertuah
       </label>
     </fieldset>

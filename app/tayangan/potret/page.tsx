@@ -124,7 +124,7 @@ export default function TayanganPotretPage() {
                     <div className={styles.qr} style={{ width: qrSize, height: qrSize }}>
                         {active && registrationUrl ? (
                             <QRCodeSVG value={registrationUrl} size={qrSize} level="M" marginSize={QR_MARGIN}
-                                bgColor="#ffffff" fgColor="#091727" role="img"
+                                bgColor="#ffffff" fgColor="#091537" role="img"
                                 title="Kod QR pengesahan kehadiran sesi aktif" />
                         ) : (
                             <div className={styles.qrPlaceholder}>

@@ -53,14 +53,14 @@ export function AdminPassportDialog({ data, onClose }: { data: PassportData; onC
   return (
     <dialog ref={dialogRef} aria-labelledby="passport-dialog-title"
       onCancel={event => { event.preventDefault(); if (!saving) onClose(); }}
-      className="fixed inset-0 m-auto max-h-[92svh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-2xl bg-slate-50 p-0 text-[#101e35] shadow-2xl backdrop:bg-[#18263b]/60">
+      className="fixed inset-0 m-auto max-h-[92svh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-2xl bg-slate-50 p-0 text-[#0c1d4b] shadow-2xl backdrop:bg-[#0e2259]/60">
       <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4">
         <div>
           <h2 id="passport-dialog-title" className="flex items-center gap-2 font-semibold"><RefreshCw className="size-4" /> Jana semula tiket kehadiran</h2>
           <p className="mt-1 text-xs text-slate-500">Semak tiket kehadiran dan muat turun salinan PNG atau PDF.</p>
         </div>
         <button type="button" autoFocus disabled={saving !== null} onClick={onClose} aria-label="Tutup pratonton tiket kehadiran"
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101e35] disabled:opacity-40"><X className="size-5" /></button>
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c1d4b] disabled:opacity-40"><X className="size-5" /></button>
       </div>
       <div className="p-4 sm:p-6"><PassportCard data={data} cardRef={cardRef} /></div>
       <div className="sticky bottom-0 space-y-3 border-t border-slate-200 bg-white p-4 sm:px-6">

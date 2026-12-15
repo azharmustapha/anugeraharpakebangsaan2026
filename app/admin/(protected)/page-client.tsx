@@ -60,7 +60,7 @@ export default function AdminPage() {
   const registrations = ready && snapshot ? snapshot.registrations : [];
   const participantUrl = `/admin/peserta${selected ? `?sesi=${encodeURIComponent(selected)}` : ''}`;
 
-  return <main className="min-h-[calc(100svh-8rem)] px-4 py-7 text-[#101e35] sm:px-6 lg:px-10 lg:py-10">
+  return <main className="min-h-[calc(100svh-8rem)] px-4 py-7 text-[#0c1d4b] sm:px-6 lg:px-10 lg:py-10">
     <div className="mx-auto max-w-7xl space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-5">
         <div><p className="mb-1.5 text-sm font-medium text-slate-500">Urus Setia Majlis Pengiktirafan ARPA</p><h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Dashboard Admin</h1><p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-500">Pantau jemputan, pengesahan kehadiran dan perjalanan sesi majlis.</p></div>
@@ -77,7 +77,7 @@ export default function AdminPage() {
           </div>
           <div className="space-y-3 text-xs"><span className={'inline-flex items-center gap-2 rounded-full px-3 py-2 ' + (session?.status_aktif ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600')}><span className={'size-1.5 rounded-full ' + (session?.status_aktif ? 'bg-emerald-600' : 'bg-slate-400')} />{session ? session.status_aktif ? 'Pengesahan dibuka' : 'Pengesahan ditutup' : 'Tiada sesi dipilih'}</span><p className="flex items-center gap-2 text-slate-500"><RefreshCw className="size-3.5" />Semakan data setiap 10 saat</p></div>
         </div>
-        <details className="mt-5 border-t border-slate-100 pt-4"><summary className="w-fit cursor-pointer py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101e35]">Urus status dan maklumat sesi</summary><div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={saving || loading || Boolean(sessionError) || !session || session.status_aktif} onClick={() => setActive(selected)} className="primary-action">Aktifkan sesi dipilih</button><button type="button" disabled={saving || loading || Boolean(sessionError) || !sessions.some(row => row.status_aktif)} onClick={() => setActive(null)} className="secondary-action disabled:opacity-50">Tutup pengesahan</button></div>{session && <SessionEditor key={session.id} session={session} onSaved={async () => receiveSessions(await loadAdminSessions(getBrowserSupabase()))} />}</details>
+        <details className="mt-5 border-t border-slate-100 pt-4"><summary className="w-fit cursor-pointer py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c1d4b]">Urus status dan maklumat sesi</summary><div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={saving || loading || Boolean(sessionError) || !session || session.status_aktif} onClick={() => setActive(selected)} className="primary-action">Aktifkan sesi dipilih</button><button type="button" disabled={saving || loading || Boolean(sessionError) || !sessions.some(row => row.status_aktif)} onClick={() => setActive(null)} className="secondary-action disabled:opacity-50">Tutup pengesahan</button></div>{session && <SessionEditor key={session.id} session={session} onSaved={async () => receiveSessions(await loadAdminSessions(getBrowserSupabase()))} />}</details>
       </section>
       <AdminOverview registrations={registrations} attendance={attendance} ready={ready} />
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white" aria-labelledby="recent-attendance-title">

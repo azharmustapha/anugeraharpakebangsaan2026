@@ -62,7 +62,7 @@ function DaftarContent() {
 
   return <main className="mx-auto max-w-lg px-4 py-10 sm:py-14">
     <div className="mb-6"><ConcertRibbon /></div>
-    <h1 className="mb-3 text-3xl font-bold tracking-tight text-[#101e35]">{session?.tajuk || 'Pengesahan Kehadiran'}</h1>
+    <h1 className="mb-3 text-3xl font-bold tracking-tight text-[#0c1d4b]">{session?.tajuk || 'Pengesahan Kehadiran'}</h1>
     {session && <div className="mb-7 space-y-2 text-sm text-slate-600">
       {showTheme && <EventTheme tema={session.tema} />}
       <p className="flex items-center gap-2"><CalendarDays className="h-4 w-4 shrink-0" />{formatDate(session.tarikh)} · {formatTime(session.masa_mula)}</p>

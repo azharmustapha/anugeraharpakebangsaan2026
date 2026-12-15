@@ -49,9 +49,9 @@ export default function TambahSesiPage() {
 
                 <div className="flex items-center gap-4 mb-8">
                     <Link href="/admin" className="p-3 bg-white border border-slate-200 rounded-full hover:bg-slate-50 transition-colors">
-                        <ArrowLeft className="w-5 h-5 text-[#101e35]" />
+                        <ArrowLeft className="w-5 h-5 text-[#0c1d4b]" />
                     </Link>
-                    <h1 className="text-2xl font-bold text-[#101e35] tracking-tight">Daftar Sesi Perhimpunan</h1>
+                    <h1 className="text-2xl font-bold text-[#0c1d4b] tracking-tight">Daftar Sesi Perhimpunan</h1>
                 </div>
 
                 {mesej && (
@@ -67,7 +67,7 @@ export default function TambahSesiPage() {
                         <div>
                             <label className="block text-xs font-bold text-slate-500 mb-2 ml-1">Tajuk Majlis</label>
                             <input type="text" required maxLength={200} placeholder="Cth: Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026" value={tajuk} onChange={(e) => setTajuk(e.target.value)}
-                                className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus:outline-none focus:border-black transition-all" />
+                                className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#0c1d4b] focus:outline-none focus:border-black transition-all" />
                         </div>
                         <fieldset disabled={saving} className="min-w-0">
                             <legend className="mb-3 text-sm font-semibold">Tema majlis</legend>
@@ -79,7 +79,7 @@ export default function TambahSesiPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label htmlFor="session-date" className="block text-xs font-bold text-slate-500 mb-2 ml-1">Tarikh</label>
-                                <div className="relative w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus-within:border-black transition-all">
+                                <div className="relative w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#0c1d4b] focus-within:border-black transition-all">
                                     <span aria-hidden="true">{formatDate(tarikh)}</span>
                                     <CalendarDays aria-hidden="true" className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2" />
                                     <input id="session-date" type="date" required value={tarikh} onChange={(e) => setTarikh(e.target.value)}
@@ -96,17 +96,17 @@ export default function TambahSesiPage() {
                             <div>
                                 <label className="block text-xs font-bold text-slate-500 mb-2 ml-1">Kod Sesi (Unik & Pendek)</label>
                                 <input type="text" required placeholder="Cth: ARPA-2026" value={kodSesi} onChange={(e) => setKodSesi(e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus:outline-none focus:border-black transition-all uppercase" />
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#0c1d4b] focus:outline-none focus:border-black transition-all uppercase" />
                             </div>
                             <div>
                                 <label className="block text-xs font-bold text-slate-500 mb-2 ml-1">Lokasi Majlis</label>
                                 <input type="text" required value={lokasi} onChange={(e) => setLokasi(e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#101e35] focus:outline-none focus:border-black transition-all" />
+                                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm font-medium text-[#0c1d4b] focus:outline-none focus:border-black transition-all" />
                             </div>
                         </div>
 
                         <div className="pt-4">
-                            <button type="submit" disabled={saving} className="w-full flex items-center justify-center gap-2 py-4 rounded-full bg-[#101e35] text-white text-sm font-bold shadow-lg hover:bg-[#101e35]/90 transition-colors disabled:opacity-50">
+                            <button type="submit" disabled={saving} className="w-full flex items-center justify-center gap-2 py-4 rounded-full bg-[#0c1d4b] text-white text-sm font-bold shadow-lg hover:bg-[#0c1d4b]/90 transition-colors disabled:opacity-50">
                                 <PlusCircle className="w-5 h-5" />
                                 <span>Simpan Sesi Perhimpunan</span>
                             </button>

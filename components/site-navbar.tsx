@@ -25,7 +25,7 @@ export function SiteNavbar() {
       return (
         <Link key={href} href={href} onClick={() => setOpenPath(null)}
           aria-current={active ? 'page' : undefined}
-          className={`flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101e35] ${active ? 'bg-[#f6f3eb] text-[#101e35] underline decoration-[#987b3c] decoration-2 underline-offset-8' : 'text-[#626878] hover:bg-[#f6f3eb]'}`}>
+          className={`flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c1d4b] ${active ? 'bg-[#e9eff8] text-[#0c1d4b] underline decoration-[#2a6eaa] decoration-2 underline-offset-8' : 'text-[#596681] hover:bg-[#e9eff8]'}`}>
           {label}
         </Link>
       );
@@ -33,10 +33,10 @@ export function SiteNavbar() {
   }
 
   return (
-    <header className="site-navbar bg-white text-[#18263b]" onKeyDown={event => { if (event.key === 'Escape') setOpenPath(null); }}>
+    <header className="site-navbar bg-white text-[#0e2259]" onKeyDown={event => { if (event.key === 'Escape') setOpenPath(null); }}>
       <nav aria-label="Navigasi utama" className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex min-h-20 items-center justify-between gap-3">
-          <Link href="/" onClick={() => setOpenPath(null)} className="flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-[#101e35]">
+          <Link href="/" onClick={() => setOpenPath(null)} className="flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-[#0c1d4b]">
             <BrandLogo />
             <span className="navbar-wordmark" title="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026"><span>Majlis Pengiktirafan ARPA</span><small>Tahun 2026</small></span>
           </Link>
@@ -44,11 +44,11 @@ export function SiteNavbar() {
           <button type="button" aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={open} aria-controls="mobile-navigation"
             onClick={() => setOpenPath(open ? null : pathname)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#ddd3b9] hover:bg-[#f6f3eb] focus-visible:outline-2 focus-visible:outline-[#101e35] lg:hidden">
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#b1cde5] hover:bg-[#e9eff8] focus-visible:outline-2 focus-visible:outline-[#0c1d4b] lg:hidden">
             {open ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
           </button>
         </div>
-        {open && <div id="mobile-navigation" className="grid gap-1 border-t border-[#ddd3b9] py-3 lg:hidden">{navigationLinks()}</div>}
+        {open && <div id="mobile-navigation" className="grid gap-1 border-t border-[#b1cde5] py-3 lg:hidden">{navigationLinks()}</div>}
       </nav>
     </header>
   );

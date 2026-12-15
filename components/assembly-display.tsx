@@ -103,7 +103,7 @@ export function AssemblyDisplay({
                             : loading ? 'Menyediakan kod QR' : 'Kod QR belum tersedia'}</h2>
                         <div className={styles.qr}>
                             {active && registrationUrl ? (
-                                <QRCodeSVG value={registrationUrl} size={640} level="M" marginSize={4} bgColor="#ffffff" fgColor="#091727"
+                                <QRCodeSVG value={registrationUrl} size={640} level="M" marginSize={4} bgColor="#ffffff" fgColor="#091537"
                                     role="img" title="Kod QR pengesahan kehadiran sesi aktif" />
                             ) : (
                                 <div className={styles.qrPlaceholder}>

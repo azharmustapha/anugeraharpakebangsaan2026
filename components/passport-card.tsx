@@ -22,7 +22,7 @@ export function PassportCard({ data, cardRef }: { data: PassportData; cardRef?: 
     <div ref={cardRef} className="attendance-card" aria-label="Tiket kehadiran digital">
       <div className="attendance-card-brand"><div data-passport-logo className="flex items-center gap-3"><BrandLogo /><strong>Urus Setia Majlis Pengiktirafan ARPA</strong></div><span>Tiket digital<Award aria-hidden="true" /></span></div>
       <div className="attendance-card-top" data-passport-theme>
-        <Image src="/arpa-invitation.svg" alt="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026" width={2400} height={889} unoptimized className="attendance-card-header-image" />
+        <Image src="/arpa-kv-card.webp" alt="Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026" width={1600} height={593} unoptimized className="attendance-card-header-image" />
       </div>
       <div className="attendance-card-main">
         <p className="attendance-verified"><CheckCircle2 aria-hidden="true" className="size-4" />Kehadiran disahkan</p>
@@ -40,7 +40,7 @@ export function PassportCard({ data, cardRef }: { data: PassportData; cardRef?: 
       <div className="attendance-card-stub">
         <div className="attendance-card-number"><span>No. Peserta</span><strong>{passportNumber(data.no_pasport)}</strong><MusicWave /><p>Simpan tiket anda.<br />Tunjukkan QR untuk semakan urus setia.</p></div>
         <div className="attendance-card-qr">
-          {cardUrl ? <a data-passport-qr-link href={cardUrl} aria-label="Buka tiket kehadiran anda" className="shrink-0 rounded-lg bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#101e35]">
+          {cardUrl ? <a data-passport-qr-link href={cardUrl} aria-label="Buka tiket kehadiran anda" className="shrink-0 rounded-lg bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c1d4b]">
             <QRCodeSVG value={cardUrl} size={100} level="H" marginSize={4} title="Kod QR tiket kehadiran" />
           </a> : <div className="size-[100px] shrink-0" aria-label="Menyediakan kod QR" />}
           <span>Tiket Kehadiran</span>
