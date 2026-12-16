@@ -1,30 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HALL_LAYOUT, findHallTable, hallLayoutIssues, hallRoute, hallTableLocation, hallTableKey, tableOccupancy, unmatchedTables } from '../../lib/hall-layout.ts';
+import { HALL_LAYOUT, findHallTable, hallLayoutIssues, tableSeating, hallRoute, hallTableLocation, hallTableKey, tableOccupancy, unmatchedTables } from '../../lib/hall-layout.ts';
 
 test('hall layout is valid: unique labels, inside the canvas, no overlaps', () => {
   assert.deepEqual(hallLayoutIssues(), []);
-  assert.equal(HALL_LAYOUT.tables.length, 109);
+  assert.equal(HALL_LAYOUT.tables.length, 105);
   assert.deepEqual(HALL_LAYOUT.tables.filter(table => table.kind === 'vip').map(table => table.label), ['VVIP']);
 });
 
-test('proposed numbering: VVIP, upper block 1–59, lower-left 60–83, right block 84–108', () => {
+test('numbering follows the floor plan: VVIP then 1–104, eight per serpentine column pair', () => {
   const labels = HALL_LAYOUT.tables.map(table => table.label);
-  assert.deepEqual(labels, ['VVIP', ...Array.from({ length: 108 }, (_, i) => String(i + 1))]);
+  assert.deepEqual(labels, ['VVIP', ...Array.from({ length: 104 }, (_, i) => String(i + 1))]);
+  const at = label => findHallTable(label);
+  // Spot checks against the attachment: corners of each block and the 31/32 column.
+  assert.ok(at('8').y < at('5').y && at('8').x === at('5').x, 'column 1 above the carpet runs 8→5 downwards');
+  assert.ok(at('4').x === at('1').x && at('4').y < at('1').y, 'column 1 below the carpet runs 4→1 downwards');
+  assert.equal(at('31').x, at('32').x);
+  assert.ok(at('32').y < at('29').y && at('30').y < at('31').y, 'column 4 below the carpet: 32, 29, 30, 31');
   const { up, across } = HALL_LAYOUT.carpet;
-  for (const table of HALL_LAYOUT.tables.filter(table => table.kind === 'normal')) {
-    const n = Number(table.label);
-    const block = table.y < across.y ? 'upper' : table.x < up.x ? 'lower' : 'right';
-    assert.equal(block, n <= 59 ? 'upper' : n <= 83 ? 'lower' : 'right', `table ${n}`);
-  }
-  // Within each block: rows top to bottom, each row left to right.
-  for (const [from, to] of [[1, 59], [60, 83], [84, 108]]) {
-    const block = HALL_LAYOUT.tables.slice(from, to + 1);
-    for (let i = 1; i < block.length; i += 1) {
-      const prev = block[i - 1], cur = block[i];
-      assert.ok(cur.y > prev.y || (cur.y === prev.y && cur.x > prev.x), `table ${cur.label}`);
-    }
-  }
+  const quadrant = table => `${table.y < across.y ? 'upper' : 'lower'}-${table.x < up.x ? 'left' : 'right'}`;
+  const counts = {};
+  for (const table of HALL_LAYOUT.tables.filter(table => table.kind === 'normal')) counts[quadrant(table)] = (counts[quadrant(table)] ?? 0) + 1;
+  assert.deepEqual(counts, { 'upper-left': 32, 'lower-left': 32, 'upper-right': 20, 'lower-right': 20 });
+  assert.equal(quadrant(at('104')), 'upper-right');
+  assert.equal(quadrant(at('97')), 'lower-right');
+});
+
+test('main door is the foot of the red carpet', () => {
+  const main = HALL_LAYOUT.doors.filter(door => door.main);
+  assert.equal(main.length, 1);
+  const { up } = HALL_LAYOUT.carpet;
+  assert.equal(main[0].x, up.x + up.width / 2);
+  assert.equal(HALL_LAYOUT.entrance.x + HALL_LAYOUT.entrance.width / 2, main[0].x);
 });
 
 test('route to every table starts at the entrance and passes no other table', () => {
@@ -59,7 +66,7 @@ test('layout issues catch duplicates, overlaps and off-canvas tables', () => {
     { label: 'Meja 1', x: 400, y: 700, kind: 'normal' },
     { label: '2', x: 430, y: 700, kind: 'normal' },
     { label: '3', x: 10, y: 700, kind: 'normal' },
-    { label: '4', x: 200, y: 400, kind: 'vip' },
+    { label: '4', x: 120, y: 450, kind: 'vip' },
   ] };
   const issues = hallLayoutIssues(layout);
   assert.ok(issues.some(issue => issue.includes('Label berganda')));
@@ -84,10 +91,27 @@ test('unmatched preregistered tables are grouped for the secretariat', () => {
 test('table location is described from the entrance in plain words', () => {
   const where = label => hallTableLocation(findHallTable(label));
   assert.equal(where('VVIP').area, 'Sebelah pentas');
-  assert.match(where('1').directions, /seberang karpet: barisan ke-5 dari karpet, meja ke-1 dari arah pentas/);
-  assert.match(where('49').directions, /barisan ke-1 dari karpet, meja ke-1 dari arah pentas/);
-  assert.match(where('83').directions, /sebelah kiri karpet: barisan ke-1 dari pintu masuk, meja ke-1 dari karpet/);
-  assert.match(where('60').directions, /barisan ke-4 dari pintu masuk, meja ke-6 dari karpet/);
-  assert.match(where('84').directions, /sebelah kanan karpet: barisan ke-5 dari pintu masuk, meja ke-1 dari karpet/);
-  assert.match(where('108').directions, /barisan ke-1 dari pintu masuk, meja ke-5 dari karpet/);
+  assert.match(where('57').directions, /seberang karpet, sebelah kiri: barisan ke-1 dari karpet, meja ke-1 dari karpet/);
+  assert.match(where('8').directions, /barisan ke-4 dari karpet, meja ke-8 dari karpet/);
+  assert.match(where('72').directions, /seberang karpet, sebelah kanan: barisan ke-4 dari karpet, meja ke-1 dari karpet/);
+  assert.match(where('61').directions, /sebelah kiri karpet: barisan ke-1 dari pintu, meja ke-1 dari karpet/);
+  assert.match(where('4').directions, /barisan ke-4 dari pintu, meja ke-8 dari karpet/);
+  assert.match(where('97').directions, /sebelah kanan karpet: barisan ke-1 dari pintu, meja ke-5 dari karpet/);
+});
+
+test('table seating counts preregistrations per table against the limit', () => {
+  const rows = [
+    ...Array.from({ length: 10 }, (_, i) => ({ nama_pegawai: `A${i}`, no_meja: 'Meja 1' })),
+    ...Array.from({ length: 11 }, (_, i) => ({ nama_pegawai: `B${i}`, no_meja: '2' })),
+    { nama_pegawai: 'C', no_meja: 'vvip' }, { nama_pegawai: 'D', no_meja: '999' }, { nama_pegawai: 'E', no_meja: null },
+  ];
+  const seating = tableSeating(rows, 10);
+  assert.equal(seating.length, HALL_LAYOUT.tables.length);
+  const at = label => seating.find(item => item.table.label === label);
+  assert.deepEqual([at('1').count, at('1').status, at('1').free], [10, 'full', 0]);
+  assert.deepEqual([at('2').count, at('2').status, at('2').free], [11, 'over', 0]);
+  assert.deepEqual([at('VVIP').count, at('VVIP').status, at('VVIP').free], [1, 'partial', 9]);
+  assert.deepEqual([at('3').count, at('3').status, at('3').free], [0, 'empty', 10]);
+  assert.deepEqual(at('VVIP').people.map(row => row.nama_pegawai), ['C']);
+  assert.equal(seating.reduce((sum, item) => sum + item.count, 0), 22);
 });
