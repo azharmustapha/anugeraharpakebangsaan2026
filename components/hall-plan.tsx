@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { Minus, Plus, Maximize2 } from 'lucide-react';
 import { HALL_LAYOUT, findHallTable, hallRoute, hallTableLocation, type HallLayout } from '@/lib/hall-layout';
 
@@ -12,14 +12,24 @@ type HallPlanProps = {
   captions?: Map<string, string>;
   /** Accessible title for the whole plan. */
   title?: string;
+  /** Optional per-table fill state, e.g. seats taken against the table limit on the admin plan. */
+  status?: Map<string, HallTableStatus>;
+  /** Makes tables clickable (admin plan): called with the table label. */
+  onSelect?: (label: string) => void;
+  /** Label of the table outlined as selected (admin plan). */
+  selected?: string | null;
 };
+
+export type HallTableStatus = 'empty' | 'partial' | 'full' | 'over';
+const STATUS_TEXT: Record<HallTableStatus, string> = { empty: 'kosong', partial: 'ada tempat', full: 'penuh', over: 'melebihi had' };
 
 const CHAIRS = 10;
 const ZOOMS = [1, 1.5, 2, 3];
 
-export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'Pelan dewan' }: HallPlanProps) {
+export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'Pelan dewan', status, onSelect, selected }: HallPlanProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
+  const moved = useRef(false);
   const [zoom, setZoom] = useState(0);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const titleId = `${uid}-title`, descId = `${uid}-desc`;
@@ -27,7 +37,7 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
   const target = findHallTable(highlight, layout);
   const location = target ? hallTableLocation(target, layout) : null;
   const r = layout.tableRadius;
-  const { areas, carpet, entrance } = layout;
+  const { areas, carpet, entrance, wall, doors } = layout;
   const carpetX = carpet.up.x + carpet.up.width / 2;
   const chairs = Array.from({ length: CHAIRS }, (_, i) => {
     const angle = (i / CHAIRS) * Math.PI * 2;
@@ -49,15 +59,25 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
     const box = scrollRef.current;
     if (!box || event.pointerType !== 'mouse' || event.button !== 0) return;
     drag.current = { x: event.clientX, y: event.clientY, left: box.scrollLeft, top: box.scrollTop };
-    box.setPointerCapture(event.pointerId);
+    moved.current = false;
   };
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const box = scrollRef.current;
     if (!box || !drag.current) return;
+    // Capture only once this is a drag, so a plain click still reaches the table under the pointer.
+    if (!moved.current && Math.abs(event.clientX - drag.current.x) + Math.abs(event.clientY - drag.current.y) > 6) {
+      moved.current = true;
+      box.setPointerCapture(event.pointerId);
+    }
     box.scrollLeft = drag.current.left - (event.clientX - drag.current.x);
     box.scrollTop = drag.current.top - (event.clientY - drag.current.y);
   };
   const endDrag = () => { drag.current = null; };
+  // A click that ends a drag is a pan, not a table choice.
+  const choose = (label: string) => { if (onSelect && !moved.current) onSelect(label); moved.current = false; };
+  const chooseByKey = (event: KeyboardEvent<SVGGElement>, label: string) => {
+    if (onSelect && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onSelect(label); }
+  };
 
   // Walking route: entrance → up the red carpet → between the rows to the table.
   const route = target ? hallRoute(target, layout).map(point => point.join(',')).join(' ') : '';
@@ -111,9 +131,22 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
             </filter>
           </defs>
 
-          <rect x="0" y="0" width={layout.width} height={layout.height} rx="24" fill={`url(#${id('floor')})`} />
-          <rect x="0" y="0" width={layout.width} height={layout.height} rx="24" fill={`url(#${id('grid')})`} />
-          <rect x="5" y="5" width={layout.width - 10} height={layout.height - 10} rx="20" className="hall-plan-wall" />
+          <rect x="0" y="0" width={layout.width} height={layout.height} className="hall-plan-outside" />
+          <rect {...wall} fill={`url(#${id('floor')})`} />
+          <rect {...wall} fill={`url(#${id('grid')})`} />
+          <rect {...wall} className="hall-plan-wall" />
+
+          {doors.map(door => {
+            const top = door.side === 'top';
+            const y = top ? wall.y : wall.y + wall.height;
+            const half = door.main ? 45 : 36;
+            const swing = top ? 1 : -1;
+            return <g key={`${door.side}-${door.label}`} className={'hall-plan-doorway' + (door.main ? ' is-main' : '')}>
+              <rect x={door.x - half} y={y - 5} width={half * 2} height={10} className="hall-plan-door-gap" />
+              <path d={`M${door.x - half} ${y}a${half} ${half} 0 0 ${top ? 0 : 1} ${half} ${swing * half}M${door.x + half} ${y}a${half} ${half} 0 0 ${top ? 1 : 0} ${-half} ${swing * half}`} className="hall-plan-door-swing" />
+              <text x={door.x} y={top ? y - 14 : y + 32}>{door.label}</text>
+            </g>;
+          })}
 
           {areas.map((area, index) => {
             const upright = area.height > area.width * 2;
@@ -147,7 +180,16 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
           {layout.tables.map(table => {
             const active = table.label === target?.label;
             const caption = captions?.get(table.label);
-            return <g key={table.label} className={'hall-plan-table' + (table.kind === 'vip' ? ' is-vip' : '') + (active ? ' is-active' : '')}>
+            const state = status?.get(table.label);
+            const chosen = selected === table.label;
+            const className = 'hall-plan-table' + (table.kind === 'vip' ? ' is-vip' : '') + (active ? ' is-active' : '') + (state ? ` is-${state}` : '') + (chosen ? ' is-selected' : '') + (onSelect ? ' is-clickable' : '');
+            const interactive = onSelect ? {
+              role: 'button', tabIndex: 0, 'aria-pressed': chosen,
+              'aria-label': `Meja ${table.label}${caption ? `, ${caption}` : ''}${state ? `, ${STATUS_TEXT[state]}` : ''}`,
+              onClick: () => choose(table.label), onKeyDown: (event: KeyboardEvent<SVGGElement>) => chooseByKey(event, table.label),
+            } : {};
+            return <g key={table.label} className={className} {...interactive}>
+              {chosen && <circle cx={table.x} cy={table.y} r={r + 15} className="hall-plan-selected-ring" />}
               {chairs.map(([dx, dy], i) => <circle key={i} cx={table.x + dx} cy={table.y + dy} r="4" className="hall-plan-chair" />)}
               {active && <circle cx={table.x} cy={table.y} r={r} className="hall-plan-pulse" />}
               <circle cx={table.x} cy={table.y} r={r} className="hall-plan-top" style={active ? { fill: `url(#${id('active')})` } : undefined} filter={active ? `url(#${id('glow')})` : undefined} />
@@ -169,8 +211,13 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
       <span><i className="is-vip" aria-hidden="true" />Meja VVIP</span>
       <span><i aria-hidden="true" />Meja tetamu</span>
       <span><i className="is-carpet" aria-hidden="true" />Karpet merah</span>
+      {status && <>
+        <span><i className="is-partial" aria-hidden="true" />Ada tempat</span>
+        <span><i className="is-full" aria-hidden="true" />Penuh</span>
+        <span><i className="is-over" aria-hidden="true" />Melebihi had</span>
+      </>}
       {target && <span><i className="is-active" aria-hidden="true" />Meja anda</span>}
-      <span className="hall-plan-note">Dewan 61.8 m × 32.4 m · pelan cadangan, tidak mengikut skala · zum atau seret pelan untuk melihat bahagian lain</span>
+      <span className="hall-plan-note">104 meja + 1 meja VVIP · Pintu Utama ialah Pintu 6 di hujung karpet merah · tidak mengikut skala · zum atau seret pelan untuk melihat bahagian lain</span>
     </figcaption>
   </figure>;
 }
