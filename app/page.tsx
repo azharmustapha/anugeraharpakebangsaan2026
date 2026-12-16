@@ -79,7 +79,7 @@ export default function HomePage() {
       <section className={styles.guide} aria-labelledby="guest-guide-title">
         <div className={styles.guideHeading}>
           <h2 id="guest-guide-title">Cara pengesahan kehadiran</h2>
-          <p>Pengesahan tersedia untuk jemputan yang telah dipradaftar. Jika belum, sila hubungi urus setia di kaunter pendaftaran.</p>
+          <p>Pengesahan tersedia untuk jemputan yang telah mengesahkan kehadiran. Jika belum, sila hubungi urus setia di kaunter pendaftaran.</p>
         </div>
         <ol className={styles.steps}>
           {steps.map(({ icon: Icon, title, text }) => <li key={title}><span><Icon aria-hidden="true" /></span><h3>{title}</h3><p>{text}</p></li>)}
