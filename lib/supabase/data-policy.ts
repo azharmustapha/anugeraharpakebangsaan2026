@@ -4,7 +4,7 @@ const privateFunctions = new Set([
   'draw_main_prize', 'draw_simple_winner', 'preregister_participants', 'resolve_main_prize',
   'set_active_event', 'set_draw_total', 'set_lucky_draw_exclusion',
   'set_participant_draw_exclusion', 'update_event_details',
-  'update_preregistered_participant', 'is_admin',
+  'update_preregistered_participant', 'replace_preregistered_participant', 'is_admin',
 ]);
 
 export function dataAccess(path: string[], method: string): 'public' | 'admin' | null {

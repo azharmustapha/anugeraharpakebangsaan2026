@@ -48,6 +48,7 @@ export interface PendaftaranPeserta extends DrawExclusions {
     /** Secretariat-assigned table label from the Excel upload, e.g. '12' or 'VIP 1'. */
     no_meja?: string | null;
     didaftar_oleh?: string | null;
+    menggantikan_nama?: string | null;
     dicipta_pada: string;
 }
 
