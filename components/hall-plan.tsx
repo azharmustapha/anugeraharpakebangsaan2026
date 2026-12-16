@@ -217,7 +217,7 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
         <span><i className="is-over" aria-hidden="true" />Melebihi had</span>
       </>}
       {target && <span><i className="is-active" aria-hidden="true" />Meja anda</span>}
-      <span className="hall-plan-note">104 meja + 1 meja VVIP · Pintu Utama ialah Pintu 6 di hujung karpet merah · tidak mengikut skala · zum atau seret pelan untuk melihat bahagian lain</span>
+      <span className="hall-plan-note">100 meja + 1 meja VVIP · Pintu Utama ialah Pintu 5 di hujung karpet merah · tidak mengikut skala · zum atau seret pelan untuk melihat bahagian lain</span>
     </figcaption>
   </figure>;
 }

@@ -134,7 +134,7 @@ export default function HallPlanAdminPage() {
     {loaded && (unmatched.length
       ? <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="status">
           <p className="flex items-center gap-2 font-semibold"><AlertTriangle className="size-4" />{unmatched.length} no. meja tidak sepadan dengan pelan ({unmatchedPeople} peserta)</p>
-          <p className="mt-1">Peserta ini masih menerima tiket dengan no. meja, tetapi tanpa pelan dan tidak dikira di atas. Semak ejaan dalam Excel (meja sah: 1–104 atau VVIP).</p>
+          <p className="mt-1">Peserta ini masih menerima tiket dengan no. meja, tetapi tanpa pelan dan tidak dikira di atas. Semak ejaan dalam Excel (meja sah: 1–100 atau VVIP).</p>
           <ul className="mt-3 space-y-1.5">{unmatched.map(item => <li key={item.value}><strong>{item.value}</strong> · {item.count} peserta{item.names.length ? `: ${item.names.slice(0, 5).join(', ')}${item.names.length > 5 ? ', …' : ''}` : ''}</li>)}</ul>
         </div>
       : <p className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800" role="status"><CheckCircle2 className="size-4" />Semua no. meja yang diisi sepadan dengan pelan.</p>)}

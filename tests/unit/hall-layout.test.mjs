@@ -4,13 +4,13 @@ import { HALL_LAYOUT, findHallTable, hallLayoutIssues, tableSeating, hallRoute, 
 
 test('hall layout is valid: unique labels, inside the canvas, no overlaps', () => {
   assert.deepEqual(hallLayoutIssues(), []);
-  assert.equal(HALL_LAYOUT.tables.length, 105);
+  assert.equal(HALL_LAYOUT.tables.length, 101);
   assert.deepEqual(HALL_LAYOUT.tables.filter(table => table.kind === 'vip').map(table => table.label), ['VVIP']);
 });
 
-test('numbering follows the floor plan: VVIP then 1–104, eight per serpentine column pair', () => {
+test('numbering follows the floor plan: VVIP then 1–100, eight per serpentine column pair', () => {
   const labels = HALL_LAYOUT.tables.map(table => table.label);
-  assert.deepEqual(labels, ['VVIP', ...Array.from({ length: 104 }, (_, i) => String(i + 1))]);
+  assert.deepEqual(labels, ['VVIP', ...Array.from({ length: 100 }, (_, i) => String(i + 1))]);
   const at = label => findHallTable(label);
   // Spot checks against the attachment: corners of each block and the 31/32 column.
   assert.ok(at('8').y < at('5').y && at('8').x === at('5').x, 'column 1 above the carpet runs 8→5 downwards');
@@ -21,8 +21,9 @@ test('numbering follows the floor plan: VVIP then 1–104, eight per serpentine 
   const quadrant = table => `${table.y < across.y ? 'upper' : 'lower'}-${table.x < up.x ? 'left' : 'right'}`;
   const counts = {};
   for (const table of HALL_LAYOUT.tables.filter(table => table.kind === 'normal')) counts[quadrant(table)] = (counts[quadrant(table)] ?? 0) + 1;
-  assert.deepEqual(counts, { 'upper-left': 32, 'lower-left': 32, 'upper-right': 20, 'lower-right': 20 });
-  assert.equal(quadrant(at('104')), 'upper-right');
+  assert.deepEqual(counts, { 'upper-left': 32, 'lower-left': 32, 'upper-right': 16, 'lower-right': 20 });
+  assert.equal(quadrant(at('92')), 'upper-right');
+  for (const label of ['101', '102', '103', '104']) assert.equal(at(label), null, `table ${label} removed`);
   assert.equal(quadrant(at('97')), 'lower-right');
 });
 
