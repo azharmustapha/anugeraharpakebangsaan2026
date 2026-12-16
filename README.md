@@ -1,6 +1,6 @@
 # anugeraharpakebangsaan2026
 
-Aplikasi kehadiran dan urus setia **Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026**, majlis pengiktirafan rasmi untuk jemputan, VIP dan VVIP. Nama repositori, pakej dan projek Vercel kekal `anugeraharpakebangsaan2026`.
+Aplikasi kehadiran dan urus setia **Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026**, majlis pengiktirafan rasmi untuk jemputan, VIP dan VVIP. Nama repositori, pakej dan projek Vercel kekal `anugeraharpakebangsaan2026`. Domain utama: https://pengiktirafanarpa2026.vercel.app (domain lama https://anugeraharpakebangsaan2026.vercel.app masih berfungsi, dan kad QR daripada kedua-dua domain diterima pengimbas).
 
 ## Fungsi
 
