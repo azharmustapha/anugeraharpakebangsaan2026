@@ -59,6 +59,13 @@ test('scanner accepts legacy tokens and same-origin card URLs, never arbitrary h
   assert.equal(extractCardToken('https://app.test/pasport/PAS-ABCDEF12','https://app.test'),'PAS-ABCDEF12');
   for(const value of [`https://other.test/kad/${token}`,`https://app.test/other/${token}`,'001231140001',`https://app.test/kad/${token}?kp=123`]) assert.equal(extractCardToken(value,'https://app.test'),null);
 });
+test('scanner accepts cards from every official domain after a domain change', () => {
+  const token='PAS-ABCDEF12';
+  const origins=['https://pengiktirafanarpa2026.vercel.app','https://anugeraharpakebangsaan2026.vercel.app'];
+  assert.equal(extractCardToken(`https://anugeraharpakebangsaan2026.vercel.app/kad/${token}`,origins),token);
+  assert.equal(extractCardToken(`https://pengiktirafanarpa2026.vercel.app/kad/${token}`,origins),token);
+  assert.equal(extractCardToken(`https://other.vercel.app/kad/${token}`,origins),null);
+});
 
 test('table numbers are optional text labels of at most 20 characters', () => {
   const base = { nama_pegawai: 'Ali', no_kp: '001231140001' };

@@ -209,12 +209,16 @@ export async function createPreregistrationExcelTemplate(): Promise<ArrayBuffer>
   return XLSX.write(workbook, { type: 'array', bookType: 'xlsx' });
 }
 
-export function extractCardToken(value: string, origin: string): string | null {
+/** Domain rasmi aplikasi. Kad yang dicetak dengan domain lama masih sah selepas tukar domain. */
+export const APP_ORIGINS = ['https://pengiktirafanarpa2026.vercel.app', 'https://anugeraharpakebangsaan2026.vercel.app'] as const;
+
+export function extractCardToken(value: string, origin: string | readonly string[]): string | null {
   const valid = (token: string) => /^PAS-(?:[a-f0-9]{8}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i.test(token);
   if (valid(value)) return value;
   try {
     const url = new URL(value);
-    if (url.origin !== new URL(origin).origin || url.search || url.hash || url.username || url.password) return null;
+    const allowed = (typeof origin === 'string' ? [origin] : origin).map((o) => new URL(o).origin);
+    if (!allowed.includes(url.origin) || url.search || url.hash || url.username || url.password) return null;
     const match = /^\/(?:kad|pasport)\/([^/]+)$/.exec(url.pathname);
     const token = match ? decodeURIComponent(match[1]) : '';
     return valid(token) ? token : null;

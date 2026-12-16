@@ -9,7 +9,7 @@ import { findRegistrationSession } from '@/lib/assembly';
 import { loadAttendance, loadPreregistrations } from '@/lib/admin-data';
 import { buildParticipantList, type ParticipantRow } from '@/lib/admin-overview';
 import { parseCounterQuery, searchCounter } from '@/lib/counter-search';
-import { extractCardToken, maskIdentity, preparePreregistration } from '@/lib/preregistration';
+import { APP_ORIGINS, extractCardToken, maskIdentity, preparePreregistration } from '@/lib/preregistration';
 import { isPassportToken, passportNumber, tableLabel } from '@/lib/attendance';
 import { startPolling } from '@/lib/polling';
 import { formatTime } from '@/lib/date';
@@ -156,7 +156,7 @@ export default function CheckInDeskPage() {
   const handleScan = useCallback(async (value: string) => {
     setScanning(false); setBusy(true); setError(''); setPanel({ kind: 'idle' }); setScanned(null);
     try {
-      const token = extractCardToken(value, window.location.origin);
+      const token = extractCardToken(value, [window.location.origin, ...APP_ORIGINS]);
       if (!token) throw new Error('QR tidak sah. Gunakan QR Tiket Kehadiran Majlis Pengiktirafan ARPA 2026 atau token kad asal.');
       const client = getBrowserSupabase();
       const active = await findRegistrationSession(client, null);
