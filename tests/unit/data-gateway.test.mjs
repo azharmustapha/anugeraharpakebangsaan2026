@@ -6,7 +6,7 @@ import { allowSecurity } from '../helpers/security-stubs.mjs';
 const require = createRequire(import.meta.url);
 const { NextRequest } = require('next/server');
 
-function gateway({ user={id:'admin',email_confirmed_at:'2026-12-01T00:00:00Z'}, membership={user_id:'admin'}, error=null }={}) {
+function gateway({ user={id:'admin',email_confirmed_at:'2026-12-01T00:00:00Z'}, membership={user_id:'admin'}, error=null, upstream=()=>Response.json([{id:'row'}],{headers:{'content-range':'0-0/1'}}) }={}) {
   const calls=[];
   const client={auth:{
     getUser:async()=>({data:{user},error}),
@@ -19,7 +19,7 @@ function gateway({ user={id:'admin',email_confirmed_at:'2026-12-01T00:00:00Z'}, 
   });
   const invoke=async(path,method='GET',origin='https://app.test')=>{
     const previous=globalThis.fetch;
-    globalThis.fetch=async(url,init)=>{calls.push({url:String(url),init});return Response.json([{id:'row'}],{headers:{'content-range':'0-0/1'}});};
+    globalThis.fetch=async(url,init)=>{calls.push({url:String(url),init});return upstream();};
     try{return await route[method](new NextRequest(`https://app.test/api/data/${path}?select=*`,{
       method,headers:{origin,'content-type':'application/json',authorization:'Bearer attacker','x-custom':'bad'},
       ...(method==='POST'?{body:'{}'}:{}),
@@ -61,4 +61,14 @@ test('cross-origin mutations, unknown RPCs, schema escapes and arbitrary upstrea
     ['rpc/get_passport/extra','POST','https://app.test',404],
     ['perhimpunan','POST','https://app.test',404],
   ]){const handler=gateway();assert.equal((await handler.invoke(path,method,origin)).status,status);assert.equal(handler.calls.length,0);}
+});
+test('an unknown preregistration (P0002) is reported as 404 with its body intact; other 500s stay 500',async()=>{
+  const notFound={code:'P0002',details:null,hint:null,message:'Rekod prapendaftaran tidak ditemui.'};
+  let handler=gateway({user:null,upstream:()=>Response.json(notFound,{status:500})});
+  let response=await handler.invoke('rpc/check_in_participant','POST');
+  assert.equal(response.status,404);assert.deepEqual(await response.json(),notFound);
+  handler=gateway({user:null,upstream:()=>Response.json({code:'XX000',message:'boom'},{status:500})});
+  assert.equal((await handler.invoke('rpc/check_in_participant','POST')).status,500);
+  handler=gateway({user:null,upstream:()=>new Response('not json',{status:500})});
+  assert.equal((await handler.invoke('rpc/check_in_participant','POST')).status,500);
 });

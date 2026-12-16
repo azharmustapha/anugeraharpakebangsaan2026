@@ -76,3 +76,12 @@ test('token hook blocks password tokens for locked accounts, preserves existing 
     await db.exec('SET ROLE anon');await assert.rejects(call(event),{code:'42501'});
   }finally{await db.close();}
 });
+test('event-night migration raises only the per-IP budgets',async()=>{
+  const db=await database();try{
+    await db.exec(await readFile(new URL('../../supabase/migrations/20261216120000_event_rate_limits.sql',import.meta.url),'utf8'));
+    const limits={};
+    for(const [policy,i] of [['api',1],['check_in_ip',2],['passport_ip',3],['check_in_identity',4],['login_ip',5]])
+      limits[policy]=(await gate(db,'consume',hash(`subject-${i}`),policy)).limit;
+    assert.deepEqual(limits,{api:6000,check_in_ip:3000,passport_ip:3000,check_in_identity:10,login_ip:20});
+  }finally{await db.close();}
+});

@@ -62,3 +62,24 @@ test('public data and realtime endpoints stop before upstream work when their bu
   const stream=loadTs('app/api/admin/draw-sync/route.ts',stubs);
   assert.equal((await stream.GET(req('/api/admin/draw-sync'))).status,429);
 });
+test('guest check-in fails open only on counter outage, never on a real over-limit answer',async()=>{
+  let outage=true;
+  const limiter=loadTs('lib/security/rate-limit.ts',{
+    '../supabase/config':{requireSupabaseConfig:()=>({url:'https://project.supabase.co',key:'public-key'})},
+    '@supabase/supabase-js':{createClient:()=>({rpc:async()=>outage?{error:{message:'offline'}}:{data:{allowed:false,retryAfter:30,limit:3000},error:null}})},
+  });
+  assert.equal(await limiter.limitRequest(req(),'check_in_ip',undefined,{failOpen:true}),null);
+  assert.equal((await limiter.limitRequest(req(),'check_in_ip')).status,503);
+  outage=false;
+  assert.equal((await limiter.limitRequest(req(),'check_in_ip',undefined,{failOpen:true})).status,429);
+});
+test('global API limiter fails open only for the guest check-in RPC',async()=>{
+  const seen=[];const proxy=loadTs('proxy.ts',{
+    '@/lib/security/rate-limit':{limitRequest:async(request,policy,value,options)=>{seen.push(Boolean(options?.failOpen));return null;}},
+    '@/lib/supabase/proxy':{updateSession:async()=>new Response('admin')},
+  });
+  await proxy.proxy(new NextRequest('https://app.test/api/data/rpc/check_in_participant',{method:'POST'}));
+  await proxy.proxy(new NextRequest('https://app.test/api/data/rpc/get_passport',{method:'POST'}));
+  await proxy.proxy(new NextRequest('https://app.test/api/data/rpc/check_in_participant',{method:'GET'}));
+  assert.deepEqual(seen,[true,false,false]);
+});

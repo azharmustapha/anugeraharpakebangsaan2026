@@ -45,11 +45,15 @@ export function rateLimitResponse(error:unknown){
   return NextResponse.json({ok:false,reason:limit.reason,error:limit.reason,
     message:limit.status===429?'Too many requests. Try again later.':'Service temporarily unavailable.'},{status:limit.status,headers});
 }
-export async function limitRequest(request:NextRequest,policy:RatePolicy,value?:string){
+// failOpen: when the shared counter itself is unavailable (database slow or down), let the
+// request through instead of answering 503. Used only for guest check-in, whose RPC is
+// idempotent and still validates the session and preregistration, so a counter outage at
+// the door does not turn away every guest at once. A real over-limit answer stays 429.
+export async function limitRequest(request:NextRequest,policy:RatePolicy,value?:string,options:{failOpen?:boolean}={}){
   try{
     const result=await gate('consume',subject(policy,value??clientAddress(request)),policy);
     return result.allowed?null:rateLimitResponse(new RateLimitError(429,'rate_limited',result.retryAfter,result.limit));
-  }catch(error){return rateLimitResponse(error);}
+  }catch(error){return options.failOpen?null:rateLimitResponse(error);}
 }
 export interface LoginLease{subject:string;attempt:string}
 export async function beginLogin(email:string):Promise<LoginLease>{
