@@ -6,6 +6,10 @@ import { securityKey } from '@/lib/security/headers';
 import { readBoundedBody,BodyTooLarge } from '@/lib/security/body';
 
 type Context = { params: Promise<{ path: string[] }> };
+function isNotFound(payload: ArrayBuffer) {
+  try { return (JSON.parse(new TextDecoder().decode(payload)) as { code?: unknown })?.code === 'P0002'; }
+  catch { return false; }
+}
 async function handle(request: NextRequest, context: Context) {
   const { path } = await context.params;
   const access = dataAccess(path, request.method);
@@ -13,7 +17,8 @@ async function handle(request: NextRequest, context: Context) {
   const mutation = !['GET', 'HEAD'].includes(request.method);
   if (mutation && !sameOrigin(request)) return NextResponse.json({ error: 'origin' }, { status: 403 });
   if(access==='public' && path[0]==='rpc'){
-    const limited=await limitRequest(request,path[1]==='check_in_participant'?'check_in_ip':'passport_ip');
+    const checkIn=path[1]==='check_in_participant';
+    const limited=await limitRequest(request,checkIn?'check_in_ip':'passport_ip',undefined,{failOpen:checkIn});
     if(limited)return limited;
   }
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(15000)]);
@@ -34,7 +39,7 @@ async function handle(request: NextRequest, context: Context) {
       let input;try{input=JSON.parse(body??'');}catch{input=null;}
       const identity=typeof input?.identity_number==='string'?input.identity_number.replace(/\D/g,'').slice(0,20):'';
       const session=typeof input?.session_code==='string'?input.session_code.trim().toUpperCase().slice(0,80):'';
-      const perIdentity=await limitRequest(request,'check_in_identity',`${session}:${identity}`);
+      const perIdentity=await limitRequest(request,'check_in_identity',`${session}:${identity}`,{failOpen:true});
       if(perIdentity)return perIdentity;
     }
     const url = new URL(`/rest/v1/${path.map(encodeURIComponent).join('/')}`, scope.config.url);
@@ -46,8 +51,11 @@ async function handle(request: NextRequest, context: Context) {
       const value = upstream.headers.get(name);
       if (value) responseHeaders.set(name, value);
     }
-    const response = new NextResponse(request.method === 'HEAD' || [204, 205, 304].includes(upstream.status)
-      ? null : await upstream.arrayBuffer(), { status: upstream.status, headers: responseHeaders });
+    const payload = request.method === 'HEAD' || [204, 205, 304].includes(upstream.status) ? null : await upstream.arrayBuffer();
+    // PostgREST answers RAISE ... ERRCODE 'P0002' (record not found) with 500; report it as the
+    // client error it is, so unknown identity numbers do not show up as server failures.
+    const status = upstream.status === 500 && payload && isNotFound(payload) ? 404 : upstream.status;
+    const response = new NextResponse(payload, { status, headers: responseHeaders });
     return scope.applyCookies(response);
   } catch (error) {
     if(error instanceof BodyTooLarge)return NextResponse.json({error:'body_too_large'},{status:413});

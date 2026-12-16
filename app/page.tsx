@@ -16,7 +16,7 @@ function subscribeStorage(notify: () => void) {
 }
 
 export default function HomePage() {
-  const { event: session, count, loading, error } = useActiveAssembly();
+  const { event: session, count, loading, error } = useActiveAssembly(30000);
   const token = useSyncExternalStore(subscribeStorage, () => {
     if (!session) return null;
     try {

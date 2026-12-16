@@ -94,9 +94,10 @@ export function useSimpleDraw(projector: boolean) {
     return () => { alive.current = false; stop(); };
   }, [projector,enqueue]);
 
+  const sessionId = session?.id;
   useEffect(() => {
-    if (!session) return;
-    const connection = connectDrawSync(getBrowserSupabase(),session.id,message => {
+    if (!sessionId) return;
+    const connection = connectDrawSync(getBrowserSupabase(),sessionId,message => {
       if (!projector) return;
       if (message.phase === 'rolling') enqueue(message);
       else if (message.phase === 'preparing') setPreparing(true);
@@ -109,7 +110,7 @@ export function useSimpleDraw(projector: boolean) {
     },MAX_SIMPLE_DRAWS);
     sync.current = connection;
     return () => { connection.close(); sync.current = null; };
-  }, [session?.id,projector,enqueue]); // Keep the same channel across session refreshes.
+  }, [sessionId,projector,enqueue]); // Keep the same channel across session refreshes.
 
   useEffect(() => {
     if (!preparing || !projector) return;

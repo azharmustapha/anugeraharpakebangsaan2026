@@ -73,6 +73,7 @@ Database baharu menggunakan `supabase/schema.sql`, yang mengandungi kontrak akhi
 21. `20261204020149_explicit_table_rls.sql`
 22. `20261204021421_shared_rate_limits.sql`
 23. `20261208100000_manual_table_seating.sql` (belum diterapkan pada hosted; juga menukar penganjur dan tema lalai `create_event`/`update_event_details` kepada nama majlis baharu tanpa mengubah sesi sedia ada)
+24. `20261216120000_event_rate_limits.sql` (had kadar setiap IP untuk malam majlis: check-in 3,000/min, tiket 3,000/min, API 6,000/min; supaya jemputan yang berkongsi Wi-Fi dewan tidak ditolak)
 
 Selepas migrasi 22, daftar digest `APP_SECURITY_SECRET` (`node scripts/provision-app-security.mjs`), tetapkan pemboleh ubah itu pada semua instans deployment, deploy aplikasi, kemudian barulah jalankan `supabase/enable-rate-limit-gateway.sql`.
 
