@@ -13,7 +13,7 @@
   min-height: 0;
   overflow: auto;
   color: var(--ivory);
-  background: var(--midnight);
+  background: #0a2a8a;
 }
 .display::before {
   content: '';
@@ -21,7 +21,8 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(105deg, #091537f5 10%, #091537ec 50%, #091537b8), url('/arpa-kv-bg.webp') center / cover;
+  /* Latar majlis (biru berkilau). Lapisan gelap ringan di kiri dan bawah memastikan teks kekal jelas. */
+  background: linear-gradient(100deg, #061033b3 0%, #06103366 45%, #0610331a 75%), linear-gradient(0deg, #0610338c 0%, #06103300 40%), url('/arpa-latar-tayangan.webp') center / cover;
 }
 .header {
   display: flex;

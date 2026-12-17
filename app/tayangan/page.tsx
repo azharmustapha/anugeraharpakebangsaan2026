@@ -74,7 +74,7 @@ export default function TayanganDewanPage() {
 
     return (
         <div ref={screenRef}
-            style={isFullscreen ? { backgroundColor: '#091537', padding: 0 } : undefined}
+            style={isFullscreen ? { backgroundColor: '#0a2a8a', padding: 0 } : undefined}
             className={isFullscreen ? 'h-dvh w-full overflow-y-auto font-sans' : styles.page}>
 
             {isFullscreen ? <AssemblyDisplay event={perhimpunan} count={jumlahHadir} loading={loading}
