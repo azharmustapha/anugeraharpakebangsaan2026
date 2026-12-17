@@ -30,7 +30,7 @@ export function PassportCard({ data, cardRef }: { data: PassportData; cardRef?: 
         <p className="attendance-card-unit">{data.bahagian_unit}</p>
         <p className="session-code">{data.perhimpunan.kod_sesi}</p>
         <h2 className="attendance-card-event">{data.perhimpunan.tajuk}</h2>
-        {table && <div className="attendance-card-table"><span>Meja anda</span><strong>{table}</strong><p>Tempat anda telah ditetapkan oleh urus setia.</p></div>}
+        {table && <div className="attendance-card-table"><span>Meja anda</span><strong>{table}</strong><p>Para tetamu dimohon duduk di meja yang telah ditetapkan. Terima Kasih.</p></div>}
         <dl className="attendance-card-meta">
           <div><dt>Tarikh majlis</dt><dd>{formatDate(data.perhimpunan.tarikh)}</dd></div>
           <div><dt>Waktu hadir</dt><dd>{formatTime(data.waktu_hadir)}</dd></div>
