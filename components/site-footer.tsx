@@ -17,7 +17,7 @@ export function SiteFooter() {
           <Link href="/" className="footer-brand-link">
             <BrandLogo />
             <span>
-              <span className="footer-brand-name">Urus Setia Majlis Pengiktirafan ARPA</span>
+              <span className="footer-brand-name">Majlis Pengiktirafan ARPA</span>
               <span className="footer-brand-subtitle">Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026</span>
             </span>
           </Link>
@@ -35,7 +35,7 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <div className="footer-bottom-content">
           <p>Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026 <MusicWave /></p>
-          <p>Pengesahan kehadiran · Tiket digital · Cabutan bertuah</p>
+          <p>Pengesahan kehadiran · Tiket digital · Nombor Meja</p>
         </div>
       </div>
     </footer>

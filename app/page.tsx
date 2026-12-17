@@ -35,7 +35,7 @@ export default function HomePage() {
     { icon: MapPin, label: 'Tempat', value: session?.lokasi || 'Akan dimaklumkan' },
   ];
   const steps = [
-    { icon: IdCard, title: 'Masukkan nombor KP', text: 'Gunakan nombor kad pengenalan yang telah dipradaftar oleh urus setia.' },
+    { icon: IdCard, title: 'Masukkan nombor KP', text: 'Gunakan nombor kad pengenalan yang telah dipradaftar.' },
     { icon: CheckCircle2, title: 'Sahkan kehadiran', text: 'Kehadiran anda direkodkan serta-merta selepas padanan berjaya.' },
     { icon: QrCode, title: 'Simpan tiket digital', text: 'Tiket dengan kod QR dan nombor meja tersedia untuk ditunjukkan di pintu masuk.' },
   ];
@@ -60,7 +60,7 @@ export default function HomePage() {
           </div>
 
           <div className={styles.actions} id="pengesahan">
-            {token ? <section className={styles.savedCard}><CheckCircle2 className={styles.successIcon} aria-hidden="true" /><p>Kehadiran disahkan</p><h2>Kad anda sudah tersedia.</h2><p>Buka kad digital untuk melihat nombor peserta dan kod QR anda.</p><Link href={`/kad/${encodeURIComponent(token)}`} className="primary-action w-full"><TicketCheck className="size-4" aria-hidden="true" />Buka kad saya<ArrowUpRight className="size-4" aria-hidden="true" /></Link></section>
+            {token ? <section className={styles.savedCard}><CheckCircle2 className={styles.successIcon} aria-hidden="true" /><p>Kehadiran disahkan</p><h2>Kad anda sudah tersedia.</h2><p>Buka kad digital untuk melihat nombor meja dan kod QR anda.</p><Link href={`/kad/${encodeURIComponent(token)}`} className="primary-action w-full"><TicketCheck className="size-4" aria-hidden="true" />Buka kad saya<ArrowUpRight className="size-4" aria-hidden="true" /></Link></section>
               : loading ? <section className={styles.loading} role="status"><Loader2 className="size-7 animate-spin" aria-hidden="true" /><p>Memuatkan maklumat majlis…</p></section>
                 : <RegistrationForm key={session?.kod_sesi || 'closed'} session={session} sessionError={error || ''} appearance="home" />}
             <p className={styles.privacy}><ShieldCheck aria-hidden="true" />Nombor KP anda tidak dipaparkan pada kad digital.</p>
@@ -79,7 +79,7 @@ export default function HomePage() {
       <section className={styles.guide} aria-labelledby="guest-guide-title">
         <div className={styles.guideHeading}>
           <h2 id="guest-guide-title">Cara pengesahan kehadiran</h2>
-          <p>Pengesahan tersedia untuk jemputan yang telah mengesahkan kehadiran. Jika belum, sila hubungi urus setia di kaunter pendaftaran.</p>
+          <p>Pengesahan tersedia untuk jemputan yang telah mengesahkan kehadiran. Jika belum mendaftar atau memerlukan bantuan, sila ke kaunter pendaftaran yang disediakan.</p>
         </div>
         <ol className={styles.steps}>
           {steps.map(({ icon: Icon, title, text }) => <li key={title}><span><Icon aria-hidden="true" /></span><h3>{title}</h3><p>{text}</p></li>)}

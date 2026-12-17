@@ -51,7 +51,7 @@ function DaftarContent() {
           } catch { /* Registration remains available when storage is disabled. */ }
         }
       } catch {
-        if (!cancelled) setError('Pengesahan belum tersedia. Sila cuba lagi atau hubungi urus setia.');
+        if (!cancelled) setError('Pengesahan belum tersedia. Sila cuba lagi atau sila ke kaunter pendaftaran yang disediakan.');
       } finally {
         if (!cancelled) setFetching(false);
       }

@@ -74,7 +74,7 @@ function AdminLoginForm() {
     <main className="mx-auto flex min-h-[calc(100svh-8rem)] w-full max-w-md flex-col justify-center px-4 py-12 sm:py-16">
       <div className="mb-6"><ConcertRibbon /></div>
       <header className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight text-[#0c1d4b]">Log masuk pentadbir</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-[#0c1d4b]">Log Masuk Pentadbir</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">Urus sesi majlis, atur cara dan rekod kehadiran Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026 menggunakan akaun urus setia anda.</p>
       </header>
       <div className="denim-panel p-6 sm:p-8">
