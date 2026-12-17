@@ -23,7 +23,6 @@ type HallPlanProps = {
 export type HallTableStatus = 'empty' | 'partial' | 'full' | 'over';
 const STATUS_TEXT: Record<HallTableStatus, string> = { empty: 'kosong', partial: 'ada tempat', full: 'penuh', over: 'melebihi had' };
 
-const CHAIRS = 10;
 const ZOOMS = [1, 1.5, 2, 3];
 
 export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'Pelan dewan', status, onSelect, selected }: HallPlanProps) {
@@ -39,9 +38,9 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
   const r = layout.tableRadius;
   const { areas, carpet, entrance, wall, doors } = layout;
   const carpetX = carpet.up.x + carpet.up.width / 2;
-  const chairs = Array.from({ length: CHAIRS }, (_, i) => {
-    const angle = (i / CHAIRS) * Math.PI * 2;
-    return [Math.round(Math.cos(angle) * (r + 8) * 10) / 10, Math.round(Math.sin(angle) * (r + 8) * 10) / 10] as const;
+  const chairsFor = (seats: number) => Array.from({ length: seats }, (_, i) => {
+    const angle = (i / seats) * Math.PI * 2 - Math.PI / 2;
+    return [Math.round(Math.cos(angle) * (r + 9) * 10) / 10, Math.round(Math.sin(angle) * (r + 9) * 10) / 10] as const;
   });
 
   // Keep the participant's table in the middle of the view, also after zooming.
@@ -195,7 +194,7 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
             } : {};
             return <g key={table.label} className={className} {...interactive}>
               {chosen && <circle cx={table.x} cy={table.y} r={r + 15} className="hall-plan-selected-ring" />}
-              {chairs.map(([dx, dy], i) => <circle key={i} cx={table.x + dx} cy={table.y + dy} r="4" className="hall-plan-chair" />)}
+              {chairsFor(table.seats).map(([dx, dy], i) => <circle key={i} cx={table.x + dx} cy={table.y + dy} r="4" className="hall-plan-chair" />)}
               {active && <circle cx={table.x} cy={table.y} r={r} className="hall-plan-pulse" />}
               <circle cx={table.x} cy={table.y} r={r} className="hall-plan-top" style={active ? { fill: `url(#${id('active')})` } : undefined} filter={active ? `url(#${id('glow')})` : undefined} />
               <text x={table.x} y={table.y + (caption ? -3 : 7)} className="hall-plan-table-label">{table.label}</text>
@@ -222,7 +221,7 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
         <span><i className="is-over" aria-hidden="true" />Melebihi had</span>
       </>}
       {target && <span><i className="is-active" aria-hidden="true" />Meja anda</span>}
-      <span className="hall-plan-note">100 meja + 1 meja VVIP · Pintu Utama ialah Pintu 5 di hujung karpet merah · tidak mengikut skala · zum atau seret pelan untuk melihat bahagian lain</span>
+      <span className="hall-plan-note">94 meja (8 kerusi) + 1 meja VVIP (5 kerusi) · Pintu Utama ialah Pintu 5 di hujung karpet merah · tidak mengikut skala · zum atau seret pelan untuk melihat bahagian lain</span>
     </figcaption>
   </figure>;
 }

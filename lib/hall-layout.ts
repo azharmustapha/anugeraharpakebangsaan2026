@@ -1,8 +1,9 @@
-// Pelan dewan: susun atur 100 meja + 1 meja VVIP (lampiran urus setia, 17 Disember 2026).
+// Pelan dewan: susun atur 94 meja + 1 meja VVIP (PDF "Pelan dewan ARPA 2026", urus setia, 17 Disember 2026).
+// Kerusi: 8 bagi setiap meja biasa, 5 bagi meja VVIP (`seats`).
 //
 // Cara mengemas kini pelan:
 // - Koordinat menggunakan unit viewBox (lebar `width`, tinggi `height`); x ke kanan, y ke bawah.
-//   `wall` ialah dinding dewan. Pentas utama di dinding kiri, Pintu 1–6 di dinding atas,
+//   `wall` ialah dinding dewan. Pentas di dinding kiri, Pintu 1–6 di dinding atas,
 //   Pintu 1–8 di dinding bawah; Pintu 5 bawah ialah Pintu Utama (hujung karpet merah).
 //   Pelan tidak mengikut skala tepat.
 // - Setiap meja: `label` mesti SAMA dengan nilai lajur NO. MEJA dalam Excel prapendaftaran.
@@ -18,7 +19,7 @@
 // - Selepas mengubah, jalankan `npm test` (ujian integriti pelan dan laluan) dan semak /admin/pelan.
 
 export type HallTableKind = 'vip' | 'normal';
-export type HallTable = { label: string; x: number; y: number; kind: HallTableKind };
+export type HallTable = { label: string; x: number; y: number; kind: HallTableKind; seats: number };
 export type HallRect = { x: number; y: number; width: number; height: number; label: string };
 export type HallAreaKind = 'stage' | 'screen' | 'feature' | 'band' | 'tech';
 export type HallArea = HallRect & { kind: HallAreaKind };
@@ -46,23 +47,24 @@ export type HallLayout = {
 };
 
 // Lajur meja dari kiri (sebelah pentas) ke kanan: 7 lajur kiri karpet, 6 lajur kanan karpet.
-const COLUMN_X = [540, 632, 724, 816, 908, 1000, 1092, 1276, 1368, 1460, 1552, 1644, 1736];
-// Barisan meja dari atas (Pintu 1–6) ke bawah: 4 barisan di atas karpet, 4 barisan di bawah.
-const ROW_Y = [215, 300, 385, 470, 640, 725, 810, 895];
+const COLUMN_X = [274, 396, 520, 644, 766, 888, 1012, 1180, 1302, 1425, 1547, 1670, 1792];
+// Barisan meja dari atas ke bawah: 4 barisan di atas karpet, 4 barisan di bawah.
+const ROW_Y = [158, 261, 365, 467, 602, 704, 807, 910];
+const SEATS = 8;
 // Nombor meja, disusun seperti lukisan pelan (barisan x lajur). '' = tiada meja.
 const TABLE_GRID: string[][] = [
-  ['8', '9', '24', '25', '40', '41', '56', /* karpet */ '57', '72', '73', '88', '89', ''],
-  ['7', '10', '23', '26', '39', '42', '55', /* karpet */ '58', '71', '74', '87', '90', ''],
-  ['6', '11', '22', '27', '38', '43', '54', /* karpet */ '59', '70', '75', '86', '91', '100'],
-  ['5', '12', '21', '28', '37', '44', '53', /* karpet */ '60', '69', '76', '85', '92', '99'],
+  ['6', '7', '20', '21', '36', '37', '', /* karpet */ '', '66', '67', '82', '83', ''],
+  ['5', '8', '19', '22', '35', '38', '51', /* karpet */ '52', '65', '68', '81', '84', ''],
+  ['4', '9', '18', '23', '34', '39', '50', /* karpet */ '53', '64', '69', '80', '85', '94'],
+  ['', '', '17', '24', '33', '40', '49', /* karpet */ '54', '63', '70', '79', '86', '93'],
   // ---------------------------- karpet merah ----------------------------
-  ['4', '13', '20', '29', '36', '45', '52', /* karpet */ '61', '68', '77', '84', '93', '98'],
-  ['3', '14', '19', '30', '35', '46', '51', /* karpet */ '62', '67', '78', '83', '94', '97'],
-  ['2', '15', '18', '31', '34', '47', '50', /* karpet */ '63', '66', '79', '82', '95', ''],
-  ['1', '16', '17', '32', '33', '48', '49', /* karpet */ '64', '65', '80', '81', '96', ''],
+  ['', '', '16', '25', '32', '41', '48', /* karpet */ '55', '62', '71', '78', '87', '92'],
+  ['3', '10', '15', '26', '31', '42', '47', /* karpet */ '56', '61', '72', '77', '88', '91'],
+  ['2', '11', '14', '27', '30', '43', '46', /* karpet */ '57', '60', '73', '76', '89', ''],
+  ['1', '12', '13', '28', '29', '44', '45', /* karpet */ '58', '59', '74', '75', '90', ''],
 ];
 
-const GRID_TABLES: HallTable[] = TABLE_GRID.flatMap((row, r) => row.flatMap((label, c) => label ? [{ label, x: COLUMN_X[c], y: ROW_Y[r], kind: 'normal' as const }] : []))
+const GRID_TABLES: HallTable[] = TABLE_GRID.flatMap((row, r) => row.flatMap((label, c) => label ? [{ label, x: COLUMN_X[c], y: ROW_Y[r], kind: 'normal' as const, seats: SEATS }] : []))
   .sort((a, b) => Number(a.label) - Number(b.label) || a.label.localeCompare(b.label));
 
 export const HALL_LAYOUT: HallLayout = {
@@ -73,43 +75,39 @@ export const HALL_LAYOUT: HallLayout = {
   doors: [
     { x: 88, side: 'top', label: 'Pintu 1' },
     { x: 332, side: 'top', label: 'Pintu 2' },
-    { x: 801, side: 'top', label: 'Pintu 3' },
+    { x: 827, side: 'top', label: 'Pintu 3' },
     { x: 1009, side: 'top', label: 'Pintu 4' },
-    { x: 1264, side: 'top', label: 'Pintu 5' },
+    { x: 1241, side: 'top', label: 'Pintu 5' },
     { x: 1741, side: 'top', label: 'Pintu 6' },
     { x: 81, side: 'bottom', label: 'Pintu 1' },
-    { x: 332, side: 'bottom', label: 'Pintu 2' },
-    { x: 558, side: 'bottom', label: 'Pintu 3' },
-    { x: 795, side: 'bottom', label: 'Pintu 4' },
-    { x: 1184, side: 'bottom', label: 'Pintu 5 (Pintu Utama)', main: true },
-    { x: 1400, side: 'bottom', label: 'Pintu 6' },
-    { x: 1575, side: 'bottom', label: 'Pintu 7' },
+    { x: 335, side: 'bottom', label: 'Pintu 2' },
+    { x: 582, side: 'bottom', label: 'Pintu 3' },
+    { x: 827, side: 'bottom', label: 'Pintu 4' },
+    { x: 1096, side: 'bottom', label: 'Pintu 5 (Pintu Utama)', main: true },
+    { x: 1364, side: 'bottom', label: 'Pintu 6' },
+    { x: 1608, side: 'bottom', label: 'Pintu 7' },
     { x: 1754, side: 'bottom', label: 'Pintu 8' },
   ],
   areas: [
-    { x: 42, y: 406, width: 128, height: 272, label: 'PENTAS UTAMA', kind: 'stage' },
-    { x: 304, y: 494, width: 52, height: 128, label: 'VVIP', kind: 'feature' },
-    { x: 42, y: 700, width: 48, height: 200, label: 'Meja Hadiah', kind: 'feature' },
-    { x: 150, y: 764, width: 100, height: 44, label: 'Emcee', kind: 'feature' },
-    { x: 106, y: 912, width: 164, height: 72, label: 'Tech PA / ICT', kind: 'tech' },
+    { x: 35, y: 313, width: 56, height: 442, label: 'PENTAS', kind: 'stage' },
   ],
   outside: [
     { x: 1720, y: 14, width: 140, height: 44, label: 'Foyer 2' },
-    { x: 498, y: 1048, width: 120, height: 56, label: 'Mezzanine' },
-    { x: 498, y: 1104, width: 120, height: 56, label: 'Lif Kaca' },
-    { x: 1074, y: 1052, width: 220, height: 50, label: 'Laluan Masuk Utama' },
+    { x: 522, y: 1048, width: 120, height: 56, label: 'Mezzanine' },
+    { x: 522, y: 1104, width: 120, height: 56, label: 'Lif Kaca' },
+    { x: 986, y: 1052, width: 220, height: 50, label: 'Laluan Masuk Utama' },
     { x: 1714, y: 1100, width: 140, height: 44, label: 'Foyer 1' },
   ],
   carpet: {
-    up: { x: 1146, y: 522, width: 76, height: 478, label: 'Karpet merah' },
-    across: { x: 486, y: 522, width: 736, height: 70, label: 'Karpet merah' },
+    up: { x: 1071, y: 515, width: 50, height: 485, label: 'Karpet merah' },
+    across: { x: 206, y: 515, width: 915, height: 40, label: 'Karpet merah' },
   },
-  entrance: { x: 1139, y: 994, width: 90, height: 12, label: 'Pintu Utama' },
-  routing: { crossY: 509, rowGap: 42, columnGap: 46 },
+  entrance: { x: 1051, y: 994, width: 90, height: 12, label: 'Pintu Utama' },
+  routing: { crossY: 501, rowGap: 51, columnGap: 61 },
   tables: [
     // Meja VVIP (bulat, di sebelah pentas, hujung karpet merah)
-    { label: 'VVIP', x: 416, y: 557, kind: 'vip' },
-    // Meja 1–100 (daripada TABLE_GRID)
+    { label: 'VVIP', x: 148, y: 535, kind: 'vip', seats: 5 },
+    // Meja 1–94 (daripada TABLE_GRID)
     ...GRID_TABLES,
   ],
 };
