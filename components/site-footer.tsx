@@ -35,7 +35,7 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <div className="footer-bottom-content">
           <p>Majlis Pengiktirafan Agenda Reformasi Perkhidmatan Awam (ARPA) Tahun 2026 <MusicWave /></p>
-          <p>Pengesahan kehadiran · Tiket digital · Nombor Meja</p>
+          <p>Pengesahan kehadiran · Tiket digital · Nombor meja</p>
         </div>
       </div>
     </footer>

@@ -48,7 +48,7 @@ export function RegistrationForm({ session, fetching = false, sessionError = '',
   return <section className="registration-panel" data-appearance={appearance} aria-labelledby={`${id}-title`}>
     <div className="checkin-heading"><p><TicketCheck aria-hidden="true" className="size-4" />Para jemputan yang dihormati <MusicWave /></p><h2 id={`${id}-title`}>Pengesahan<br />{' '}kehadiran anda.</h2></div>
     <div className="checkin-content">
-      <p className="mb-6 text-sm leading-relaxed text-slate-600">Masukkan nombor kad pengenalan yang telah dipradaftar. Tiket digital anda beserta nombor meja akan dipaparkan selepas pengesahan kehadiran berjaya disahkan.</p>
+      <p className="mb-6 text-sm leading-relaxed text-slate-600">Masukkan nombor kad pengenalan yang telah dipradaftar. Tiket digital anda beserta nombor meja akan dipaparkan selepas kehadiran anda berjaya disahkan.</p>
       {fetching && <p className="mb-4 flex items-center gap-2 text-sm" role="status"><Loader2 className="size-4 animate-spin" />Memuatkan sesi…</p>}
       {(error || sessionError) && <p role="alert" id={`${id}-error`} className="mb-5 flex items-start gap-2 rounded-lg bg-red-50 p-4 text-sm leading-relaxed text-red-700"><AlertCircle className="size-5 shrink-0" />{error || sessionError}</p>}
       {!fetching && !session && !sessionError && <p className="mb-5 rounded-md border border-[#b1cde5] bg-[#d5e1f2] p-3 text-xs leading-relaxed text-[#244b6e]" role="status">Pengesahan belum dibuka. Sila tunggu makluman rasmi daripada urus setia.</p>}
