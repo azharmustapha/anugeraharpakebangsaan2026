@@ -261,6 +261,8 @@ img.brand-mark.arpa-brand-mark { object-fit: contain; border: 0; border-radius: 
 .hall-plan-scroll:focus-visible { outline: 2px solid #73b6f1; outline-offset: -4px; }
 .hall-plan-scroll svg { display: block; width: calc(100% * var(--hall-zoom, 1)); min-width: calc(56rem * var(--hall-zoom, 1)); height: auto; font-family: inherit; user-select: none; }
 .hall-plan-outside { fill: #e9eef7; }
+.hall-plan-outside-space rect { fill: #fff; stroke: #0c1d4b; stroke-width: 2; }
+.hall-plan-outside-space text { fill: #0c1d4b; font-size: 17px; font-weight: 700; text-anchor: middle; letter-spacing: .02em; }
 .hall-plan-wall { fill: none; stroke: #0c1d4b; stroke-width: 8; }
 .hall-plan-door-gap { fill: #11296a; }
 .hall-plan-door-swing { fill: none; stroke: #a5ccee; stroke-width: 2; }
