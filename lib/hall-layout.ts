@@ -1,23 +1,21 @@
-// Pelan dewan: susun atur 100 meja + 1 meja VVIP (lampiran urus setia, 16 Disember 2026;
-// meja 101–104, lajur paling kanan di atas karpet, dibuang atas permintaan urus setia).
+// Pelan dewan: susun atur 100 meja + 1 meja VVIP (lampiran urus setia, 17 Disember 2026).
 //
 // Cara mengemas kini pelan:
 // - Koordinat menggunakan unit viewBox (lebar `width`, tinggi `height`); x ke kanan, y ke bawah.
 //   `wall` ialah dinding dewan. Pentas utama di dinding kiri, Pintu 1–6 di dinding atas,
-//   Pintu 1–7 di dinding bawah; Pintu 5 bawah ialah Pintu Utama (hujung karpet merah).
+//   Pintu 1–8 di dinding bawah; Pintu 5 bawah ialah Pintu Utama (hujung karpet merah).
 //   Pelan tidak mengikut skala tepat.
 // - Setiap meja: `label` mesti SAMA dengan nilai lajur NO. MEJA dalam Excel prapendaftaran.
 //   Padanan tidak mengira huruf besar/kecil, ruang atau awalan "Meja " (contoh: "meja 5", "5" dan
 //   "vvip"/"VVIP" dianggap sama).
 // - Nombor meja biasa ditetapkan dalam `TABLE_GRID` di bawah, disusun SAMA seperti lukisan pelan
-//   (8 barisan x 13 lajur; 12 lajur di atas karpet). Tukar nombor terus dalam grid; label mesti unik.
+//   (8 barisan x 13 lajur: 7 lajur kiri karpet, 6 lajur kanan karpet). Rentetan kosong ('') ialah
+//   ruang tanpa meja. Tukar nombor terus dalam grid; label mesti unik.
 // - `kind: 'vip'` dipaparkan dengan bingkai emas; `'normal'` untuk meja biasa.
 // - `areas` ialah ruang yang tidak boleh diletakkan meja (pentas, emcee, teknikal dan lain-lain);
-//   `carpet` ialah karpet merah berbentuk L yang diikut oleh laluan ke meja (`hallRoute`).
+//   `outside` ialah ruang di luar dinding dewan (foyer, lif); `carpet` ialah karpet merah berbentuk L
+//   yang diikut oleh laluan ke meja (`hallRoute`).
 // - Selepas mengubah, jalankan `npm test` (ujian integriti pelan dan laluan) dan semak /admin/pelan.
-//
-// Nota: lampiran asal menunjukkan "32" dua kali (lajur ke-4, blok kiri bawah) dan tiada 31.
-// Meja paling bawah dalam lajur itu dianggap 31 (menunggu pengesahan urus setia).
 
 export type HallTableKind = 'vip' | 'normal';
 export type HallTable = { label: string; x: number; y: number; kind: HallTableKind };
@@ -26,6 +24,8 @@ export type HallAreaKind = 'stage' | 'screen' | 'feature' | 'band' | 'tech';
 export type HallArea = HallRect & { kind: HallAreaKind };
 /** A door in the top or bottom wall, centred on `x`. */
 export type HallDoor = { x: number; side: 'top' | 'bottom'; label: string; main?: boolean };
+/** A space outside the hall walls (foyer, lift), drawn as a labelled outline. */
+export type HallOutside = HallRect;
 export type HallLayout = {
   width: number;
   height: number;
@@ -35,6 +35,8 @@ export type HallLayout = {
   doors: HallDoor[];
   /** Fixed features tables must not overlap. Drawn in order (later on top). */
   areas: HallArea[];
+  /** Spaces outside the walls, for orientation only. */
+  outside: HallOutside[];
   /** Red carpet: vertical strip from the entrance, then the strip across to the VVIP table. */
   carpet: { up: HallRect; across: HallRect };
   entrance: HallRect;
@@ -43,31 +45,31 @@ export type HallLayout = {
   tables: HallTable[];
 };
 
-// Lajur meja dari kiri (sebelah pentas) ke kanan: 8 lajur kiri karpet, 5 lajur kanan karpet.
-const COLUMN_X = [540, 632, 724, 816, 908, 1000, 1092, 1184, 1372, 1464, 1556, 1648, 1740];
+// Lajur meja dari kiri (sebelah pentas) ke kanan: 7 lajur kiri karpet, 6 lajur kanan karpet.
+const COLUMN_X = [540, 632, 724, 816, 908, 1000, 1092, 1276, 1368, 1460, 1552, 1644, 1736];
 // Barisan meja dari atas (Pintu 1–6) ke bawah: 4 barisan di atas karpet, 4 barisan di bawah.
-const ROW_Y = [155, 240, 325, 410, 580, 665, 750, 835];
-// Nombor meja, disusun seperti lukisan pelan (barisan x lajur).
+const ROW_Y = [215, 300, 385, 470, 640, 725, 810, 895];
+// Nombor meja, disusun seperti lukisan pelan (barisan x lajur). '' = tiada meja.
 const TABLE_GRID: string[][] = [
-  ['8', '12', '21', '28', '37', '44', '53', '60', '72', '76', '85', '92'],
-  ['7', '11', '22', '27', '38', '43', '54', '59', '71', '75', '86', '91'],
-  ['6', '10', '23', '26', '39', '42', '55', '58', '70', '74', '87', '90'],
-  ['5', '9', '24', '25', '40', '41', '56', '57', '69', '73', '88', '89'],
+  ['8', '9', '24', '25', '40', '41', '56', /* karpet */ '57', '72', '73', '88', '89', ''],
+  ['7', '10', '23', '26', '39', '42', '55', /* karpet */ '58', '71', '74', '87', '90', ''],
+  ['6', '11', '22', '27', '38', '43', '54', /* karpet */ '59', '70', '75', '86', '91', '100'],
+  ['5', '12', '21', '28', '37', '44', '53', /* karpet */ '60', '69', '76', '85', '92', '99'],
   // ---------------------------- karpet merah ----------------------------
-  ['4', '13', '20', '32', '33', '48', '49', '64', '68', '77', '84', '93', '100'],
-  ['3', '14', '19', '29', '34', '47', '50', '63', '67', '78', '83', '94', '99'],
-  ['2', '15', '18', '30', '35', '46', '51', '62', '66', '79', '82', '95', '98'],
-  ['1', '16', '17', '31', '36', '45', '52', '61', '65', '80', '81', '96', '97'],
+  ['4', '13', '20', '29', '36', '45', '52', /* karpet */ '61', '68', '77', '84', '93', '98'],
+  ['3', '14', '19', '30', '35', '46', '51', /* karpet */ '62', '67', '78', '83', '94', '97'],
+  ['2', '15', '18', '31', '34', '47', '50', /* karpet */ '63', '66', '79', '82', '95', ''],
+  ['1', '16', '17', '32', '33', '48', '49', /* karpet */ '64', '65', '80', '81', '96', ''],
 ];
 
-const GRID_TABLES: HallTable[] = TABLE_GRID.flatMap((row, r) => row.map((label, c) => ({ label, x: COLUMN_X[c], y: ROW_Y[r], kind: 'normal' as const })))
+const GRID_TABLES: HallTable[] = TABLE_GRID.flatMap((row, r) => row.flatMap((label, c) => label ? [{ label, x: COLUMN_X[c], y: ROW_Y[r], kind: 'normal' as const }] : []))
   .sort((a, b) => Number(a.label) - Number(b.label) || a.label.localeCompare(b.label));
 
 export const HALL_LAYOUT: HallLayout = {
   width: 1900,
-  height: 990,
+  height: 1180,
   tableRadius: 26,
-  wall: { x: 20, y: 40, width: 1860, height: 900 },
+  wall: { x: 20, y: 100, width: 1860, height: 900 },
   doors: [
     { x: 88, side: 'top', label: 'Pintu 1' },
     { x: 332, side: 'top', label: 'Pintu 2' },
@@ -77,28 +79,36 @@ export const HALL_LAYOUT: HallLayout = {
     { x: 1741, side: 'top', label: 'Pintu 6' },
     { x: 81, side: 'bottom', label: 'Pintu 1' },
     { x: 332, side: 'bottom', label: 'Pintu 2' },
-    { x: 556, side: 'bottom', label: 'Pintu 3' },
-    { x: 793, side: 'bottom', label: 'Pintu 4' },
-    { x: 1278, side: 'bottom', label: 'Pintu 5 (Pintu Utama)', main: true },
-    { x: 1527, side: 'bottom', label: 'Pintu 6' },
-    { x: 1755, side: 'bottom', label: 'Pintu 7' },
+    { x: 558, side: 'bottom', label: 'Pintu 3' },
+    { x: 795, side: 'bottom', label: 'Pintu 4' },
+    { x: 1184, side: 'bottom', label: 'Pintu 5 (Pintu Utama)', main: true },
+    { x: 1400, side: 'bottom', label: 'Pintu 6' },
+    { x: 1575, side: 'bottom', label: 'Pintu 7' },
+    { x: 1754, side: 'bottom', label: 'Pintu 8' },
   ],
   areas: [
-    { x: 42, y: 346, width: 128, height: 272, label: 'PENTAS UTAMA', kind: 'stage' },
-    { x: 304, y: 434, width: 52, height: 128, label: 'VVIP', kind: 'feature' },
-    { x: 42, y: 640, width: 48, height: 200, label: 'Meja Hadiah', kind: 'feature' },
-    { x: 150, y: 704, width: 100, height: 44, label: 'Emcee', kind: 'feature' },
-    { x: 106, y: 852, width: 164, height: 72, label: 'Tech PA / ICT', kind: 'tech' },
+    { x: 42, y: 406, width: 128, height: 272, label: 'PENTAS UTAMA', kind: 'stage' },
+    { x: 304, y: 494, width: 52, height: 128, label: 'VVIP', kind: 'feature' },
+    { x: 42, y: 700, width: 48, height: 200, label: 'Meja Hadiah', kind: 'feature' },
+    { x: 150, y: 764, width: 100, height: 44, label: 'Emcee', kind: 'feature' },
+    { x: 106, y: 912, width: 164, height: 72, label: 'Tech PA / ICT', kind: 'tech' },
+  ],
+  outside: [
+    { x: 1720, y: 14, width: 140, height: 44, label: 'Foyer 2' },
+    { x: 498, y: 1048, width: 120, height: 56, label: 'Mezzanine' },
+    { x: 498, y: 1104, width: 120, height: 56, label: 'Lif Kaca' },
+    { x: 1074, y: 1052, width: 220, height: 50, label: 'Laluan Masuk Utama' },
+    { x: 1714, y: 1100, width: 140, height: 44, label: 'Foyer 1' },
   ],
   carpet: {
-    up: { x: 1240, y: 462, width: 76, height: 478, label: 'Karpet merah' },
-    across: { x: 486, y: 462, width: 830, height: 70, label: 'Karpet merah' },
+    up: { x: 1146, y: 522, width: 76, height: 478, label: 'Karpet merah' },
+    across: { x: 486, y: 522, width: 736, height: 70, label: 'Karpet merah' },
   },
-  entrance: { x: 1233, y: 934, width: 90, height: 12, label: 'Pintu Utama' },
-  routing: { crossY: 449, rowGap: 42, columnGap: 46 },
+  entrance: { x: 1139, y: 994, width: 90, height: 12, label: 'Pintu Utama' },
+  routing: { crossY: 509, rowGap: 42, columnGap: 46 },
   tables: [
     // Meja VVIP (bulat, di sebelah pentas, hujung karpet merah)
-    { label: 'VVIP', x: 416, y: 497, kind: 'vip' },
+    { label: 'VVIP', x: 416, y: 557, kind: 'vip' },
     // Meja 1–100 (daripada TABLE_GRID)
     ...GRID_TABLES,
   ],

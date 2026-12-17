@@ -12,18 +12,19 @@ test('numbering follows the floor plan: VVIP then 1–100, eight per serpentine 
   const labels = HALL_LAYOUT.tables.map(table => table.label);
   assert.deepEqual(labels, ['VVIP', ...Array.from({ length: 100 }, (_, i) => String(i + 1))]);
   const at = label => findHallTable(label);
-  // Spot checks against the attachment: corners of each block and the 31/32 column.
+  // Spot checks against the attachment (17 Dec): serpentine columns, 7 left and 6 right of the carpet.
   assert.ok(at('8').y < at('5').y && at('8').x === at('5').x, 'column 1 above the carpet runs 8→5 downwards');
   assert.ok(at('4').x === at('1').x && at('4').y < at('1').y, 'column 1 below the carpet runs 4→1 downwards');
-  assert.equal(at('31').x, at('32').x);
-  assert.ok(at('32').y < at('29').y && at('30').y < at('31').y, 'column 4 below the carpet: 32, 29, 30, 31');
+  assert.ok(at('9').x === at('12').x && at('9').y < at('12').y, 'column 2 above the carpet runs 9→12 downwards');
+  assert.ok(at('29').x === at('32').x && at('29').y < at('32').y, 'column 4 below the carpet runs 29→32 downwards');
+  assert.ok(at('56').x < HALL_LAYOUT.carpet.up.x && at('57').x > HALL_LAYOUT.carpet.up.x, '56 left, 57 right of the carpet');
+  assert.ok(at('100').x === at('97').x && at('100').y < at('99').y && at('98').y < at('97').y, 'last column: 100, 99 above and 98, 97 below the carpet');
   const { up, across } = HALL_LAYOUT.carpet;
   const quadrant = table => `${table.y < across.y ? 'upper' : 'lower'}-${table.x < up.x ? 'left' : 'right'}`;
   const counts = {};
   for (const table of HALL_LAYOUT.tables.filter(table => table.kind === 'normal')) counts[quadrant(table)] = (counts[quadrant(table)] ?? 0) + 1;
-  assert.deepEqual(counts, { 'upper-left': 32, 'lower-left': 32, 'upper-right': 16, 'lower-right': 20 });
+  assert.deepEqual(counts, { 'upper-left': 28, 'lower-left': 28, 'upper-right': 22, 'lower-right': 22 });
   assert.equal(quadrant(at('92')), 'upper-right');
-  for (const label of ['101', '102', '103', '104']) assert.equal(at(label), null, `table ${label} removed`);
   assert.equal(quadrant(at('97')), 'lower-right');
 });
 
@@ -92,12 +93,12 @@ test('unmatched preregistered tables are grouped for the secretariat', () => {
 test('table location is described from the entrance in plain words', () => {
   const where = label => hallTableLocation(findHallTable(label));
   assert.equal(where('VVIP').area, 'Sebelah pentas');
-  assert.match(where('57').directions, /seberang karpet, sebelah kiri: barisan ke-1 dari karpet, meja ke-1 dari karpet/);
-  assert.match(where('8').directions, /barisan ke-4 dari karpet, meja ke-8 dari karpet/);
-  assert.match(where('72').directions, /seberang karpet, sebelah kanan: barisan ke-4 dari karpet, meja ke-1 dari karpet/);
-  assert.match(where('61').directions, /sebelah kiri karpet: barisan ke-1 dari pintu, meja ke-1 dari karpet/);
-  assert.match(where('4').directions, /barisan ke-4 dari pintu, meja ke-8 dari karpet/);
-  assert.match(where('97').directions, /sebelah kanan karpet: barisan ke-1 dari pintu, meja ke-5 dari karpet/);
+  assert.match(where('53').directions, /seberang karpet, sebelah kiri: barisan ke-1 dari karpet, meja ke-1 dari karpet/);
+  assert.match(where('8').directions, /barisan ke-4 dari karpet, meja ke-7 dari karpet/);
+  assert.match(where('57').directions, /seberang karpet, sebelah kanan: barisan ke-4 dari karpet, meja ke-1 dari karpet/);
+  assert.match(where('49').directions, /sebelah kiri karpet: barisan ke-1 dari pintu, meja ke-1 dari karpet/);
+  assert.match(where('4').directions, /barisan ke-4 dari pintu, meja ke-7 dari karpet/);
+  assert.match(where('98').directions, /sebelah kanan karpet: barisan ke-4 dari pintu, meja ke-6 dari karpet/);
 });
 
 test('table seating counts preregistrations per table against the limit', () => {

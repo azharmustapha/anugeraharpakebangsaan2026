@@ -148,6 +148,11 @@ export function HallPlan({ highlight, layout = HALL_LAYOUT, captions, title = 'P
             </g>;
           })}
 
+          {layout.outside.map(space => <g key={space.label} className="hall-plan-outside-space">
+            <rect x={space.x} y={space.y} width={space.width} height={space.height} rx="6" />
+            <text x={space.x + space.width / 2} y={space.y + space.height / 2} dominantBaseline="central">{space.label}</text>
+          </g>)}
+
           {areas.map((area, index) => {
             const upright = area.height > area.width * 2;
             const cx = area.x + area.width / 2, cy = area.y + area.height / 2;
