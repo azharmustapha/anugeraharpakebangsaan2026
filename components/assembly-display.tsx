@@ -24,6 +24,8 @@ export function AssemblyDisplay({
 
     return (
         <div className={styles.display}>
+            <video className={styles.bgVideo} src="/arpa-latar-tayangan.mp4" poster="/arpa-latar-tayangan.webp"
+                autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
             <header className={styles.header}>
                 <div className={styles.brand}>
                     <span className={styles.brandMark}><BrandLogo /></span>

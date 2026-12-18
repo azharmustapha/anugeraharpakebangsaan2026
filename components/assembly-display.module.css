@@ -13,8 +13,10 @@
   min-height: 0;
   overflow: auto;
   color: var(--ivory);
-  background: #0a2a8a;
+  background: #0a2a8a url('/arpa-latar-tayangan.webp') center / cover;
 }
+/* Video latar kilauan (gelung 30 s, buih terapung naik); gambar statik kekal sebagai sandaran. */
+.bgVideo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .display::before {
   content: '';
   position: absolute;
@@ -22,7 +24,7 @@
   inset: 0;
   pointer-events: none;
   /* Latar majlis (biru berkilau). Lapisan gelap ringan di kiri dan bawah memastikan teks kekal jelas. */
-  background: linear-gradient(100deg, #061033b3 0%, #06103366 45%, #0610331a 75%), linear-gradient(0deg, #0610338c 0%, #06103300 40%), url('/arpa-latar-tayangan.webp') center / cover;
+  background: linear-gradient(100deg, #061033b3 0%, #06103366 45%, #0610331a 75%), linear-gradient(0deg, #0610338c 0%, #06103300 40%);
 }
 .header {
   display: flex;
@@ -79,7 +81,7 @@
 .session span { color: #4c5c7b; font-size: clamp(0.75rem, 1.5cqh, 1.25rem); }
 .session strong { min-width: 0; font-size: clamp(1rem, 2.3cqh, 2rem); font-weight: 600; letter-spacing: 0.06em; line-height: 1.2; overflow-wrap: anywhere; }
 .footer { display: flex; flex: 0 0 auto; justify-content: space-between; gap: 1rem; margin-inline: clamp(1.25rem, 4cqw, 6rem); padding-block: clamp(0.75rem, 1.5cqh, 1.5rem); border-top: 1px solid #7ab4e63d; color: var(--muted); font-size: clamp(0.75rem, 1.3cqh, 1rem); line-height: 1.5; }
-@media (prefers-reduced-motion: reduce) { .exit { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .exit { transition: none; } .bgVideo { display: none; } }
 @media (max-width: 900px) {
   .header { gap: 1rem; }
   .exit kbd { display: none; }
