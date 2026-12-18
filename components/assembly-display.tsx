@@ -19,7 +19,7 @@ type AssemblyDisplayProps = {
 
 const TITLE = 'Pengesahan Kehadiran Majlis Pengiktirafan ARPA 2026';
 const STEPS = [
-    'Buka kamera telefon dan imbas kod QR',
+    'Imbas kod QR',
     'Masukkan nombor kad pengenalan',
     'Simpan tiket digital anda',
 ];
