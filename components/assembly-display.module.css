@@ -15,7 +15,7 @@
   color: var(--ivory);
   background: #0a2a8a url('/arpa-latar-tayangan.webp') center / cover;
 }
-/* Video latar kilauan (gelung 10 s); gambar statik kekal sebagai sandaran. */
+/* Video latar kilauan (gelung 30 s, buih terapung naik); gambar statik kekal sebagai sandaran. */
 .bgVideo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .display::before {
   content: '';
