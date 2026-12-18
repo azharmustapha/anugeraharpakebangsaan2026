@@ -403,6 +403,8 @@ img.brand-mark.arpa-brand-mark { object-fit: contain; border: 0; border-radius: 
 .attendance-card-stub { border-top-color: var(--kv-gold); background: #eef3fb; }
 .attendance-card-number strong { color: var(--kv-royal); }
 .attendance-card-table { border-color: var(--kv-sky); background: #eaf4fd; color: var(--kv-ink); }
+.attendance-card-table-none { border-color: #e0b44c; background: #fdf6e3; }
+.attendance-card-table-none strong { font-size: 1.35rem; }
 .attendance-card-event, .ticket-page-intro h2 { font-family: var(--font-display), Georgia, serif; }
 
 /* Tagline / theme lines use the poster's Century Gothic Bold Italic. */

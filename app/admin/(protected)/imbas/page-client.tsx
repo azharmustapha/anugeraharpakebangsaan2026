@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { Html5QrcodeScanner } from 'html5-qrcode';
-import { ArrowLeft, ArrowRightLeft, CheckCircle2, CircleAlert, Clock3, ExternalLink, Loader2, ScanLine, Search, Smartphone, UserCheck, UserPlus, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRightLeft, Armchair, CheckCircle2, CircleAlert, Clock3, ExternalLink, Loader2, ScanLine, Search, Smartphone, UserCheck, UserPlus, Users, X } from 'lucide-react';
 import { getBrowserSupabase } from '@/lib/supabaseClient';
 import { findRegistrationSession } from '@/lib/assembly';
 import { loadAttendance, loadPreregistrations } from '@/lib/admin-data';
@@ -13,6 +13,7 @@ import { APP_ORIGINS, extractCardToken, maskIdentity, preparePreregistration } f
 import { isPassportToken, passportNumber, tableLabel } from '@/lib/attendance';
 import { startPolling } from '@/lib/polling';
 import { formatTime } from '@/lib/date';
+import { openTables, type OpenTable } from '@/lib/hall-layout';
 import type { KehadiranPeserta, PendaftaranPeserta, Perhimpunan } from '@/types/database';
 
 type Panel =
@@ -46,6 +47,19 @@ function Field({ id, label, hint, ...input }: { id: string; label: string; hint?
   return <div><label htmlFor={id} className="mb-2 block text-sm">{label}</label><input id={id} className="registration-input" {...input} />{hint && <p className="mt-2 text-xs text-slate-500">{hint}</p>}</div>;
 }
 
+function tableOptionLabel(entry: OpenTable) {
+  return `Meja ${entry.table.label} · ${entry.free} kerusi kosong (${entry.count}/${entry.table.seats})`;
+}
+
+function TableSelect({ id, label, tables, value, onChange, required, hint }: { id: string; label: string; tables: OpenTable[]; value: string; onChange: (value: string) => void; required?: boolean; hint?: string }) {
+  return <div><label htmlFor={id} className="mb-2 block text-sm">{label}</label>
+    <select id={id} className="registration-input" required={required} value={value} onChange={e => onChange(e.target.value)}>
+      <option value="">{required ? 'Pilih meja yang masih kosong' : 'Tiada meja'}</option>
+      {tables.map(entry => <option key={entry.table.label} value={entry.table.label}>{tableOptionLabel(entry)}</option>)}
+    </select>
+    {hint && <p className="mt-2 text-xs text-slate-500">{hint}</p>}</div>;
+}
+
 function readError(error: { code?: string; message?: string } | null, fallback: string) {
   if (!error) return fallback;
   if (error.code === '23505') return 'Nombor KP ini sudah dipradaftar dalam sesi ini. Cari nombor KP tersebut untuk melihat rekodnya.';
@@ -68,6 +82,7 @@ export default function CheckInDeskPage() {
   const [error, setError] = useState('');
   const [scanning, setScanning] = useState(false);
   const [scanned, setScanned] = useState<KehadiranPeserta | null>(null);
+  const [tableChoice, setTableChoice] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLElement>(null);
 
@@ -88,11 +103,13 @@ export default function CheckInDeskPage() {
   const parsed = parseCounterQuery(query);
   const results = useMemo(() => searchCounter(participants, parsed), [participants, parsed?.mode, parsed?.value]); // eslint-disable-line react-hooks/exhaustive-deps
   const attended = participants.filter(row => row.registration && row.attendance).length;
+  // Seats are taken by every preregistered participant with a table, attended or not.
+  const freeTables = useMemo(() => openTables(participants), [participants]);
   const selected = panel.kind === 'person' || panel.kind === 'replace' ? participants.find(row => row.id === panel.id) : undefined;
   const origin = typeof window === 'undefined' ? '' : window.location.origin;
 
   function open(next: Panel) {
-    setPanel(next); setError(''); setScanned(null); setConfirmReplace(false);
+    setPanel(next); setError(''); setScanned(null); setConfirmReplace(false); setTableChoice('');
     requestAnimationFrame(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
   function startAdd() {
@@ -115,6 +132,29 @@ export default function CheckInDeskPage() {
       await refresh();
       setPanel({ kind: 'person', id: row.id, note: 'Kehadiran disahkan oleh kaunter bagi pihak peserta.' });
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Pengesahan gagal.'); }
+    finally { setBusy(false); }
+  }
+
+  async function assignTable(row: ParticipantRow) {
+    if (!row.registration || !tableChoice || busy) return;
+    setBusy(true); setError('');
+    try {
+      // Re-read first: another counter may have filled the table or seated this participant.
+      const fresh = await refresh();
+      const current = fresh.registrations.find(item => item.id === row.registration!.id);
+      if (!current) throw new Error('Rekod peserta tidak lagi wujud. Cari semula peserta.');
+      if (current.no_meja?.trim()) { open({ kind: 'person', id: current.id, note: `Peserta ini sudah ditetapkan ke ${tableLabel(current.no_meja)}.` }); return; }
+      const stillOpen = openTables(buildParticipantList(fresh.registrations, fresh.attendance)).find(entry => entry.table.label === tableChoice);
+      if (!stillOpen) throw new Error(`Meja ${tableChoice} baru sahaja penuh. Pilih meja lain.`);
+      const { error } = await getBrowserSupabase().rpc('update_preregistered_participant', {
+        registration_id: current.id, officer_name: current.nama_pegawai, identity_number: current.no_kp,
+        division: current.bahagian_unit ?? '', email_address: current.emel ?? '',
+        job_title: current.jawatan ?? null, mobile_number: current.no_telefon_bimbit ?? null, table_number: stillOpen.table.label,
+      });
+      if (error) throw new Error(readError(error, 'No. meja tidak dapat disimpan. Muat semula dan cuba lagi.'));
+      await refresh();
+      open({ kind: 'person', id: current.id, note: `Meja ${stillOpen.table.label} ditetapkan.${row.attendance ? ' Tiket peserta kini memaparkan no. meja ini.' : ''}` });
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'No. meja tidak dapat disimpan.'); }
     finally { setBusy(false); }
   }
 
@@ -214,14 +254,23 @@ export default function CheckInDeskPage() {
       </section>
 
       <section ref={panelRef} className="min-w-0 scroll-mt-6" aria-live="polite">
-        {scanned && <div className="denim-panel border-emerald-200"><p role="status" className="mb-3 flex items-center gap-2 text-sm text-emerald-700"><CheckCircle2 className="size-5" />Tiket sah</p><h2 className="text-2xl font-semibold">{scanned.nama_pegawai}</h2><p className="mt-1 text-sm text-slate-500">{scanned.bahagian_unit}</p><dl className="counter-facts"><div><dt>No. peserta</dt><dd>{passportNumber(scanned.no_pasport)}</dd></div><div><dt>Meja</dt><dd>{scanned.no_meja?.trim() || '—'}</dd></div><div><dt>Waktu hadir</dt><dd className="!text-base">{formatTime(scanned.waktu_hadir, true)}</dd></div></dl><Link href={`/kad/${encodeURIComponent(scanned.token_pasport)}`} className="secondary-action w-full"><ExternalLink className="size-4" />Buka kad kehadiran</Link></div>}
+        {scanned && <div className="denim-panel border-emerald-200"><p role="status" className="mb-3 flex items-center gap-2 text-sm text-emerald-700"><CheckCircle2 className="size-5" />Tiket sah</p><h2 className="text-2xl font-semibold">{scanned.nama_pegawai}</h2><p className="mt-1 text-sm text-slate-500">{scanned.bahagian_unit}</p><dl className="counter-facts"><div><dt>No. peserta</dt><dd>{passportNumber(scanned.no_pasport)}</dd></div><div><dt>Meja</dt><dd>{scanned.no_meja?.trim() || '—'}</dd></div><div><dt>Waktu hadir</dt><dd className="!text-base">{formatTime(scanned.waktu_hadir, true)}</dd></div></dl>{!scanned.no_meja?.trim() && scanned.pendaftaran_id && participants.some(row => row.id === scanned.pendaftaran_id && row.registration) && <button type="button" className="primary-action mb-3 w-full" onClick={() => open({ kind: 'person', id: scanned.pendaftaran_id! })}><Armchair className="size-4" />Tiada no. meja: tetapkan meja</button>}<Link href={`/kad/${encodeURIComponent(scanned.token_pasport)}`} className="secondary-action w-full"><ExternalLink className="size-4" />Buka kad kehadiran</Link></div>}
 
-        {!scanned && panel.kind === 'idle' && <div className="denim-panel text-sm leading-relaxed text-slate-600"><h2 className="mb-3 text-lg font-semibold text-[#0c1d4b]">Panduan kaunter</h2><ul className="list-disc space-y-2 pl-5"><li><strong>Ada dalam senarai, belum hadir:</strong> minta peserta sahkan sendiri di laman utama dengan No. KP. Jika tidak dapat (tiada telefon/data), tekan <em>Sahkan hadir bagi pihak peserta</em>.</li><li><strong>Tiada dalam senarai:</strong> pradaftar peserta baharu, kemudian sahkan kehadiran.</li><li><strong>Mewakili orang lain:</strong> cari nama peserta asal, pilih <em>Ganti peserta</em>. Rekod dan tiket peserta asal dibatalkan; no. meja dikekalkan untuk pengganti.</li></ul><p className="mt-4 text-xs text-slate-500">Semua tindakan direkod dalam jejak audit bersama akaun pentadbir anda.</p></div>}
+        {!scanned && panel.kind === 'idle' && <div className="denim-panel text-sm leading-relaxed text-slate-600"><h2 className="mb-3 text-lg font-semibold text-[#0c1d4b]">Panduan kaunter</h2><ul className="list-disc space-y-2 pl-5"><li><strong>Ada dalam senarai, belum hadir:</strong> minta peserta sahkan sendiri di laman utama dengan No. KP. Jika tidak dapat (tiada telefon/data), tekan <em>Sahkan hadir bagi pihak peserta</em>.</li><li><strong>Tiada dalam senarai:</strong> pradaftar peserta baharu, kemudian sahkan kehadiran.</li><li><strong>Tiket tanpa no. meja:</strong> cari peserta, pilih meja yang masih ada kerusi kosong dan tekan <em>Tetapkan meja</em>. Tiket dikemas kini serta-merta.</li><li><strong>Mewakili orang lain:</strong> cari nama peserta asal, pilih <em>Ganti peserta</em>. Rekod dan tiket peserta asal dibatalkan; no. meja dikekalkan untuk pengganti.</li></ul><p className="mt-4 text-xs text-slate-500">Semua tindakan direkod dalam jejak audit bersama akaun pentadbir anda.</p></div>}
 
         {!scanned && panel.kind === 'person' && selected && <div className="denim-panel space-y-5">
           {panel.note && <p role="status" className="flex gap-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800"><CheckCircle2 className="mt-0.5 size-4 shrink-0" />{panel.note}</p>}
           <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><h2 className="text-2xl font-semibold leading-tight">{selected.nama_pegawai}</h2><p className="mt-1 text-sm text-slate-500">{[reg?.jawatan, selected.bahagian_unit].filter(Boolean).join(' · ') || '—'}</p>{reg?.menggantikan_nama && <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#e9eff8] px-2.5 py-1 text-xs font-medium text-[#0c1d4b]"><ArrowRightLeft className="size-3.5" />Menggantikan {reg.menggantikan_nama}</p>}</div><StatusBadge row={selected} /></div>
           <dl className="counter-facts"><div><dt>No. KP</dt><dd className="!text-base">{selected.no_kp ? maskIdentity(selected.no_kp) : '—'}</dd></div><div><dt>Meja</dt><dd>{selected.no_meja?.trim() || '—'}</dd></div>{selected.attendance && <><div><dt>No. peserta</dt><dd>{passportNumber(selected.attendance.no_pasport)}</dd></div><div><dt>Waktu hadir</dt><dd className="!text-base">{formatTime(selected.attendance.waktu_hadir, true)}<span className="block text-xs font-normal text-slate-500">{methodLabel[selected.attendance.kaedah_pengesahan || 'legasi']}</span></dd></div></>}</dl>
+
+          {reg && !tableLabel(selected.no_meja) && <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
+            <p className="flex items-center gap-2 font-semibold"><Armchair className="size-4" />Tiada no. meja</p>
+            {freeTables.length > 0 ? <div className="mt-3 space-y-3">
+              <TableSelect id="assign-table" label="Tetapkan meja (hanya meja yang masih ada kerusi kosong)" required tables={freeTables} value={tableChoice} onChange={setTableChoice} hint={`${freeTables.length} meja masih ada kerusi kosong. Meja VVIP tidak disenaraikan.`} />
+              <button type="button" className="primary-action w-full" disabled={busy || !tableChoice} onClick={() => void assignTable(selected)}>{busy ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" /> : <Armchair className="size-4" />}{busy ? 'Menyimpan…' : tableChoice ? `Tetapkan Meja ${tableChoice}` : 'Tetapkan meja'}</button>
+              {selected.attendance && <p className="text-xs">Peserta telah hadir: no. meja dipaparkan terus pada tiketnya selepas disimpan.</p>}
+            </div> : <p className="mt-1">Semua meja dalam pelan dewan telah penuh. Rujuk ketua urus setia.</p>}
+          </div>}
 
           {!selected.attendance && reg && <div className="space-y-3">
             <div className="rounded-lg border border-[#b1cde5] bg-[#f4f7fc] p-4 text-sm leading-relaxed"><p className="flex items-center gap-2 font-semibold"><Smartphone className="size-4" />Pengesahan kendiri (disyorkan)</p><p className="mt-1 text-slate-600">Minta peserta buka <strong className="break-all">{origin.replace(/^https?:\/\//, '')}</strong> dan masukkan No. KP mereka untuk mendapatkan tiket.</p></div>
@@ -239,7 +288,7 @@ export default function CheckInDeskPage() {
           <Field id="add-name" label="Nama penuh" required maxLength={200} value={form.nama_pegawai} onChange={e => setForm({ ...form, nama_pegawai: e.target.value })} />
           <Field id="add-ic" label="Nombor kad pengenalan" required inputMode="numeric" autoComplete="off" maxLength={20} placeholder="000000-00-0000" value={form.no_kp} onChange={e => setForm({ ...form, no_kp: e.target.value })} />
           <div className="grid gap-4 sm:grid-cols-2"><Field id="add-job" label="Jawatan (pilihan)" maxLength={200} value={form.jawatan} onChange={e => setForm({ ...form, jawatan: e.target.value })} /><Field id="add-unit" label="Kementerian/Agensi (pilihan)" maxLength={200} value={form.bahagian_unit} onChange={e => setForm({ ...form, bahagian_unit: e.target.value })} /></div>
-          <div className="grid gap-4 sm:grid-cols-2"><Field id="add-table" label="No. meja (pilihan)" maxLength={20} autoComplete="off" value={form.no_meja} onChange={e => setForm({ ...form, no_meja: e.target.value })} /><Field id="add-mobile" label="No. telefon bimbit (pilihan)" type="tel" maxLength={30} value={form.no_telefon_bimbit} onChange={e => setForm({ ...form, no_telefon_bimbit: e.target.value })} /></div>
+          <div className="grid gap-4 sm:grid-cols-2"><TableSelect id="add-table" label="No. meja (pilihan)" tables={freeTables} value={form.no_meja} onChange={value => setForm({ ...form, no_meja: value })} /><Field id="add-mobile" label="No. telefon bimbit (pilihan)" type="tel" maxLength={30} value={form.no_telefon_bimbit} onChange={e => setForm({ ...form, no_telefon_bimbit: e.target.value })} /></div>
           <button className="primary-action w-full">{busy ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" /> : <UserPlus className="size-4" />}{busy ? 'Menyimpan…' : 'Pradaftar peserta'}</button>
           <button type="button" className="secondary-action w-full" onClick={() => setPanel({ kind: 'idle' })}>Batal</button>
         </fieldset></form>}

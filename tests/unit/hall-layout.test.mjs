@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HALL_LAYOUT, findHallTable, hallLayoutIssues, tableSeating, hallRoute, hallTableLocation, hallTableKey, tableOccupancy, unmatchedTables } from '../../lib/hall-layout.ts';
+import { HALL_LAYOUT, findHallTable, hallLayoutIssues, tableSeating, hallRoute, hallTableLocation, hallTableKey, tableOccupancy, unmatchedTables, openTables } from '../../lib/hall-layout.ts';
 
 test('hall layout is valid: unique labels, inside the canvas, no overlaps', () => {
   assert.deepEqual(hallLayoutIssues(), []);
@@ -114,4 +114,19 @@ test('table seating counts preregistrations per table against the limit', () => 
   assert.deepEqual([at('3').count, at('3').status, at('3').free], [0, 'empty', 10]);
   assert.deepEqual(at('VVIP').people.map(row => row.nama_pegawai), ['C']);
   assert.equal(seating.reduce((sum, item) => sum + item.count, 0), 22);
+});
+
+test('openTables lists tables with an empty seat, in number order, without VVIP by default', () => {
+  const full = Array.from({ length: 8 }, () => ({ no_meja: '1' }));
+  const rows = [...full, { no_meja: 'Meja 2' }, { no_meja: ' 2 ' }, { no_meja: null }, { no_meja: 'tiada' }];
+  const open = openTables(rows);
+  const normal = HALL_LAYOUT.tables.filter(table => table.kind !== 'vip');
+  assert.equal(open.length, normal.length - 1, 'only the full table drops out');
+  assert.ok(!open.some(entry => entry.table.label === '1'), 'a table with 8 of 8 seats is not offered');
+  assert.ok(!open.some(entry => entry.table.kind === 'vip'), 'VVIP is not offered by default');
+  const two = open.find(entry => entry.table.label === '2');
+  assert.deepEqual([two.count, two.free], [2, 6]);
+  assert.deepEqual(open.slice(0, 3).map(entry => entry.table.label), ['2', '3', '4']);
+  const vip = HALL_LAYOUT.tables.find(table => table.kind === 'vip');
+  assert.ok(openTables(rows, { includeVip: true }).some(entry => entry.table.label === vip.label));
 });

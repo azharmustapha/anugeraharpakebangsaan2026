@@ -194,6 +194,21 @@ export function tableOccupancy(rows: { no_meja?: string | null }[], layout: Hall
   return counts;
 }
 
+export type OpenTable = { table: HallTable; count: number; free: number };
+
+/**
+ * Layout tables that still have an empty seat (count below the table's own `seats`), in table-number
+ * order, for assigning a table at the counter. VVIP is left out unless `includeVip` is set.
+ */
+export function openTables(rows: { no_meja?: string | null }[], options: { includeVip?: boolean } = {}, layout: HallLayout = HALL_LAYOUT): OpenTable[] {
+  const counts = tableOccupancy(rows, layout);
+  return layout.tables
+    .filter(table => options.includeVip || table.kind !== 'vip')
+    .map(table => { const count = counts.get(table.label) ?? 0; return { table, count, free: table.seats - count }; })
+    .filter(entry => entry.free > 0)
+    .sort((a, b) => a.table.label.localeCompare(b.table.label, 'ms', { numeric: true, sensitivity: 'base' }));
+}
+
 export type TableSeatStatus = 'empty' | 'partial' | 'full' | 'over';
 export type TableSeating<T> = { table: HallTable; count: number; limit: number; free: number; status: TableSeatStatus; people: T[] };
 
