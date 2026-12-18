@@ -77,7 +77,7 @@ export default function TayanganDewanPage() {
             style={isFullscreen ? { backgroundColor: '#0a2a8a', padding: 0 } : undefined}
             className={isFullscreen ? 'h-dvh w-full overflow-y-auto font-sans' : styles.page}>
 
-            {isFullscreen ? <AssemblyDisplay event={perhimpunan} count={jumlahHadir} loading={loading}
+            {isFullscreen ? <AssemblyDisplay event={perhimpunan} loading={loading}
                 error={error} registrationUrl={pautanDaftar} clock={waktuSemasa}
                 controlError={fullscreenError} onExit={toggleFullscreen} exitButtonRef={exitButtonRef} /> : <>
 
