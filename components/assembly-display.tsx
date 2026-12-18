@@ -1,14 +1,13 @@
-import { Calendar, Clock, Loader2, MapPin, Minimize, QrCode, ScanLine, Users } from 'lucide-react';
+import { Calendar, Clock, Loader2, MapPin, Minimize, QrCode, ScanLine } from 'lucide-react';
 import { BrandLogo } from './brand-logo';
 import { QRCodeSVG } from 'qrcode.react';
-import type { CSSProperties, Ref } from 'react';
+import type { Ref } from 'react';
 import { formatDate } from '@/lib/date';
 import type { Perhimpunan } from '@/types/database';
 import styles from './assembly-display.module.css';
 
 type AssemblyDisplayProps = {
     event: Perhimpunan | null;
-    count: number;
     loading: boolean;
     error: string | null;
     registrationUrl: string;
@@ -18,15 +17,10 @@ type AssemblyDisplayProps = {
     exitButtonRef: Ref<HTMLButtonElement>;
 };
 
-const countFormatter = new Intl.NumberFormat('ms-MY');
-
 export function AssemblyDisplay({
-    event, count, loading, error, registrationUrl, clock, controlError, onExit, exitButtonRef,
+    event, loading, error, registrationUrl, clock, controlError, onExit, exitButtonRef,
 }: AssemblyDisplayProps) {
     const active = Boolean(event) && !loading && !error;
-    const status = loading ? 'Memuatkan sesi' : error ? 'Sambungan terganggu'
-        : active ? 'Pengesahan dibuka' : 'Pengesahan ditutup';
-    const countText = active ? countFormatter.format(count) : '—';
 
     return (
         <div className={styles.display}>
@@ -67,43 +61,19 @@ export function AssemblyDisplay({
                         ) : (
                             <p className={styles.eventMessage}>{error
                                 ? 'Semak sambungan internet. Paparan akan mencuba semula secara automatik.'
-                                : loading ? 'Maklumat sesi dan kehadiran sedang dimuatkan.'
+                                : loading ? 'Maklumat sesi sedang dimuatkan.'
                                     : 'Maklumat akan dipaparkan apabila urus setia membuka sesi.'}</p>
                         )}
                     </div>
                 </section>
 
                 <div className={styles.stage}>
-                    <section className={styles.attendance} aria-labelledby="display-count-title" aria-busy={loading}>
-                        <div className={styles.attendanceTop}>
-                            <h2 id="display-count-title"><Users aria-hidden="true" />Pegawai hadir</h2>
-                            <span className={`${styles.status} ${active ? styles.active : ''}`}>
-                                <span aria-hidden="true" />{status}
-                            </span>
-                        </div>
-                        <div className={styles.attendanceBody}>
-                            <div className={styles.countArea}>
-                                <div role="status" aria-label="Bilangan pegawai hadir" aria-atomic="true"
-                                    className={styles.count} style={{ '--count-length': Math.max(4, countText.length) } as CSSProperties}>
-                                    <span key={countText}>{countText}</span>
-                                </div>
-                                <p>{loading ? 'Mengira kehadiran…' : error ? 'Bilangan kehadiran belum tersedia'
-                                    : active ? 'Terima kasih atas kehadiran anda' : 'Tiada sesi aktif'}</p>
-                            </div>
-                            <div className={styles.attendanceBottom}>
-                                <span>{active ? 'Kehadiran telah disahkan' : status}</span>
-                                <span>Kemas kini setiap 10 saat</span>
-                            </div>
-                        </div>
-                    </section>
-
                     <section className={styles.registration} aria-labelledby="display-qr-title" aria-busy={loading}>
-                        <p className={styles.registrationLabel}>Pengesahan kehadiran</p>
                         <h2 id="display-qr-title"><ScanLine aria-hidden="true" />{active ? 'Imbas & sahkan kehadiran'
                             : loading ? 'Menyediakan kod QR' : 'Kod QR belum tersedia'}</h2>
                         <div className={styles.qr}>
                             {active && registrationUrl ? (
-                                <QRCodeSVG value={registrationUrl} size={640} level="M" marginSize={4} bgColor="#ffffff" fgColor="#091537"
+                                <QRCodeSVG value={registrationUrl} size={640} level="M" marginSize={2} bgColor="#ffffff" fgColor="#091537"
                                     role="img" title="Kod QR pengesahan kehadiran sesi aktif" />
                             ) : (
                                 <div className={styles.qrPlaceholder}>
