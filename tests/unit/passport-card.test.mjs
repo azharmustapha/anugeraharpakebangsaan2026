@@ -43,14 +43,16 @@ test('attendance card links its QR to the same-origin canonical token URL', asyn
   assert.match(html, /No\. Peserta/);
 });
 
-test('ticket shows the secretariat table only when one is assigned', async () => {
+test('ticket shows the assigned table, or asks guests without one to go to the counter', async () => {
   assert.match(await renderCard('12'), /<strong>Meja 12<\/strong>/);
   assert.match(await renderCard('VIP 1'), /<strong>Meja VIP 1<\/strong>/);
   assert.match(await renderCard('Meja A3'), /<strong>Meja A3<\/strong>/);
+  assert.ok(!(await renderCard('12')).includes('Tiada no. meja'));
   for (const empty of [null, undefined, '', '  ']) {
     const html = await renderCard(empty);
-    assert.ok(!html.includes('Meja'), `no table block for ${JSON.stringify(empty)}`);
-    assert.ok(!html.includes('Rujuk urus setia'));
+    assert.match(html, /<strong>Tiada no\. meja<\/strong>/, `no-table notice for ${JSON.stringify(empty)}`);
+    assert.match(html, /Sila ke kaunter pendaftaran untuk bantuan\./);
+    assert.ok(!html.includes('dimohon duduk di meja'));
   }
 });
 
