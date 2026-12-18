@@ -1,9 +1,8 @@
 .display {
   --midnight: #091537;
-  --navy: #0f245e;
   --gold: #7ab4e6;
   --ivory: #ebf1fa;
-  --muted: #b3bed5;
+  --muted: #c3cde2;
   container-type: size;
   isolation: isolate;
   position: relative;
@@ -11,7 +10,7 @@
   flex-direction: column;
   height: 100dvh;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
   color: var(--ivory);
   background: #0a2a8a url('/arpa-latar-tayangan.webp') center / cover;
 }
@@ -23,87 +22,97 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  /* Latar majlis (biru berkilau). Lapisan gelap ringan di kiri dan bawah memastikan teks kekal jelas. */
-  background: linear-gradient(100deg, #061033b3 0%, #06103366 45%, #0610331a 75%), linear-gradient(0deg, #0610338c 0%, #06103300 40%);
+  /* Lapisan gelap lembut di tengah supaya tajuk dan QR menonjol. */
+  background: radial-gradient(ellipse 60% 70% at 50% 55%, #06103399 0%, #06103340 60%, #06103300 100%), linear-gradient(180deg, #061033a6 0%, #06103300 22%);
 }
+
+/* Tajuk satu baris di tengah, logo di kiri, jam & butang keluar di kanan */
 .header {
-  display: flex;
   flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-inline: clamp(1.25rem, 4cqw, 6rem);
-  padding-block: clamp(0.75rem, 2.3cqh, 2rem);
-  border-bottom: 1px solid #7ab4e63d;
+  gap: 2cqw;
+  padding: 2.4cqh 2.5cqw 1.6cqh;
+  border-bottom: 1px solid #7ab4e64d;
 }
-.brand, .controls, .clock, .exit { display: flex; align-items: center; }
-.brand { gap: 0.9rem; min-width: 0; }
-.brandMark { display: grid; place-items: center; width: clamp(3.5rem, 7cqh, 6rem); aspect-ratio: 76 / 60; }
+.brandMark { justify-self: start; display: grid; place-items: center; height: clamp(2.5rem, 7cqh, 6rem); aspect-ratio: 76 / 60; }
 .brandMark img { width: 100%; height: 100%; object-fit: contain; }
-.brand p { color: var(--gold); font-family: var(--font-display), var(--font-display), Georgia, serif; font-size: clamp(1.25rem, 2.8cqh, 2.5rem); line-height: 1.1; }
-.brand div > span { display: block; margin-top: 0.35rem; color: var(--muted); font-size: clamp(0.75rem, 1.4cqh, 1.125rem); letter-spacing: 0.12em; }
-.controls { gap: clamp(1rem, 2cqw, 2.5rem); flex-shrink: 0; }
-.clock { gap: 0.6rem; font-size: clamp(1rem, 2cqh, 1.75rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.title {
+  white-space: nowrap;
+  color: #fff;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: min(2.95cqw, 6.4cqh);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-shadow: 0 0.15em 0.6em #0610338c;
+}
+.controls { justify-self: end; display: flex; align-items: center; gap: 1cqw; }
+.clock { display: inline-flex; align-items: center; gap: 0.5rem; font-size: clamp(0.875rem, 2.2cqh, 1.75rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .clock svg { width: 0.9em; height: 0.9em; color: var(--gold); stroke-width: 1.5; }
-.exit { gap: 0.5rem; min-height: 2.75rem; padding: 0.625rem 0.8rem; border: 1px solid #7ab4e640; border-radius: 0.375rem; background: #09153780; color: var(--muted); font-size: clamp(0.75rem, 1.3cqh, 1rem); cursor: pointer; transition: color 150ms, background 150ms; }
-.exit:hover { color: var(--ivory); background: #7ab4e61a; }
-.exit:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+.exit { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid #7ab4e633; border-radius: 0.375rem; background: transparent; color: #b3bed580; cursor: pointer; transition: color 150ms, background 150ms; }
+.exit:hover, .exit:focus-visible { color: var(--ivory); background: #7ab4e61a; }
+.exit:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .exit svg { width: 1rem; height: 1rem; }
-.exit kbd { margin-left: 0.25rem; font: inherit; font-size: 0.8em; }
 .notice { flex-shrink: 0; padding: 0.5rem 2rem; color: #dae7fa; background: #701a14; }
+
+/* QR sebesar mungkin di tengah; panel maklumat di kiri dan kanan */
 .main {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: clamp(1rem, 3cqh, 3rem);
-  padding: clamp(1rem, 3cqh, 3rem) clamp(1.25rem, 4cqw, 6rem);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: 3cqw;
+  padding: 3cqh 3cqw 3.5cqh;
 }
-.event { min-width: 0; text-align: center; }
-.eventInfo { min-width: 0; }
-.welcome { margin-bottom: clamp(0.5rem, 1cqh, 0.9rem); color: var(--gold); font-size: clamp(0.875rem, 1.7cqh, 1.375rem); }
-.event h1 { max-width: 48ch; margin-inline: auto; font-family: var(--font-display), var(--font-display), Georgia, serif; font-size: clamp(1.5rem, 4.5cqh, 4.5rem); font-weight: 400; letter-spacing: -0.025em; line-height: 1.16; text-wrap: balance; overflow-wrap: anywhere; }
-.details { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; margin-top: clamp(0.5rem, 1.4cqh, 1.25rem); color: var(--muted); font-size: clamp(0.875rem, 1.9cqh, 1.625rem); }
-.details span { display: inline-flex; align-items: baseline; gap: 0.6rem; min-width: 0; overflow-wrap: anywhere; }
-.details svg { width: 0.95em; height: 0.95em; flex-shrink: 0; align-self: center; color: var(--gold); stroke-width: 1.5; }
-.eventMessage { margin-top: 0.75rem; font-size: clamp(0.875rem, 1.8cqh, 1.5rem); line-height: 1.5; color: var(--muted); }
-/* Hanya kod QR di tengah: kad setinggi ruang yang ada, lebar ikut nisbah supaya QR sebesar mungkin. */
-.stage { min-height: 0; display: flex; justify-content: center; align-items: stretch; }
-.registration { height: 100%; aspect-ratio: 1 / 1; max-width: 100%; min-height: 0; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: clamp(0.375rem, 0.9cqh, 0.875rem); padding: clamp(1rem, 2.3cqh, 2.5rem) clamp(1rem, 2cqw, 2.5rem); border: 1px solid #7ab4e670; border-radius: 0.5rem; background: var(--ivory); color: var(--midnight); box-shadow: 0 1.5rem 4rem #0003; text-align: center; }
-.registration h2 { display: flex; align-items: center; justify-content: center; gap: 0.6rem; font-family: var(--font-display), var(--font-display), Georgia, serif; font-size: clamp(1.25rem, 3.4cqh, 3rem); font-weight: 400; line-height: 1.2; }
-.registration h2 svg { width: 0.8em; height: 0.8em; flex-shrink: 0; color: #245d8f; stroke-width: 1.5; }
-.qr { min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
-.qr > svg { display: block; height: 100%; width: 100%; }
-.qrPlaceholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; align-self: stretch; width: 100%; margin: 0.5rem; border: 1px solid #6ea0cb66; background: #fff9; color: #4c5c7b; font-size: clamp(0.875rem, 1.8cqh, 1.375rem); }
-.qrPlaceholder svg { width: 3rem; height: 3rem; color: #245d8f; stroke-width: 1.25; }
-.scanHelp { max-width: 46ch; margin-inline: auto; color: #4c5c7b; font-size: clamp(0.875rem, 2cqh, 1.75rem); line-height: 1.5; }
-.session { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; border-top: 1px solid #6ea0cb66; padding-top: clamp(0.5rem, 1cqh, 0.875rem); }
-.session span { color: #4c5c7b; font-size: clamp(0.75rem, 1.5cqh, 1.25rem); }
-.session strong { min-width: 0; font-size: clamp(1rem, 2.3cqh, 2rem); font-weight: 600; letter-spacing: 0.06em; line-height: 1.2; overflow-wrap: anywhere; }
-.footer { display: flex; flex: 0 0 auto; justify-content: space-between; gap: 1rem; margin-inline: clamp(1.25rem, 4cqw, 6rem); padding-block: clamp(0.75rem, 1.5cqh, 1.5rem); border-top: 1px solid #7ab4e63d; color: var(--muted); font-size: clamp(0.75rem, 1.3cqh, 1rem); line-height: 1.5; }
+.qr {
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 52cqw;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  padding: 1.4cqh;
+  border-radius: 1.2cqh;
+  background: #fff;
+  box-shadow: 0 0 0 0.5cqh #7ab4e666, 0 0 6cqh #7ab4e659, 0 2cqh 6cqh #0006;
+}
+.qr > svg { display: block; width: 100%; height: 100%; }
+.qrPlaceholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqh; width: 100%; height: 100%; color: #4c5c7b; font-size: clamp(1rem, 2.4cqh, 2rem); text-align: center; }
+.qrPlaceholder svg { width: 8cqh; height: 8cqh; color: #245d8f; stroke-width: 1.25; }
+
+.side { min-width: 0; display: flex; flex-direction: column; gap: 2.4cqh; padding: 3cqh 1.8cqw; border: 1px solid #7ab4e633; border-radius: 1cqh; background: #091537b3; backdrop-filter: blur(6px); }
+.side:first-child { justify-self: end; max-width: 24cqw; }
+.side:last-child { justify-self: start; max-width: 24cqw; }
+.sideLabel { color: var(--gold); font-size: clamp(0.875rem, 2.1cqh, 1.75rem); letter-spacing: 0.14em; text-transform: uppercase; }
+.sideText { color: var(--muted); font-size: clamp(1rem, 2.6cqh, 2.125rem); line-height: 1.45; }
+.steps { display: flex; flex-direction: column; gap: 2.6cqh; list-style: none; }
+.steps li { display: flex; align-items: center; gap: 1.2cqw; font-size: clamp(1rem, 2.8cqh, 2.375rem); line-height: 1.3; }
+.steps li span { flex: 0 0 auto; display: grid; place-items: center; width: 2.1em; height: 2.1em; border: 1px solid #7ab4e6a6; border-radius: 50%; color: var(--gold); font-weight: 600; font-size: 0.85em; background: #0915378c; }
+.facts { display: flex; flex-direction: column; gap: 2.4cqh; }
+.facts dt { display: flex; align-items: center; gap: 0.5em; color: var(--muted); font-size: clamp(0.8rem, 2cqh, 1.625rem); }
+.facts dt svg { width: 1em; height: 1em; color: var(--gold); stroke-width: 1.5; }
+.facts dd { margin-top: 0.4cqh; font-size: clamp(1rem, 2.9cqh, 2.5rem); line-height: 1.3; overflow-wrap: anywhere; }
+.facts .code { font-weight: 700; letter-spacing: 0.08em; color: #fff; }
+
 @media (prefers-reduced-motion: reduce) { .exit { transition: none; } .bgVideo { display: none; } }
-@media (max-width: 900px) {
-  .header { gap: 1rem; }
-  .exit kbd { display: none; }
-  .brand p { font-size: 1.125rem; }
-  .brand div > span { font-size: 0.75rem; }
-  .clock { font-size: 1rem; }
-}
-@media (max-aspect-ratio: 1/1), (max-width: 600px) {
-  .display { height: auto; min-height: 100dvh; container-type: inline-size; }
-  .header { flex-wrap: wrap; gap: 1rem; }
-  .controls { width: 100%; justify-content: space-between; }
-  .main { display: flex; flex-direction: column; flex: 1 0 auto; }
-  .event h1 { font-size: clamp(1.75rem, 6cqw, 3rem); }
-  .stage { flex: 1 0 auto; }
-  .registration { height: auto; width: 100%; aspect-ratio: auto; }
-  .registration { min-height: 30rem; grid-template-rows: auto minmax(16rem, 1fr) auto auto; }
-  .qr > svg { max-height: 32rem; }
-  .footer { flex-wrap: wrap; }
-}
-@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
-  .display { height: auto; min-height: 100dvh; container-type: inline-size; }
-  .main { flex: 1 0 auto; grid-template-rows: auto auto; }
-  .registration { height: auto; width: min(100%, 36rem); aspect-ratio: auto; grid-template-rows: auto minmax(18rem, 1fr) auto auto; }
-  .qr > svg { max-height: 26rem; }
+
+/* Skrin potret atau sempit: susun menegak */
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .display { height: auto; min-height: 100dvh; overflow: auto; container-type: inline-size; }
+  .header { grid-template-columns: auto 1fr; grid-template-areas: 'logo controls' 'title title'; row-gap: 0.75rem; padding: 1rem; }
+  .brandMark { grid-area: logo; }
+  .controls { grid-area: controls; }
+  .title { grid-area: title; white-space: normal; font-size: clamp(1.25rem, 5.5cqw, 2.5rem); text-wrap: balance; }
+  .main { flex: 1 0 auto; display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem 1rem 2rem; }
+  .main { grid-template-rows: none; }
+  .qr { order: -1; height: auto; width: min(100%, 36rem); max-width: none; padding: 0.75rem; border-radius: 0.75rem; }
+  .side:first-child, .side:last-child { justify-self: auto; max-width: 36rem; width: 100%; }
+  .sideLabel, .facts dt { font-size: 0.875rem; }
+  .steps li, .sideText { font-size: 1.125rem; }
+  .facts dd { font-size: 1.25rem; }
 }
